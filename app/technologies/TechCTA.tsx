@@ -3,6 +3,7 @@ import DivisionCTA from "../components/DivisionCTA";
 export default function TechCTA() {
   return (
     <DivisionCTA
+      brand="technologies"
       division="Lukos Technologies"
       eyebrow="ЗАЯВКА НА ПОСТАВКУ"
       title="Опишите задачу — подберём оборудование"

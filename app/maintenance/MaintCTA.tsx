@@ -3,6 +3,7 @@ import DivisionCTA from "../components/DivisionCTA";
 export default function MaintCTA() {
   return (
     <DivisionCTA
+      brand="maintenance"
       division="Lukos Maintenance"
       eyebrow="ЗАЯВКА НА ОБСЛУЖИВАНИЕ"
       title="Опишите задачу — обсудим работы"

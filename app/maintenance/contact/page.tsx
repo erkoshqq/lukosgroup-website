@@ -4,13 +4,13 @@ import { Phone, Mail, MapPin, Clock } from 'lucide-react'
 import DivisionPageHero from '../../components/DivisionPageHero'
 import ContactForm from '../../components/ContactForm'
 import Reveal from '../../components/Reveal'
-import { contactInfo } from '../../components/contactInfo'
+import { contactInfo, getPhones } from '../../components/contactInfo'
 import { services } from '../data'
 
 export const metadata: Metadata = {
   title: 'Контакты — Lukos Maintenance | Заявка на обслуживание оборудования',
   description:
-    'Свяжитесь с Lukos Maintenance: +7 (708) 953-71-78, info@lukosgroup.kz. Заявка на плановое или аварийное обслуживание и ремонт оборудования.',
+    'Свяжитесь с Lukos Maintenance: +7 702 907 8646, info@lukosgroup.kz. Заявка на плановое или аварийное обслуживание и ремонт оборудования.',
   openGraph: {
     title: 'Контакты — Lukos Maintenance',
     description: 'Заявка на обслуживание и ремонт промышленного оборудования.',
@@ -53,7 +53,7 @@ export default function Page() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Телефон</h3>
-                    {contactInfo.phones.map((p) => (
+                    {getPhones('maintenance').map((p) => (
                       <a key={p.href} href={p.href} className="text-gray-600 hover:text-blue-900 transition-colors block">
                         {p.label}
                       </a>

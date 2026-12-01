@@ -12,3 +12,26 @@ export const contactInfo = {
   },
   hours: ["Пн-Пт: 9:00 - 18:00", "Сб-Вс: Выходной"],
 };
+
+// Телефоны по направлениям. Engineering и группа используют общие contactInfo.phones.
+const mk = (digits: string) => {
+  // digits: 10 цифр без кода страны, напр. "7085948981"
+  return {
+    label: `+7 ${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`,
+    href: `tel:+7${digits}`,
+    wa: `https://wa.me/7${digits}`,
+  };
+};
+
+export const divisionPhones = {
+  technologies: [mk("7085948981")],
+  maintenance: [mk("7029078646"), mk("7082586688"), mk("7003724527")],
+} as const;
+
+export type PhoneItem = { label: string; href: string; wa?: string };
+
+export function getPhones(brand?: string): PhoneItem[] {
+  if (brand === "technologies") return [...divisionPhones.technologies];
+  if (brand === "maintenance") return [...divisionPhones.maintenance];
+  return contactInfo.phones.map((p) => ({ ...p, wa: p.href.replace("tel:+", "https://wa.me/") }));
+}

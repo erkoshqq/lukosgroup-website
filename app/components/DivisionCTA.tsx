@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Phone, Mail } from "lucide-react";
 import ContactForm from "./ContactForm";
-import { contactInfo } from "./contactInfo";
+import { contactInfo, getPhones } from "./contactInfo";
 
 // Блок "Оставьте заявку" в конце страниц направления — по структуре как CTAConsultation у Engineering.
 export default function DivisionCTA({
@@ -14,6 +14,7 @@ export default function DivisionCTA({
   benefits,
   placeholder,
   submitLabel,
+  brand,
 }: {
   division: string;
   eyebrow: string;
@@ -22,6 +23,7 @@ export default function DivisionCTA({
   benefits: string[];
   placeholder?: string;
   submitLabel?: string;
+  brand?: "technologies" | "maintenance";
 }) {
   return (
     <section className="relative w-full py-24 md:py-32 px-6 overflow-hidden bg-linear-to-br from-blue-900 via-blue-800 to-gray-900">
@@ -60,7 +62,7 @@ export default function DivisionCTA({
             </div>
 
             <div className="mt-10 pt-10 border-t border-white/20 flex flex-wrap gap-6">
-              {contactInfo.phones.map((p) => (
+              {getPhones(brand).map((p) => (
                 <a key={p.href} href={p.href} className="flex items-center gap-2 text-white hover:text-blue-300 transition-colors">
                   <Phone className="w-5 h-5" />
                   <span>{p.label}</span>
