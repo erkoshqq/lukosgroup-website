@@ -97,7 +97,7 @@ export default function AboutPageHero() {
                     <Building2 className="w-5 h-5 text-blue-400" />
                   </div>
                 </div>
-                <p className="text-3xl font-bold text-white mb-1">3400+</p>
+                <p className="text-3xl font-bold text-white mb-1">3500+</p>
                 <p className="text-sm text-gray-400">обследованных объектов</p>
               </div>
 

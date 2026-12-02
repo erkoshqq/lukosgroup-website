@@ -214,6 +214,14 @@ const equipment = [
     "description": "Универсальный магнитопорошковый дефектоскоп для контроля сварных швов и деталей.",
     "specs": ["Диапазон толщин: 0.5–50 мм", "Вес: 2.5 кг", "Питание: аккумулятор 12 В"]
   },
+  {
+    "id": 27,
+    "name": "Стрела-П",
+    "category": "Динамический контроль конструкций",
+    "img": "/instrum/strela-p.jpg",
+    "description": "Переносной комплекс ZETLAB для оценки технического состояния несущих конструкций по их динамическим характеристикам.",
+    "specs": ["Цифровые виброметры ZET 7156", "Автономная запись до 600 часов", "Передача данных: Wi-Fi / GSM"]
+  },
 ];
 
 export default function EquipmentAppleDock() {
@@ -370,6 +378,7 @@ export default function EquipmentAppleDock() {
                   alt={item.name} 
                   className="w-full h-full object-cover"
                   draggable={false}
+                  onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
                 />
                 {isCenter && (
                   <div className="absolute inset-0 ring-4 ring-blue-500 ring-opacity-60 rounded-2xl pointer-events-none" />

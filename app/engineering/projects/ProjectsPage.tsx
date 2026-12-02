@@ -213,14 +213,14 @@ export default function ProjectsPage() {
               Реализованные проекты
             </h1>
             <p className="text-xl text-gray-300 mb-12 max-w-3xl leading-relaxed">
-              Более 3447 успешно завершенных проектов по всему Казахстану — 
+              Более 3500 успешно завершенных проектов по всему Казахстану — 
               от жилых комплексов до крупных промышленных объектов
             </p>
 
             {/* Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-[1100px]">
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-                <p className="text-3xl font-bold text-white mb-2">3447</p>
+                <p className="text-3xl font-bold text-white mb-2">3500+</p>
                 <p className="text-sm text-gray-300">завершенных проектов</p>
               </div>
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
@@ -228,7 +228,7 @@ export default function ProjectsPage() {
                 <p className="text-sm text-gray-300">м² обследовано</p>
               </div>
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-                <p className="text-3xl font-bold text-white mb-2">7+</p>
+                <p className="text-3xl font-bold text-white mb-2">7</p>
                 <p className="text-sm text-gray-300">лет опыта</p>
               </div>
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
