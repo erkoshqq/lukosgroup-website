@@ -58,7 +58,7 @@ export default function HomePage() {
               >
                 <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse flex-shrink-0" />
                 <span className="text-sky-400 text-xs font-medium tracking-wide uppercase">
-                  3400+ обследованных объектов в Казахстане
+                  3500+ обследованных объектов в Казахстане
                 </span>
               </motion.div>
 
@@ -93,7 +93,7 @@ export default function HomePage() {
                 {[
                   "Государственная лицензия",
                   "Аттестованные эксперты",
-                  "3400+ обследованных объектов",
+                  "3500+ обследованных объектов",
                   "Работа по всему Казахстану",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3 text-gray-200 text-sm">

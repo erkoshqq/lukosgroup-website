@@ -83,7 +83,7 @@ export default function AboutIntro() {
               </div>
             </div>
             <p className="text-5xl md:text-6xl font-bold text-blue-900 mb-3">
-              {startCount && <CountUp end={3447} duration={3} />}
+              {startCount && (<><CountUp end={3500} duration={3} /><span className="text-4xl ml-1">+</span></>)}
             </p>
             <p className="text-base md:text-lg text-gray-600">объектов обследовано</p>
           </motion.div>
