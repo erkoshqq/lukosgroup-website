@@ -35,7 +35,7 @@ export default function EngineeringLayout({ children }: { children: React.ReactN
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <BitrixWidget />
+      <BitrixWidget brand="engineering" />
       <Header brand="engineering" />
       {children}
       <CTAConsultation />

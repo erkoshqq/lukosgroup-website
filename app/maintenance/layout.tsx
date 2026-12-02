@@ -1,5 +1,6 @@
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import BitrixWidget from "../components/BitrixWidget";
 
 export default function MaintenanceLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = {
@@ -21,6 +22,7 @@ export default function MaintenanceLayout({ children }: { children: React.ReactN
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <BitrixWidget brand="maintenance" />
       <Header brand="maintenance" />
       {children}
       <Footer brand="maintenance" />

@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { brands, type BrandKey } from "./brands";
+import CallMenu, { PhoneList } from "./CallMenu";
 
 export default function Header({ brand }: { brand: BrandKey }) {
   const config = brands[brand];
@@ -39,10 +40,10 @@ export default function Header({ brand }: { brand: BrandKey }) {
   return (
     <>
       <header className="fixed top-0 w-full z-50 text-white bg-black/40 backdrop-blur-lg transition-all duration-500">
-        <nav className={`max-w-[1600px] mx-auto px-6 py-6 flex items-center transition-all duration-500 ${isCompact ? "justify-center" : "justify-between"}`}>
+        <nav className="max-w-[1600px] mx-auto px-6 py-6 flex items-center justify-between gap-4 transition-all duration-500">
 
           {/* Разделённый логотип: LUKOS ведёт на главную группы, название направления — на его главную */}
-          <div className="flex items-baseline text-3xl shrink-0">
+          <div className="flex items-baseline text-2xl sm:text-3xl shrink-0">
             <Link href="/" className="hover:text-blue-400 transition-colors font-light">
               lukos
             </Link>
@@ -106,16 +107,17 @@ export default function Header({ brand }: { brand: BrandKey }) {
             ))}
           </ul>
 
-          <Link
-            href={config.ctaHref}
-            className={`hidden md:flex text-xl rounded-lg hover:bg-white/10 p-2 transition-all duration-500 ${isCompact ? "opacity-0 pointer-events-none absolute" : "opacity-100"}`}
-          >
-            {config.ctaLabel}
-          </Link>
+          {/* «Позвонить» вместо «Связаться»: контакты и так есть в меню. Остаётся видимой и при прокрутке. */}
+          <div className="hidden md:block shrink-0">
+            <CallMenu brand={brand} />
+          </div>
 
-          <button className="md:hidden absolute right-6" onClick={() => setMenuOpen(true)} aria-label="Открыть меню">
-            <Menu size={28} />
-          </button>
+          <div className="md:hidden flex items-center gap-3">
+            <CallMenu brand={brand} compact />
+            <button onClick={() => setMenuOpen(true)} aria-label="Открыть меню">
+              <Menu size={28} />
+            </button>
+          </div>
         </nav>
       </header>
 
@@ -173,13 +175,12 @@ export default function Header({ brand }: { brand: BrandKey }) {
               )
             )}
 
-            <Link
-              href={config.ctaHref}
-              onClick={() => setMenuOpen(false)}
-              className="mt-6 px-4 py-3 rounded-lg bg-white/10 text-center"
-            >
-              {config.ctaLabel}
-            </Link>
+            <div className="mt-6 pt-6 border-t border-white/10">
+              <p className="text-blue-300 text-sm uppercase tracking-widest mb-2">Позвонить</p>
+              <div className="-mx-3">
+                <PhoneList brand={brand} onPick={() => setMenuOpen(false)} />
+              </div>
+            </div>
           </nav>
         </aside>
       </div>
