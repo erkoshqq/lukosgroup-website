@@ -83,12 +83,12 @@ export const brands: Record<BrandKey, BrandConfig> = {
       { title: "Контакты", href: "/engineering/contact" },
     ],
     footerServiceLinks: [
-      { title: "Техническое обследование", href: "/engineering/services#technical" },
-      { title: "Дефектоскопия", href: "/engineering/services#defectoscopy" },
-      { title: "Лабораторные испытания", href: "/engineering/services#laboratory" },
-      { title: "Геодезическая съемка", href: "/engineering/services#geodetic" },
-      { title: "Поверочный расчет", href: "/engineering/services#geodetic" },
-      { title: "Геологические изыскания", href: "/engineering/services#geodetic" },
+      { title: "Техническое обследование", href: "/engineering/services/technical-inspection" },
+      { title: "Дефектоскопия", href: "/engineering/services/defectoscopy" },
+      { title: "Лабораторные испытания", href: "/engineering/services/laboratory-tests" },
+      { title: "Геодезическая съемка", href: "/engineering/services/geodetic-survey" },
+      { title: "Поверочный расчёт", href: "/engineering/services/verification-calculation" },
+      { title: "Геологические изыскания", href: "/engineering/services/geological-survey" },
     ],
   },
 

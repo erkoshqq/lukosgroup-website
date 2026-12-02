@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { services as engineeringServices } from './engineering/services/data'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -218,5 +219,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.7,
     },
+      ...engineeringServices.map((s) => ({
+      url: `https://lukosgroup.kz/engineering/services/${s.id}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
   ]
 }
