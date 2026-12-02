@@ -421,6 +421,11 @@ export default function ContactPage() {
                 <p className="text-4xl font-bold text-blue-900 mb-2">7</p>
                 <p className="text-gray-600">лет на рынке</p>
               </div>
+              <div className="h-16 w-px bg-gray-300"></div>
+              <div>
+                <p className="text-4xl font-bold text-blue-900 mb-2">150+</p>
+                <p className="text-gray-600">довольных клиентов</p>
+              </div>
             </div>
           </motion.div>
         </div>

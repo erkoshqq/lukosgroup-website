@@ -8,26 +8,26 @@ import { useRef } from "react";
 
 // Данные по областям (замени на реальные)
 const regions = [
-  { id: "KZ71", name: "Астана", projects: 200, color: "#3b82f6" },
-  { id: "KZ75", name: "Алматы", projects: 178, color: "#8b5cf6" },
-  { id: "KZ79", name: "Шымкент", projects: 487, color: "#ec4899" },
-  { id: "KZ10", name: "Абайская область", projects: 145, color: "#06b6d4" },
-  { id: "KZ11", name: "Акмолинская область", projects: 32, color: "#6366f1" },
-  { id: "KZ15", name: "Актюбинская область", projects: 98, color: "#ef4444" },
-  { id: "KZ19", name: "Алматинская область", projects: 123, color: "#14b8a6" },
-  { id: "KZ23", name: "Атырауская область", projects: 356, color: "#a855f7" },
-  { id: "KZ63", name: "Восточно-Казахстанская область", projects: 87, color: "#f97316" },
-  { id: "KZ31", name: "Жамбылская область", projects: 21, color: "#84cc16" },
-  { id: "KZ27", name: "Западно-Казахстанская область", projects: 54, color: "#22d3ee" },
-  { id: "KZ35", name: "Карагандинская область", projects: 76, color: "#fb923c" },
-  { id: "KZ39", name: "Костанайская область", projects: 65, color: "#c084fc" },
-  { id: "KZ43", name: "Кызылординская область", projects: 143, color: "#4ade80" },
-  { id: "KZ47", name: "Мангистауская область", projects: 143, color: "#4ade80" },
-  { id: "KZ55", name: "Павлодарская область", projects: 143, color: "#4ade80" },
-  { id: "KZ59", name: "Северо-Казахстанская область", projects: 143, color: "#4ade80" },
-  { id: "KZ61", name: "Туркестанская область", projects: 143, color: "#4ade80" },
-  { id: "KZ62", name: "Улытауская область", projects: 143, color: "#4ade80" },
-  { id: "KZ33", name: "Жетысуская область", projects: 143, color: "#4ade80" },
+  { id: "KZ71", name: "Астана", projects: 370, color: "#3b82f6" },
+  { id: "KZ75", name: "Алматы", projects: 80, color: "#8b5cf6" },
+  { id: "KZ79", name: "Шымкент", projects: 100, color: "#ec4899" },
+  { id: "KZ10", name: "Абайская область", projects: 110, color: "#06b6d4" },
+  { id: "KZ11", name: "Акмолинская область", projects: 110, color: "#6366f1" },
+  { id: "KZ15", name: "Актюбинская область", projects: 310, color: "#ef4444" },
+  { id: "KZ19", name: "Алматинская область", projects: 70, color: "#14b8a6" },
+  { id: "KZ23", name: "Атырауская область", projects: 410, color: "#a855f7" },
+  { id: "KZ63", name: "Восточно-Казахстанская область", projects: 120, color: "#f97316" },
+  { id: "KZ31", name: "Жамбылская область", projects: 60, color: "#84cc16" },
+  { id: "KZ27", name: "Западно-Казахстанская область", projects: 260, color: "#22d3ee" },
+  { id: "KZ35", name: "Карагандинская область", projects: 290, color: "#fb923c" },
+  { id: "KZ39", name: "Костанайская область", projects: 110, color: "#c084fc" },
+  { id: "KZ43", name: "Кызылординская область", projects: 220, color: "#4ade80" },
+  { id: "KZ47", name: "Мангистауская область", projects: 370, color: "#4ade80" },
+  { id: "KZ55", name: "Павлодарская область", projects: 120, color: "#4ade80" },
+  { id: "KZ59", name: "Северо-Казахстанская область", projects: 100, color: "#4ade80" },
+  { id: "KZ61", name: "Туркестанская область", projects: 80, color: "#4ade80" },
+  { id: "KZ62", name: "Улытауская область", projects: 160, color: "#4ade80" },
+  { id: "KZ33", name: "Жетысуская область", projects: 50, color: "#4ade80" },
 ];
 
 
@@ -243,7 +243,7 @@ useEffect(() => {
           className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6"
         >
           <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 text-center">
-            <p className="text-4xl font-bold text-blue-900 mb-2">{totalProjects}</p>
+            <p className="text-4xl font-bold text-blue-900 mb-2">{totalProjects}+</p>
             <p className="text-sm text-gray-700">Всего проектов</p>
           </div>
           <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 text-center">
