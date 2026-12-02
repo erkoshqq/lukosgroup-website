@@ -13,25 +13,33 @@ export default function CTAConsultation() {
     message: ""
   });
 
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error" | "invalid">("idle");
+
   const handleSubmit = async (e: React.MouseEvent) => {
     e.preventDefault();
-    
+    // Без <form> атрибут required не работает — проверяем вручную
+    const digits = formData.phone.replace(/\D/g, "");
+    if (!formData.name.trim() || digits.length < 10) {
+      setStatus("invalid");
+      return;
+    }
+    setStatus("sending");
     try {
       const response = await fetch('/api/bitrix', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({ ...formData, division: "Lukos Engineering" })
       });
 
       if (response.ok) {
-        alert('Спасибо! Мы свяжемся с вами в ближайшее время.');
+        setStatus("success");
         setFormData({ name: "", phone: "", email: "", message: "" });
       } else {
-        alert('Произошла ошибка. Попробуйте позже.');
+        setStatus("error");
       }
     } catch (error) {
       console.error('Error:', error);
-      alert('Произошла ошибка. Попробуйте позже.');
+      setStatus("error");
     }
   };
 
@@ -44,16 +52,8 @@ export default function CTAConsultation() {
 
   return (
     <section className="relative w-full py-24 md:py-32 px-6 overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0">
-        <img 
-          src="images/photo1.jpg" 
-          alt="Background"
-          className="w-full h-full object-cover"
-        />
-        {/* Dark overlay */}
-        <div className="absolute inset-0 bg-gray-700/50"></div>
-      </div>
+      {/* Фон — градиент в стиле остальных блоков сайта */}
+      <div className="absolute inset-0 bg-linear-to-br from-blue-900 via-blue-800 to-gray-900" />
 
       {/* Subtle pattern overlay */}
       <div className="absolute inset-0 opacity-10">
@@ -206,11 +206,28 @@ export default function CTAConsultation() {
                 {/* Submit button */}
                 <button
                   onClick={handleSubmit}
-                  className="w-full bg-blue-900 text-white py-4 px-6 rounded-lg font-semibold hover:bg-blue-800 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl"
+                  disabled={status === "sending"}
+                  className="w-full disabled:opacity-60 bg-blue-900 text-white py-4 px-6 rounded-lg font-semibold hover:bg-blue-800 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl"
                 >
-                  Получить консультацию
+                  {status === "sending" ? "Отправляем..." : "Получить консультацию"}
                   <ArrowRight className="w-5 h-5" />
                 </button>
+
+                {status === "success" && (
+                  <p className="text-sm text-green-700 bg-green-50 rounded-lg px-4 py-3 mt-4">
+                    Спасибо! Заявка отправлена, мы свяжемся с вами в ближайшее время.
+                  </p>
+                )}
+                {status === "invalid" && (
+                  <p className="text-sm text-amber-800 bg-amber-50 rounded-lg px-4 py-3 mt-4">
+                    Укажите имя и номер телефона.
+                  </p>
+                )}
+                {status === "error" && (
+                  <p className="text-sm text-red-700 bg-red-50 rounded-lg px-4 py-3 mt-4">
+                    Не удалось отправить заявку. Позвоните нам или попробуйте ещё раз.
+                  </p>
+                )}
 
                 <p className="text-xs text-gray-500 text-center mt-4">
                   Нажимая кнопку, вы соглашаетесь с{" "}

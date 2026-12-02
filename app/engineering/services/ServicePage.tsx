@@ -87,7 +87,7 @@ const scrollToService = (id: string) => {
                 return (
                   <Link
                     key={service.id}
-                    href={`/services/${service.id}`}
+                    href={`/engineering/services/${service.id}`}
                     className="flex flex-col items-center gap-3 p-4 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/20 transition-all duration-300 border border-white/20"
                   >
                     <div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
@@ -134,7 +134,7 @@ const scrollToService = (id: string) => {
                     <div className="flex-1">
                       <h2 className="text-2xl md:text-3xl font-semibold text-gray-900 mb-3">
                         <Link
-                          href={`/services/${service.id}`}
+                          href={`/engineering/services/${service.id}`}
                           className="hover:text-blue-900 transition-colors"
                           onClick={(e) => e.stopPropagation()} // чтобы не срабатывал аккордеон
                         >
