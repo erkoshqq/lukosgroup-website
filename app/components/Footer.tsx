@@ -11,6 +11,17 @@ export default function Footer({ brand }: { brand?: BrandKey }) {
   const description = division?.description ?? groupInfo.description;
   const companyLinks = division?.footerCompanyLinks ?? groupInfo.footerCompanyLinks;
   const serviceLinks = division?.footerServiceLinks ?? [];
+  // Другие направления группы — одинаково во всех футерах направлений
+  const groupLinks = division
+    ? [
+        { title: "lukos group — главная", href: "/" },
+        ...groupInfo.footerCompanyLinks
+          .filter((l) => l.href !== division.homeHref)
+          .map((l) => ({ ...l, title: `Lukos ${l.title}` })),
+      ]
+    : [];
+  const columns = 2 + (serviceLinks.length ? 1 : 0) + (groupLinks.length ? 1 : 0) + 1;
+  const lgCols = { 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5" }[columns] ?? "lg:grid-cols-4";
   const phones = getPhones(brand);
   const currentYear = new Date().getFullYear();
 
@@ -18,7 +29,7 @@ export default function Footer({ brand }: { brand?: BrandKey }) {
     <footer className="bg-gray-900 text-gray-300">
       {/* Main Footer */}
       <div className="max-w-[1600px] mx-auto px-6 py-16">
-        <div className={`grid grid-cols-1 md:grid-cols-2 gap-12 ${serviceLinks.length ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+        <div className={`grid grid-cols-1 md:grid-cols-2 gap-12 ${lgCols}`}>
           
           {/* Company Info */}
           <div>
@@ -72,6 +83,22 @@ export default function Footer({ brand }: { brand?: BrandKey }) {
             </div>
           )}
 
+          {/* Group */}
+          {groupLinks.length > 0 && (
+            <div>
+              <h3 className="text-white font-semibold text-lg mb-6">Группа LUKOS</h3>
+              <ul className="space-y-3">
+                {groupLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="hover:text-white transition-colors text-sm">
+                      {link.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Contacts */}
           <div id="contacts">
             <h3 className="text-white font-semibold text-lg mb-6">Контакты</h3>
@@ -80,8 +107,8 @@ export default function Footer({ brand }: { brand?: BrandKey }) {
                 <Phone className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
                 <div>
                   {phones.map((ph, i) => (
-                    <div key={ph.href} className={`flex items-center gap-3 ${i ? "mt-2" : ""}`}>
-                      <a href={ph.href} className="hover:text-white transition-colors text-sm">
+                    <div key={ph.href} className={`flex flex-wrap items-center gap-x-3 gap-y-1 ${i ? "mt-2" : ""}`}>
+                      <a href={ph.href} className="hover:text-white transition-colors text-sm whitespace-nowrap">
                         {ph.label}
                       </a>
                       {ph.wa && (
