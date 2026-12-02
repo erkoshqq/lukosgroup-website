@@ -14,10 +14,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: service.seo.title,
     description: service.seo.description,
     keywords: service.seo.keywords,
+    alternates: { canonical: `https://www.lukosgroup.kz/engineering/services/${service.id}` },
     openGraph: {
       title: service.seo.title,
       description: service.seo.description,
-      url: `https://lukosgroup.kz/engineering/services/${service.id}`,
+      url: `https://www.lukosgroup.kz/engineering/services/${service.id}`,
       siteName: "LUKOS GROUP",
       locale: "ru_KZ",
       type: "website",

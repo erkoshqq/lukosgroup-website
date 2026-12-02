@@ -9,10 +9,11 @@ export const metadata: Metadata = {
   title: 'О направлении — Lukos Technologies | LUKOS GROUP',
   description:
     'Lukos Technologies поставляет серверное оборудование, СХД и сетевые решения для бизнеса и госсектора, поставляет оборудование в том числе по итогам закупок. Подбор строго по ТЗ, без привязки к производителю.',
+  alternates: { canonical: 'https://www.lukosgroup.kz/technologies/about' },
   openGraph: {
     title: 'О направлении — Lukos Technologies',
     description: 'Поставки ИТ-инфраструктуры для бизнеса и госсектора.',
-    url: 'https://lukosgroup.kz/technologies/about',
+    url: 'https://www.lukosgroup.kz/technologies/about',
     siteName: 'LUKOS GROUP',
     locale: 'ru_KZ',
     type: 'website',

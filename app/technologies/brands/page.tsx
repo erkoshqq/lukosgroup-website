@@ -12,10 +12,11 @@ export const metadata: Metadata = {
   title: 'Бренды — официальный дилер Lenovo, Dell, HP, HPE, Cisco, Huawei | Lukos Technologies',
   description:
     'Lukos Technologies — официальный дилер Lenovo, Dell, HP, HPE, Huawei, Cisco, Synology, APC by Schneider Electric, Legrand, ASUS, Acer, DIGIS. Поставляем оборудование более 150 международных брендов.',
+  alternates: { canonical: 'https://www.lukosgroup.kz/technologies/brands' },
   openGraph: {
     title: 'Бренды — Lukos Technologies',
     description: 'Официальный дилер ведущих производителей ИТ-оборудования.',
-    url: 'https://lukosgroup.kz/technologies/brands',
+    url: 'https://www.lukosgroup.kz/technologies/brands',
     siteName: 'LUKOS GROUP',
     locale: 'ru_KZ',
     type: 'website',

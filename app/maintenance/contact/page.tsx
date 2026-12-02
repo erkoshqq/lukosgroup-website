@@ -11,10 +11,11 @@ export const metadata: Metadata = {
   title: 'Контакты — Lukos Maintenance | Заявка на обслуживание оборудования',
   description:
     'Свяжитесь с Lukos Maintenance: +7 702 907 8646, info@lukosgroup.kz. Заявка на плановое или аварийное обслуживание и ремонт оборудования.',
+  alternates: { canonical: 'https://www.lukosgroup.kz/maintenance/contact' },
   openGraph: {
     title: 'Контакты — Lukos Maintenance',
     description: 'Заявка на обслуживание и ремонт промышленного оборудования.',
-    url: 'https://lukosgroup.kz/maintenance/contact',
+    url: 'https://www.lukosgroup.kz/maintenance/contact',
     siteName: 'LUKOS GROUP',
     locale: 'ru_KZ',
     type: 'website',

@@ -13,10 +13,11 @@ export const metadata: Metadata = {
   title: 'Lukos Maintenance — обслуживание и ремонт промышленного оборудования | LUKOS GROUP',
   description:
     'Lukos Maintenance — сервисное обслуживание и ремонт динамического оборудования на производстве: приводы, редукторы, насосы, конвейеры. Собственная бригада на объекте заказчика, учёт работ в SAP заказчика.',
+  alternates: { canonical: 'https://www.lukosgroup.kz/maintenance' },
   openGraph: {
     title: 'Lukos Maintenance — обслуживание и ремонт оборудования',
     description: 'Бригада на объекте заказчика: плановое и аварийное обслуживание, сварка, электрика, запчасти.',
-    url: 'https://lukosgroup.kz/maintenance',
+    url: 'https://www.lukosgroup.kz/maintenance',
     siteName: 'LUKOS GROUP',
     locale: 'ru_KZ',
     type: 'website',

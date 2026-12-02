@@ -22,10 +22,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title,
     description,
+    alternates: { canonical: `https://www.lukosgroup.kz/technologies/brands/${brand.slug}` },
     openGraph: {
       title,
       description,
-      url: `https://lukosgroup.kz/technologies/brands/${brand.slug}`,
+      url: `https://www.lukosgroup.kz/technologies/brands/${brand.slug}`,
       siteName: 'LUKOS GROUP',
       locale: 'ru_KZ',
       type: 'website',

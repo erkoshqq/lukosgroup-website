@@ -19,10 +19,11 @@ export const metadata: Metadata = {
   title: 'Контакты — Lukos Technologies | Заказать поставку оборудования',
   description:
     'Свяжитесь с Lukos Technologies: +7 708 594 8981, info@lukosgroup.kz. Караганда, ул. Орлова 113/2. Подберём оборудование и посчитаем стоимость по вашему ТЗ.',
+  alternates: { canonical: 'https://www.lukosgroup.kz/technologies/contact' },
   openGraph: {
     title: 'Контакты — Lukos Technologies',
     description: 'Заявка на поставку ИТ-оборудования.',
-    url: 'https://lukosgroup.kz/technologies/contact',
+    url: 'https://www.lukosgroup.kz/technologies/contact',
     siteName: 'LUKOS GROUP',
     locale: 'ru_KZ',
     type: 'website',

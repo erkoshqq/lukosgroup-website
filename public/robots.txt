@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-Sitemap: https://lukosgroup-website.vercel.app/sitemap.xml
+Sitemap: https://www.lukosgroup.kz/sitemap.xml
