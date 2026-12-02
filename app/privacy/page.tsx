@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Политика конфиденциальности | LUKOS GROUP',
   description:
     'Политика конфиденциальности сайта lukosgroup.kz: какие персональные данные мы собираем, зачем, как храним и как вы можете отозвать согласие.',
-  alternates: { canonical: 'https://lukosgroup.kz/privacy' },
+  alternates: { canonical: 'https://www.lukosgroup.kz/privacy' },
 }
 
 export default function Page() {

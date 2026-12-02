@@ -14,10 +14,11 @@ export const metadata: Metadata = {
   title: 'Оборудование — Lukos Technologies | Серверы, СХД, сети, ИБП',
   description:
     'Поставка серверного оборудования, систем хранения данных, сетевых решений, рабочих станций, ИБП и печатной техники ведущих производителей. Lukos Technologies, Казахстан.',
+  alternates: { canonical: 'https://www.lukosgroup.kz/technologies/products' },
   openGraph: {
     title: 'Оборудование — Lukos Technologies',
     description: 'Серверы, СХД, сети, рабочие станции, ИБП и печатная техника.',
-    url: 'https://lukosgroup.kz/technologies/products',
+    url: 'https://www.lukosgroup.kz/technologies/products',
     siteName: 'LUKOS GROUP',
     locale: 'ru_KZ',
     type: 'website',

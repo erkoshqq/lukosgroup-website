@@ -17,7 +17,7 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
     "provider": {
       "@type": "Organization",
       "name": "LUKOS GROUP",
-      "url": "https://lukosgroup.kz",
+      "url": "https://www.lukosgroup.kz",
       "telephone": "+77089537178",
       "address": {
         "@type": "PostalAddress",
@@ -26,7 +26,7 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
       }
     },
     "areaServed": "Kazakhstan",
-    "url": `https://lukosgroup.kz/engineering/services/${service.id}`
+    "url": `https://www.lukosgroup.kz/engineering/services/${service.id}`
   };
   
   const Icon = service.icon;

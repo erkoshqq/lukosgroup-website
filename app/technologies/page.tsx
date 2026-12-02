@@ -15,10 +15,11 @@ export const metadata: Metadata = {
   title: 'Lukos Technologies — поставка ИТ-инфраструктуры, серверов и СХД | LUKOS GROUP',
   description:
     'Lukos Technologies — комплексные поставки серверного оборудования, систем хранения данных и сетевых решений для бизнеса и государственного сектора. Официальный дилер Lenovo, Dell, HP, HPE, Huawei, Cisco и других.',
+  alternates: { canonical: 'https://www.lukosgroup.kz/technologies' },
   openGraph: {
     title: 'Lukos Technologies — поставка ИТ-инфраструктуры',
     description: 'Серверы, СХД и сети: подбор по ТЗ, поставка, монтаж и настройка.',
-    url: 'https://lukosgroup.kz/technologies',
+    url: 'https://www.lukosgroup.kz/technologies',
     siteName: 'LUKOS GROUP',
     locale: 'ru_KZ',
     type: 'website',

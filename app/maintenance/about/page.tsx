@@ -11,10 +11,11 @@ export const metadata: Metadata = {
   title: 'О направлении — Lukos Maintenance | LUKOS GROUP',
   description:
     'Lukos Maintenance — сервисное направление группы компаний LUKOS: обслуживание и ремонт динамического оборудования на производственных предприятиях. Опыт на действующем пищевом производстве.',
+  alternates: { canonical: 'https://www.lukosgroup.kz/maintenance/about' },
   openGraph: {
     title: 'О направлении — Lukos Maintenance',
     description: 'Сервис и ремонт оборудования на производстве, опора на группу компаний LUKOS.',
-    url: 'https://lukosgroup.kz/maintenance/about',
+    url: 'https://www.lukosgroup.kz/maintenance/about',
     siteName: 'LUKOS GROUP',
     locale: 'ru_KZ',
     type: 'website',

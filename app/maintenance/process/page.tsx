@@ -9,10 +9,11 @@ export const metadata: Metadata = {
   title: 'Как работаем — Lukos Maintenance | Сервис на объекте заказчика',
   description:
     'Порядок работы Lukos Maintenance: заявка от предприятия, выезд бригады, учёт работ в SAP заказчика, акт выполненных работ. Соблюдение требований ОТ и ПБ.',
+  alternates: { canonical: 'https://www.lukosgroup.kz/maintenance/process' },
   openGraph: {
     title: 'Как работаем — Lukos Maintenance',
     description: 'От заявки до акта: бригада на объекте, работа в системах заказчика.',
-    url: 'https://lukosgroup.kz/maintenance/process',
+    url: 'https://www.lukosgroup.kz/maintenance/process',
     siteName: 'LUKOS GROUP',
     locale: 'ru_KZ',
     type: 'website',

@@ -11,10 +11,11 @@ export const metadata: Metadata = {
   title: 'Услуги — Lukos Maintenance | Обслуживание и ремонт оборудования',
   description:
     'Плановое и аварийное обслуживание, ремонт приводов, редукторов, насосов, конвейеров и линий упаковки. Сварочные и слесарные работы, электромонтаж, запчасти, вибродиагностика, датчики и КИПиА.',
+  alternates: { canonical: 'https://www.lukosgroup.kz/maintenance/services' },
   openGraph: {
     title: 'Услуги — Lukos Maintenance',
     description: 'Обслуживание и ремонт динамического оборудования на производстве.',
-    url: 'https://lukosgroup.kz/maintenance/services',
+    url: 'https://www.lukosgroup.kz/maintenance/services',
     siteName: 'LUKOS GROUP',
     locale: 'ru_KZ',
     type: 'website',

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'Условия использования сайта | LUKOS GROUP',
   description:
     'Условия использования сайта lukosgroup.kz: информационный характер материалов, права на контент, товарные знаки партнёров, ограничение ответственности.',
-  alternates: { canonical: 'https://lukosgroup.kz/terms' },
+  alternates: { canonical: 'https://www.lukosgroup.kz/terms' },
 }
 
 export default function Page() {

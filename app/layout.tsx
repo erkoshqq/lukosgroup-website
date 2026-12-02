@@ -4,7 +4,7 @@ import { Analytics } from '@vercel/analytics/react';
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://lukosgroup.kz'),
+  metadataBase: new URL('https://www.lukosgroup.kz'),
 
   // Запасные значения для страниц, которые не задали свои
   title: 'LUKOS GROUP — Инженерия, технологии и промышленный сервис',

@@ -19,10 +19,10 @@ export default function DivisionJsonLd({
     parentOrganization: {
       "@type": "Organization",
       name: "LUKOS GROUP",
-      url: "https://lukosgroup.kz",
+      url: "https://www.lukosgroup.kz",
     },
     description,
-    url: `https://lukosgroup.kz/${brand}`,
+    url: `https://www.lukosgroup.kz/${brand}`,
     email: contactInfo.email.label,
     telephone: phones.map((p) => p.href.replace("tel:", "")),
     contactPoint: phones.map((p) => ({

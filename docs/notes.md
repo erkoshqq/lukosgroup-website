@@ -24,6 +24,13 @@ Merged: #1 cleanup, #2 numbers+Strela+map, #3 engineering-fixes. No open PRs.
 - JSON-LD: shared DivisionJsonLd (name, all direction phones, email, Karaganda address) in all three layouts.
 - Footer of every direction has column "Группа LUKOS": link to group home + the other two directions (same style everywhere). Email everywhere info@lukosgroup.kz.
 
+## SEO (2026-12-02)
+- Primary domain: https://www.lukosgroup.kz (apex redirects to www — confirmed by user). All metadataBase/canonical/og/sitemap/JSON-LD use www.
+- Every page has canonical (alternates) = its own www URL; titles unique, 1 h1 per page.
+- robots.txt -> www sitemap, Disallow /api/. *.vercel.app gets X-Robots-Tag noindex (next.config headers).
+- Old pre-restructure URLs 308 -> new: /contact,/about,/services,/services/:slug,/projects,/request,/blog (-> /engineering).
+- To do by user: Google Search Console + Yandex Webmaster: submit sitemap, inspect old URLs, Google Business Profile.
+
 ## Engineering
 Layout: JSON-LD (phone+address); round widget; CTAConsultation at bottom of every page (gradient bg, 3 phones, validated form).
 Pages: home (video hero, AboutIntro counters 3500+/7/14/26 + certificates + principles, ServicesSlider, CompletedProjects, Instruments3 27 items, ClientsMarquee), about, services + 6 service pages (~300-400 words, no price/terms/FAQ), projects (map + 12 cards: 11 images missing, 5-12 template placeholders), contact, blog (stub, unlinked), request -> redirect.
