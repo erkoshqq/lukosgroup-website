@@ -64,13 +64,15 @@ Hero + 3 cards + footer; "Связаться" -> footer contacts; no form. Pepsi
 Legend: [me] can do without user data · [user] needs answer/material · [law] lawyer question.
 
 ### Critical
-- [ ] [me] Eng home ServicesSlider: watermark renders service.id slug ("technical-inspection") instead of 01..06; links go to /services/<id> (redirect hop) → /engineering/services/<id>, use Link.
-- [ ] [me] Hide template projects 5–12 (ЖК «Северное сияние», ТЦ «Меридиан», «Бизнес-центр», мост и т.д.) + 11 broken images in ProjectsPage until real ~30 projects arrive [user].
-- [ ] [me] Hide "Скачать презентацию" (presentation.pdf 404) until PDF exists [user]; hide Strela-P card until strela-p.jpg [user].
+- [x] (2026-12-14) Project modal: page scrolled instead of modal (Lenis). Fix: shared useScrollLock (html overflow hidden + lenis.stop, Esc closes) + data-lenis-prevent; applied to project modal, certificate/about/services lightboxes, mobile menu. Lenis disabled on prefers-reduced-motion. MISSED in audit — always test modals/scroll inside overlays.
+- [x] (2026-12-14) Strela-P hidden until photo (Instruments3 filters items without img; set img to /instrum/strela-p.jpg when added).
+- [x] (2026-12-14) [me] Eng home ServicesSlider: watermark renders service.id slug ("technical-inspection") instead of 01..06; links go to /services/<id> (redirect hop) → /engineering/services/<id>, use Link.
+- [x] (2026-12-14) Projects are REAL (user) — kept; missing photos now show placeholder «Фото готовится» (image: ""). Was: [me] Hide template projects 5–12 (ЖК «Северное сияние», ТЦ «Меридиан», «Бизнес-центр», мост и т.д.) + 11 broken images in ProjectsPage until real ~30 projects arrive [user].
+- [x] (2026-12-14) [me] Hide "Скачать презентацию" (PRESENTATION_URL const in engineering/HomePage.tsx) (presentation.pdf 404) until PDF exists [user]; hide Strela-P card until strela-p.jpg [user].
 - [ ] [user] Unverifiable figures: "70% снижение риска аварий" (eng about), "точность 99.4%" (defectoscopy slider+meta), "Точность 100%" (lab meta), "100% покрытие РК", "100% выполненных работ" (user said keep 100%), "безупречная репутация".
 - [ ] [user] Conflicting figures: clients "Более 100+ компаний" (home, also double "более") vs "150+ довольных клиентов" (contacts); equipment "14 видов НК" vs "27 единиц" vs "9 методов"; Maint about "с 6-летней историей" vs "более 7 лет".
 - [ ] [user] "Лицензированная лаборатория" vs "аккредитованная лаборатория" (eng metas) — one correct wording + doc number.
-- [ ] [me] Forms security: honeypot + rate limit, server-side validation name/phone, don't return Bitrix error text to client, fail loudly if BITRIX_WEBHOOK_URL missing.
+- [x] (2026-12-14) [me] Forms security (honeypot `website`, 5/10min per IP, server validation, generic errors, missing env logged): honeypot + rate limit, server-side validation name/phone, don't return Bitrix error text to client, fail loudly if BITRIX_WEBHOOK_URL missing.
 - [ ] [law] Privacy policy: operator must be legal entity (ТОО + БИН), not "группа компаний"; KZ personal-data localization (Bitrix24 cloud servers outside KZ?); consent checkbox vs "нажимая кнопку".
 
 ### Group home (/)

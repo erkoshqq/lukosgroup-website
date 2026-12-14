@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState, useRef } from "react";
+import { useCallback, useState, useRef } from "react";
+import useScrollLock from "./useScrollLock";
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import Image from "next/image";
 
@@ -17,6 +18,8 @@ const certificates = [
 
 export default function CertificatesSlider() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const closeImage = useCallback(() => setSelectedImage(null), []);
+  useScrollLock(Boolean(selectedImage), closeImage);
   const sliderRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: "left" | "right") => {
@@ -134,8 +137,11 @@ export default function CertificatesSlider() {
         <div
           className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4"
           onClick={() => setSelectedImage(null)}
+          role="dialog"
+          aria-modal="true"
         >
           <button
+            aria-label="Закрыть"
             className="absolute top-4 right-4 w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors"
             onClick={() => setSelectedImage(null)}
           >

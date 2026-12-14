@@ -1,15 +1,15 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
-import { ChevronDown, Check, FileText, Search, Microscope, Calculator, Layers, X, CameraIcon } from "lucide-react";
+import { useCallback, useState } from "react";
+import useScrollLock from "../../components/useScrollLock";
+import { ChevronDown, Check, Search, X } from "lucide-react";
 import { services } from "./data";
 import Link from "next/link";
 
 
 export default function ServicesPage() {
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
-  const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
 const [expandedIds, setExpandedIds] = useState<string[]>([]);
 const toggleService = (id: string) => {
   // Переключает открыто/закрыто
@@ -20,36 +20,13 @@ const toggleService = (id: string) => {
   );
 };
 
-const scrollToService = (id: string) => {
-  // ВСЕГДА открываем (даже если уже открыта)
-  if (!expandedIds.includes(id)) {
-    setExpandedIds(prev => [...prev, id]);
-  }
-  
-  // Скроллим к услуге
-  setTimeout(() => {
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 100;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
-      
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
-      });
-    }
-  }, 50);
-};
 
-  const openLightbox = (image: string, index: number = 0) => {
+  const openLightbox = (image: string) => {
     setLightboxImage(image);
-    setActiveGalleryIndex(index);
   };
 
-  const closeLightbox = () => {
-    setLightboxImage(null);
-  };
+  const closeLightbox = useCallback(() => setLightboxImage(null), []);
+  useScrollLock(Boolean(lightboxImage), closeLightbox);
 
   return (
     <>
@@ -176,7 +153,7 @@ const scrollToService = (id: string) => {
                               {/* Main Image */}
                               <div 
                                 className="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer group"
-                                onClick={() => openLightbox(service.image, 0)}
+                                onClick={() => openLightbox(service.image)}
                               >
                                 <img 
                                   src={service.image} 
@@ -195,7 +172,7 @@ const scrollToService = (id: string) => {
                                     <div 
                                       key={idx}
                                       className="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer group"
-                                      onClick={() => openLightbox(img, idx + 1)}
+                                      onClick={() => openLightbox(img)}
                                     >
                                       <img 
                                         src={img} 
@@ -210,7 +187,7 @@ const scrollToService = (id: string) => {
                                   {service.galleryImages.length > 3 && (
                                     <div 
                                       className="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer group bg-blue-900/90 flex items-center justify-center"
-                                      onClick={() => openLightbox(service.galleryImages[3], 4)}
+                                      onClick={() => openLightbox(service.galleryImages[3])}
                                     >
                                       <span className="text-white text-2xl font-semibold">
                                         +{service.galleryImages.length - 3}
@@ -300,9 +277,12 @@ const scrollToService = (id: string) => {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4"
             onClick={closeLightbox}
+            role="dialog"
+            aria-modal="true"
           >
             <button
               onClick={closeLightbox}
+              aria-label="Закрыть"
               className="absolute top-4 right-4 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"
             >
               <X className="w-6 h-6 text-white" />
