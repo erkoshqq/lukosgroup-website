@@ -135,3 +135,16 @@ Legend: [me] can do without user data · [user] needs answer/material · [law] l
 - [ ] [me] "Подробнее" only on hover → visible on touch; chat widget overlap on mobile.
 - [ ] [user] Instagram link same for all directions — separate accounts?
 - [ ] [blocked] Lighthouse run was blocked by environment safety check; user can ask explicitly to retry.
+
+## Permit documents (public/certificates, checked 2026-12-14)
+Legal entity of Engineering: ТОО «LKS Engineering», БИН 220240040704, Караганда, ул. Орлова 113/2.
+Slider (CertificatesSlider) shows 1,2,3,5,7,8 with captions «Сертификат N» (meaningless).
+- 1–2: Государственная ЛИЦЕНЗИЯ № 25031217 от 08.09.2025, изыскательская деятельность, класс 1 (инж.-геологические и инж.-геодезические работы); лицензиар — Управление ГАСК Карагандинской обл. → «Государственная лицензия» on site was TRUE (I replaced it with accreditation in PR #12 without checking — restore).
+- 3: Аттестат на работы в области промышленной безопасности KZ81VEK00017219 от 03.12.2024, 5 лет (до 03.12.2029): экспертиза ПБ (технологии, тех. устройства, материалы на ОПО; проектная документация по недропользованию; опасные тех. устройства). → «экспертиза ПБ» claim is real.
+- 4 (NOT shown): аккредитация KZ57VWC00206179 (LKS Engineering) тех. обследование I–II ур., действовала до 08.04.2026 — EXPIRED; replaced by KZ37VWC00275894 от 07.04.2026 (user) — image of new one NOT in repo.
+- 5: аккредитация KZ41VWC00252736 — инжиниринговые услуги по ТЕХНИЧЕСКОМУ НАДЗОРУ, I уровень, до 07.08.2027. → «технический надзор» is real (no service page yet).
+- 6 (NOT shown): аккредитация KZ87VWC00199043 ТОО «Lukos Group» тех. обследование, до 29.01.2026 — EXPIRED.
+- 7: ISO 45001 (СТ РК ISO 45001-2019) KZ.Q.01.0720.C25.14967, до 04.09.2028.
+- 8: ISO 9001 (СТ РК ISO 9001-2016) KZ.Q.01.0720.C25.14966, до 04.09.2028.
+- No laboratory accreditation among documents (lab wording removal in PR #12 correct).
+TODO: real captions/alt with number + validity; add new accreditation KZ37VWC00275894 image [user]; restore license wording; mention ISO 9001/45001, ПБ attestat, тех. надзор on site; legal entity for privacy policy (Engineering = LKS Engineering; Technologies/Maintenance entities? [user]).
