@@ -5,6 +5,7 @@ import { useCallback, useState } from "react";
 import useScrollLock from "../../components/useScrollLock";
 import { Calendar, MapPin, Ruler, FileText, Search, Microscope, Calculator, Layers, X, ImageOff } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import KazakhstanMap from "./KazakhstanMap";
 
 
@@ -34,14 +35,6 @@ const projects = [
       "/images/nuray2.jpg",
       "/images/nursipribor.jpg",
       "/images/photo1.jpg",
-      "/projects/project-4.jpg",
-      "/projects/project-5.jpg",
-      "/projects/project-6.jpg",
-      "/projects/project-7.jpg",
-      "/projects/project-8.jpg",
-      "/projects/project-9.jpg",
-      "/projects/project-10.jpg",
-      "/projects/project-11.jpg",
     ]
   },
   {
@@ -174,6 +167,9 @@ export default function ProjectsPage() {
   const [activeImage, setActiveImage] = useState<string | null>(null);
   const closeProject = useCallback(() => setSelectedProject(null), []);
   useScrollLock(Boolean(selectedProject), closeProject);
+  const gallery = selectedProject
+    ? (selectedProject.imageGallery?.length ? selectedProject.imageGallery : [selectedProject.image]).filter(Boolean)
+    : [];
 
   const filteredProjects = projects.filter(project => {
     const matchesCategory = selectedCategory === "all" || project.category === selectedCategory;
@@ -311,14 +307,14 @@ export default function ProjectsPage() {
                   className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer"
                 >
                   {/* Image */}
-                  <div className="relative h-64 overflow-hidden">
+                  <div className="relative aspect-[16/10] overflow-hidden">
                     {project.image ? (
                       <Image
                         src={project.image}
                         alt={project.title}
                         fill
                         sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                        className="object-cover group-hover:scale-110 transition-transform duration-500"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     ) : (
                       <NoPhoto />
@@ -375,111 +371,95 @@ export default function ProjectsPage() {
       {/* Project Modal */}
       {selectedProject && (
         <div
-          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 overscroll-contain"
+          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-3 md:p-6 overscroll-contain"
           onClick={closeProject}
           role="dialog"
           aria-modal="true"
           aria-label={selectedProject.title}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
             onClick={(e) => e.stopPropagation()}
             data-lenis-prevent
-            className="relative bg-white rounded-2xl max-w-[1100px] w-full max-h-[90vh] overflow-y-auto overscroll-contain"
+            className={`relative bg-white rounded-2xl w-full max-h-[92vh] overflow-y-auto overscroll-contain grid ${gallery.length ? "max-w-[1200px] lg:grid-cols-[1.15fr_1fr]" : "max-w-[640px]"}`}
           >
-            {/* Close Button */}
             <button
               onClick={closeProject}
               aria-label="Закрыть"
-              className="sticky float-right top-4 mr-4 -mb-10 w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors shadow-lg z-10"
+              className="absolute top-3 right-3 w-10 h-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center hover:bg-white transition-colors shadow-lg z-20"
             >
-              <X className="w-6 h-6 text-gray-600" />
+              <X className="w-5 h-5 text-gray-700" />
             </button>
 
-            {/* Image */}
-            <div className="relative h-56 md:h-80 rounded-t-2xl overflow-hidden">
-            {activeImage ? (
-              <Image
-                src={activeImage}
-                alt={selectedProject.title}
-                fill
-                sizes="(min-width: 1100px) 1100px, 100vw"
-                className="object-cover"
-              />
-            ) : (
-              <NoPhoto />
-            )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-            </div>
-
-            {/* Content */}
-            <div className="p-8">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">
-                {selectedProject.title}
-              </h2>
-              
-              <p className="text-gray-600 text-lg leading-relaxed mb-6">
-                {selectedProject.description}
-              </p>
-
-              {/* Details Grid */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <p className="text-gray-500 text-sm mb-1">Дата</p>
-                  <p className="font-semibold text-gray-900">{selectedProject.date}</p>
-                </div>
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <p className="text-gray-500 text-sm mb-1">Локация</p>
-                  <p className="font-semibold text-gray-900">{selectedProject.location}</p>
-                </div>
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <p className="text-gray-500 text-sm mb-1">Площадь</p>
-                  <p className="font-semibold text-gray-900">{selectedProject.area}</p>
-                </div>
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <p className="text-gray-500 text-sm mb-1">Услуги</p>
-                  <p className="font-semibold text-gray-900">{selectedProject.services.length}</p>
-                </div>
+            {/* Фото: без обрезки по высоте — пропорции фото 4:3 сохраняются. Нет фото — блок не показываем */}
+            {gallery.length > 0 && (
+            <div className="bg-gray-100 lg:rounded-l-2xl rounded-t-2xl lg:rounded-tr-none overflow-hidden">
+              <div className="relative aspect-[4/3]">
+                {activeImage ? (
+                  <Image
+                    src={activeImage}
+                    alt={selectedProject.title}
+                    fill
+                    sizes="(min-width: 1024px) 640px, 100vw"
+                    className="object-cover"
+                  />
+                ) : (
+                  <NoPhoto />
+                )}
               </div>
-
-              {/* Services List */}
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">Выполненные услуги:</h3>
-                <div className="flex flex-wrap gap-2">
-                  {selectedProject.services.map((service, i) => (
-                    <span key={i} className="bg-blue-100 text-blue-900 px-4 py-2 rounded-lg text-sm font-medium">
-                      {service}
-                    </span>
+              {gallery.length > 1 && (
+                <div className="flex gap-2 p-3 overflow-x-auto">
+                  {gallery.map((img, i) => (
+                    <button
+                      key={img}
+                      onClick={() => setActiveImage(img)}
+                      aria-label={`Фото ${i + 1}`}
+                      className={`relative w-20 h-14 shrink-0 rounded-md overflow-hidden ring-2 transition ${activeImage === img ? "ring-blue-700" : "ring-transparent opacity-70 hover:opacity-100"}`}
+                    >
+                      <Image src={img} alt="" fill sizes="80px" className="object-cover" />
+                    </button>
                   ))}
                 </div>
-              </div>
-
-              {/* HERE — ПУНКТ 4 (галерея) */}
-              {selectedProject.imageGallery?.length && selectedProject.imageGallery.length > 1 && (
-                <div className="mt-8">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">Фотографии с объекта:</h3>
-
-                  <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-                    {selectedProject.imageGallery?.map((img, i) => (
-                      <div
-                        key={i}
-                        className={`relative w-32 h-20 rounded-lg overflow-hidden cursor-pointer border
-                          ${activeImage === img ? "border-blue-600" : "border-transparent"}`}
-                        onClick={() => setActiveImage(img)}
-                      >
-                        <Image
-                          src={img}
-                          alt="project photo"
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </div>
               )}
+            </div>
+            )}
+
+            {/* Описание */}
+            <div className="p-6 md:p-8 flex flex-col">
+              <div className="flex flex-wrap gap-2 mb-4 pr-10">
+                {selectedProject.services.map((service) => (
+                  <span key={service} className="bg-blue-50 text-blue-900 px-3 py-1 rounded-full text-xs font-medium">
+                    {service}
+                  </span>
+                ))}
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 leading-tight">
+                {selectedProject.title}
+              </h2>
+              <p className="text-gray-600 leading-relaxed mb-6">{selectedProject.description}</p>
+
+              <dl className="grid grid-cols-3 gap-3 mb-8">
+                <div className="bg-gray-50 p-3 rounded-lg">
+                  <dt className="text-gray-500 text-xs mb-1 flex items-center gap-1"><Calendar className="w-3.5 h-3.5" />Год</dt>
+                  <dd className="font-semibold text-gray-900">{selectedProject.date}</dd>
+                </div>
+                <div className="bg-gray-50 p-3 rounded-lg">
+                  <dt className="text-gray-500 text-xs mb-1 flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />Город</dt>
+                  <dd className="font-semibold text-gray-900">{selectedProject.location}</dd>
+                </div>
+                <div className="bg-gray-50 p-3 rounded-lg">
+                  <dt className="text-gray-500 text-xs mb-1 flex items-center gap-1"><Ruler className="w-3.5 h-3.5" />{sizeLabel(selectedProject.area)}</dt>
+                  <dd className="font-semibold text-gray-900 whitespace-nowrap">{selectedProject.area}</dd>
+                </div>
+              </dl>
+
+              <Link
+                href="/engineering/contact"
+                className="mt-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-900 text-white rounded-lg hover:bg-blue-800 transition-colors font-medium"
+              >
+                Обсудить похожий объект
+              </Link>
             </div>
           </motion.div>
         </div>
@@ -506,4 +486,9 @@ function NoPhoto() {
       <span className="text-sm">Фото готовится</span>
     </div>
   );
+}
+
+// «1800 м» — протяжённость (сети, мосты), «8500 м²» — площадь
+function sizeLabel(area: string) {
+  return area.trim().endsWith("м²") ? "Площадь" : "Длина";
 }
