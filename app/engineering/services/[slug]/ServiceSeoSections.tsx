@@ -15,7 +15,7 @@ export function ServiceFacts({ content }: { content: ServiceSeoContent }) {
           <div key={f.label} className="rounded-xl p-4 md:p-5 border border-white/20 bg-white/5 backdrop-blur-sm">
             <Icon className="w-5 h-5 text-blue-300 mb-3" />
             <p className="text-xs uppercase tracking-wider text-blue-200 mb-1">{f.label}</p>
-            <p className="text-xl md:text-2xl font-bold text-white">{f.value}</p>
+            <p className="text-lg sm:text-xl md:text-2xl font-bold text-white break-words">{f.value}</p>
             {f.note && <p className="text-sm text-blue-200/80 mt-1">{f.note}</p>}
           </div>
         );
@@ -83,11 +83,12 @@ export function ServiceMandatory({ content }: { content: ServiceSeoContent }) {
 // Что получает заказчик + кто принимает заключение
 export function ServiceDeliverables({ content }: { content: ServiceSeoContent }) {
   return (
-    <div className="grid lg:grid-cols-2 gap-10">
+    <div className={`grid gap-10 ${content.accepters ? "lg:grid-cols-2" : ""}`}>
       <div>
         <H2>{content.deliverables.title}</H2>
         <Bullets items={content.deliverables.items} />
       </div>
+      {content.accepters && (
       <div className="p-6 md:p-8 bg-blue-900 text-white rounded-2xl self-start">
         <h2 className="text-2xl font-semibold mb-6">Кто принимает наше заключение</h2>
         <ul className="space-y-3">
@@ -99,6 +100,7 @@ export function ServiceDeliverables({ content }: { content: ServiceSeoContent })
           ))}
         </ul>
       </div>
+      )}
     </div>
   );
 }
