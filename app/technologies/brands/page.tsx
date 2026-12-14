@@ -37,7 +37,7 @@ export default function Page() {
           <SectionHeading
             eyebrow="ОФИЦИАЛЬНЫЙ ДИЛЕР"
             title="Наши партнёры"
-            description="Бренды, по которым мы работаем как официальный дилер"
+            description="Основные производители, с которыми мы работаем. Полный список брендов значительно шире — уточните нужный у менеджера"
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {brandList.map((b, i) => (

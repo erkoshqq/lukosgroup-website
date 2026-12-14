@@ -6,7 +6,8 @@ Merged: #1 cleanup, #2 numbers+Strela+map, #3 engineering-fixes. No open PRs.
 - While discussing: do NOT push or open PRs. Only when user says "делай/исправляй". Merging allowed when user asks (user said "сделай сам").
 - Pepsi must NOT be mentioned anywhere.
 - No "procurement assistance" wording that implies collusion; only "участие в закупках в качестве поставщика".
-- Figures: 3500+ objects, 7 лет (everywhere incl. Maintenance), 26 экспертов, 12,3 млн м² keep, "100%" keep, 150+ довольных клиентов on Eng contacts keep, "9 методик НК / 30 м / 3D" keep.
+- Figures (updated 2026-12-14): clients «более 150» everywhere (Eng home + contacts); 14 видов оборудования НК and 26 instruments both correct (user); 70% → replaced by «26 экспертов»; 99.4% and ±1 мм removed (±1 мм → «3D лазерное сканирование»); «Государственная лицензия» → «Аккредитация I и II уровней»; lab «лицензированная/аккредитованная» wording removed (no lab accreditation confirmed); Technologies: official dealer of MANY more brands than the 12 listed (user) — «150+ брендов — официальный дилер» is OK, brands page says list is partial.
+- Figures (older): 3500+ objects, 7 лет (everywhere incl. Maintenance), 26 экспертов, 12,3 млн м² keep, "100%" keep, 150+ довольных клиентов on Eng contacts keep, "9 методик НК / 30 м / 3D" keep.
 - Map regions = 3500 total (W/C bigger, S smaller, N/E ~equal) — illustrative, not real data.
 - Video and big PNGs in public/images: don't touch (will change).
 - Projects catalog: user will add ~30 real projects later (NDA on rest). Don't touch now.
@@ -70,9 +71,9 @@ Legend: [me] can do without user data · [user] needs answer/material · [law] l
 - [x] (2026-12-14) [me] Eng home ServicesSlider: watermark renders service.id slug ("technical-inspection") instead of 01..06; links go to /services/<id> (redirect hop) → /engineering/services/<id>, use Link.
 - [x] (2026-12-14) Projects are REAL (user) — kept; missing photos now show placeholder «Фото готовится» (image: ""). Was: [me] Hide template projects 5–12 (ЖК «Северное сияние», ТЦ «Меридиан», «Бизнес-центр», мост и т.д.) + 11 broken images in ProjectsPage until real ~30 projects arrive [user].
 - [x] (2026-12-14) [me] Hide "Скачать презентацию" (PRESENTATION_URL const in engineering/HomePage.tsx) (presentation.pdf 404) until PDF exists [user]; hide Strela-P card until strela-p.jpg [user].
-- [ ] [user] Unverifiable figures: "70% снижение риска аварий" (eng about), "точность 99.4%" (defectoscopy slider+meta), "Точность 100%" (lab meta), "100% покрытие РК", "100% выполненных работ" (user said keep 100%), "безупречная репутация".
-- [ ] [user] Conflicting figures: clients "Более 100+ компаний" (home, also double "более") vs "150+ довольных клиентов" (contacts); equipment "14 видов НК" vs "27 единиц" vs "9 методов"; Maint about "с 6-летней историей" vs "более 7 лет".
-- [ ] [user] "Лицензированная лаборатория" vs "аккредитованная лаборатория" (eng metas) — one correct wording + doc number.
+- [x] (2026-12-14) Unverifiable figures resolved (see Figures): "70% снижение риска аварий" (eng about), "точность 99.4%" (defectoscopy slider+meta), "Точность 100%" (lab meta), "100% покрытие РК", "100% выполненных работ" (user said keep 100%), "безупречная репутация".
+- [x] (2026-12-14) Conflicting figures resolved: clients "Более 100+ компаний" (home, also double "более") vs "150+ довольных клиентов" (contacts); equipment "14 видов НК" vs "27 единиц" vs "9 методов"; Maint about "с 6-летней историей" vs "более 7 лет".
+- [x] (2026-12-14) "Лицензированная лаборатория" vs "аккредитованная лаборатория" (eng metas) — one correct wording + doc number.
 - [x] (2026-12-14) [me] Forms security (honeypot `website`, 5/10min per IP, server validation, generic errors, missing env logged): honeypot + rate limit, server-side validation name/phone, don't return Bitrix error text to client, fail loudly if BITRIX_WEBHOOK_URL missing.
 - [ ] [law] Privacy policy: operator must be legal entity (ТОО + БИН), not "группа компаний"; KZ personal-data localization (Bitrix24 cloud servers outside KZ?); consent checkbox vs "нажимая кнопку".
 
@@ -100,7 +101,7 @@ Legend: [me] can do without user data · [user] needs answer/material · [law] l
 - [ ] [later] Video 21 MB + 6 PNG ~14 MB → WebP/AVIF, compressed video + poster (user: will be replaced).
 
 ### Technologies
-- [ ] [me] Hero stat "150+ брендов - официальный дилер" → "12 — официальный дилер / 150+ брендов поставляем"; hyphen→dash.
+- [x] (2026-12-14, dash fixed; user: dealer of 150+ is true) Hero stat "150+ брендов - официальный дилер" → "12 — официальный дилер / 150+ брендов поставляем"; hyphen→dash.
 - [ ] [me] Home process step 3 "Поставка" text is about alternatives → rewrite.
 - [ ] [me] "Печатная техника — Печатная техника для офиса и бизнеса" tautology.
 - [ ] [user] "Работаем напрямую с мировыми брендами" true (or via distributors)?
@@ -113,7 +114,7 @@ Legend: [me] can do without user data · [user] needs answer/material · [law] l
 - [ ] [me] Titles 77/84 chars, descriptions 198–212 → trim.
 
 ### Maintenance
-- [ ] [me] About "с 6-летней историей" → 7 лет.
+- [x] (2026-12-14) About "с 6-летней историей" → 7 лет.
 - [ ] [user] Emergency hours: site says Mon–Fri 9–18 but promises emergency service — 24/7 number?
 - [ ] [user] "Поверка датчиков" — accreditation for поверка? else "обслуживание и калибровка".
 - [ ] [me] "Где мы работаем" (mining, metallurgy, cement) reads as experience → "С чем готовы работать" unless confirmed [user].

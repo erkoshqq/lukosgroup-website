@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Building2, Target, MapPin, TrendingUp, Shield, Search, Microscope, FileCheck, ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
+import { Building2, Users, MapPin, TrendingUp, Shield, Search, Microscope, FileCheck, ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import { useCallback, useState, useRef } from "react";
 import useScrollLock from "../../components/useScrollLock";
 import Image from "next/image";
@@ -107,11 +107,11 @@ export default function AboutPageHero() {
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
-                    <Target className="w-5 h-5 text-blue-400" />
+                    <Users className="w-5 h-5 text-blue-400" />
                   </div>
                 </div>
-                <p className="text-3xl font-bold text-white mb-1">70%</p>
-                <p className="text-sm text-gray-400">снижение риска аварий</p>
+                <p className="text-3xl font-bold text-white mb-1">26</p>
+                <p className="text-sm text-gray-400">экспертов в команде</p>
               </div>
 
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
