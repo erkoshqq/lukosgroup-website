@@ -13,6 +13,9 @@ const EquipmentAppleDock = dynamic(
   { ssr: false }
 );
 
+// Ссылка на презентацию. Пустая — кнопка скрыта. Положите PDF в public и впишите "/presentation.pdf".
+const PRESENTATION_URL = "";
+
 export default function HomePage() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -117,7 +120,8 @@ export default function HomePage() {
                   Получить консультацию
                 </a>
                 
-                <a href="/presentation.pdf"
+                {PRESENTATION_URL && (
+                <a href={PRESENTATION_URL}
                   download
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/30 text-white font-medium rounded-lg hover:bg-white/10 transition-colors text-sm md:text-base"
                 >
@@ -126,6 +130,7 @@ export default function HomePage() {
                   </svg>
                   Скачать презентацию
                 </a>
+                )}
               </motion.div>
             </div>
 

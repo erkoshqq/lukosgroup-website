@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { Calendar, MapPin, Ruler, FileText, Search, Microscope, Calculator, Layers, X } from "lucide-react";
+import { useCallback, useState } from "react";
+import useScrollLock from "../../components/useScrollLock";
+import { Calendar, MapPin, Ruler, FileText, Search, Microscope, Calculator, Layers, X, ImageOff } from "lucide-react";
 import Image from "next/image";
 import KazakhstanMap from "./KazakhstanMap";
 
@@ -51,7 +52,7 @@ const projects = [
     location: "Астана",
     date: "2021",
     area: "8500 м²",
-    image: "/projects/project-2.jpg",
+    image: "",
     services: ["Техническое обследование", "Поверочный расчёт"]
   },
   {
@@ -62,7 +63,7 @@ const projects = [
     location: "Алматы",
     date: "2021",
     area: "3200 м²",
-    image: "/projects/project-3.jpg",
+    image: "",
     services: ["Техническое обследование", "Лабораторные испытания"]
   },
   {
@@ -73,7 +74,7 @@ const projects = [
     location: "Шымкент",
     date: "2021",
     area: "1500 м²",
-    image: "/projects/project-4.jpg",
+    image: "",
     services: ["Дефектоскопия", "Техническое обследование"]
   },
   {
@@ -84,7 +85,7 @@ const projects = [
     location: "Павлодар",
     date: "2022",
     area: "12000 м²",
-    image: "/projects/project-5.jpg",
+    image: "",
     services: ["Поверочный расчёт", "Дефектоскопия"]
   },
   {
@@ -95,7 +96,7 @@ const projects = [
     location: "Караганда",
     date: "2022",
     area: "15000 м²",
-    image: "/projects/project-6.jpg",
+    image: "",
     services: ["Техническое обследование", "Геодезическая съемка"]
   },
   {
@@ -106,7 +107,7 @@ const projects = [
     location: "Астана",
     date: "2022",
     area: "8900 м²",
-    image: "/projects/project-7.jpg",
+    image: "",
     services: ["Дефектоскопия", "Лабораторные испытания"]
   },
   {
@@ -117,7 +118,7 @@ const projects = [
     location: "Усть-Каменогорск",
     date: "2023",
     area: "450 м",
-    image: "/projects/project-8.jpg",
+    image: "",
     services: ["Геодезическая съемка", "Техническое обследование", "Дефектоскопия"]
   },
   {
@@ -128,7 +129,7 @@ const projects = [
     location: "Алматы",
     date: "2023",
     area: "6500 м²",
-    image: "/projects/project-9.jpg",
+    image: "",
     services: ["Геологические изыскания", "Техническое обследование"]
   },
   {
@@ -139,7 +140,7 @@ const projects = [
     location: "Шымкент",
     date: "2023",
     area: "5200 м²",
-    image: "/projects/project-10.jpg",
+    image: "",
     services: ["Лабораторные испытания", "Поверочный расчёт"]
   },
   {
@@ -150,7 +151,7 @@ const projects = [
     location: "Караганда",
     date: "2023",
     area: "9800 м²",
-    image: "/projects/project-11.jpg",
+    image: "",
     services: ["Поверочный расчёт", "Техническое обследование"]
   },
   {
@@ -161,7 +162,7 @@ const projects = [
     location: "Астана",
     date: "2024",
     area: "18500 м²",
-    image: "/projects/project-12.jpg",
+    image: "",
     services: ["Техническое обследование", "Дефектоскопия", "Геодезическая съемка", "Поверочный расчёт"]
   }
 ];
@@ -171,6 +172,8 @@ export default function ProjectsPage() {
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeImage, setActiveImage] = useState<string | null>(null);
+  const closeProject = useCallback(() => setSelectedProject(null), []);
+  useScrollLock(Boolean(selectedProject), closeProject);
 
   const filteredProjects = projects.filter(project => {
     const matchesCategory = selectedCategory === "all" || project.category === selectedCategory;
@@ -295,7 +298,7 @@ export default function ProjectsPage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredProjects.map((project, index) => (
+              {filteredProjects.map((project) => (
                 <motion.div
                   key={project.id}
                   initial={{ opacity: 0, y: 20 }}
@@ -309,12 +312,17 @@ export default function ProjectsPage() {
                 >
                   {/* Image */}
                   <div className="relative h-64 overflow-hidden">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
+                    {project.image ? (
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                        className="object-cover group-hover:scale-110 transition-transform duration-500"
+                      />
+                    ) : (
+                      <NoPhoto />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                     
                     {/* Services Tags */}
@@ -367,32 +375,42 @@ export default function ProjectsPage() {
       {/* Project Modal */}
       {selectedProject && (
         <div
-          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 overflow-y-auto"
-          onClick={() => setSelectedProject(null)}
+          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 overscroll-contain"
+          onClick={closeProject}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedProject.title}
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl max-w-[1100px] w-full max-h-[90vh] overflow-y-auto"
+            data-lenis-prevent
+            className="relative bg-white rounded-2xl max-w-[1100px] w-full max-h-[90vh] overflow-y-auto overscroll-contain"
           >
             {/* Close Button */}
             <button
-              onClick={() => setSelectedProject(null)}
-              className="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors shadow-lg z-10"
+              onClick={closeProject}
+              aria-label="Закрыть"
+              className="sticky float-right top-4 mr-4 -mb-10 w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors shadow-lg z-10"
             >
               <X className="w-6 h-6 text-gray-600" />
             </button>
 
             {/* Image */}
-            <div className="relative h-80">
-            <Image
-              src={activeImage!}
-              alt={selectedProject.title}
-              fill
-              className="object-cover"
-            />
+            <div className="relative h-56 md:h-80 rounded-t-2xl overflow-hidden">
+            {activeImage ? (
+              <Image
+                src={activeImage}
+                alt={selectedProject.title}
+                fill
+                sizes="(min-width: 1100px) 1100px, 100vw"
+                className="object-cover"
+              />
+            ) : (
+              <NoPhoto />
+            )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
             </div>
 
@@ -477,5 +495,15 @@ export default function ProjectsPage() {
         }
       `}</style>
     </>
+  );
+}
+
+// Заглушка, пока у проекта нет фото
+function NoPhoto() {
+  return (
+    <div className="absolute inset-0 bg-linear-to-br from-blue-900 via-blue-800 to-gray-900 flex flex-col items-center justify-center text-blue-200/70 gap-2">
+      <ImageOff className="w-8 h-8" />
+      <span className="text-sm">Фото готовится</span>
+    </div>
   );
 }

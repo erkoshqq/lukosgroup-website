@@ -1,5 +1,6 @@
 "use client";
 
+import Honeypot from "./Honeypot";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import Link from "next/link";
@@ -10,7 +11,8 @@ export default function CTAConsultation() {
     name: "",
     phone: "",
     email: "",
-    message: ""
+    message: "",
+    website: ""
   });
 
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error" | "invalid">("idle");
@@ -33,7 +35,7 @@ export default function CTAConsultation() {
 
       if (response.ok) {
         setStatus("success");
-        setFormData({ name: "", phone: "", email: "", message: "" });
+        setFormData({ name: "", phone: "", email: "", message: "", website: "" });
       } else {
         setStatus("error");
       }
@@ -140,7 +142,8 @@ export default function CTAConsultation() {
                 Оставьте заявку
               </h3>
 
-              <div className="space-y-4">
+              <div className="relative space-y-4">
+                <Honeypot value={formData.website} onChange={handleChange} />
                 {/* Name */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">

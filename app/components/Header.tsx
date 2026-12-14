@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { brands, type BrandKey } from "./brands";
 import CallMenu, { PhoneList } from "./CallMenu";
+import useScrollLock from "./useScrollLock";
 
 export default function Header({ brand }: { brand: BrandKey }) {
   const config = brands[brand];
@@ -14,6 +15,8 @@ export default function Header({ brand }: { brand: BrandKey }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [openMobileDropdown, setOpenMobileDropdown] = useState<string | null>(null);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  useScrollLock(menuOpen, closeMenu);
   const dropdownRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -127,7 +130,7 @@ export default function Header({ brand }: { brand: BrandKey }) {
           className={`absolute inset-0 bg-black/60 transition-opacity ${menuOpen ? "opacity-100" : "opacity-0"}`}
           onClick={() => setMenuOpen(false)}
         />
-        <aside className={`absolute right-0 top-0 h-full w-72 bg-blue-950 p-6 text-white transition-transform duration-300 overflow-y-auto ${menuOpen ? "translate-x-0" : "translate-x-full"}`}>
+        <aside data-lenis-prevent className={`absolute right-0 top-0 h-full w-72 bg-blue-950 p-6 text-white transition-transform duration-300 overflow-y-auto ${menuOpen ? "translate-x-0" : "translate-x-full"}`}>
           <div className="flex justify-between items-center mb-10">
             <div className="flex items-baseline gap-1 text-lg">
               <Link href="/" onClick={() => setMenuOpen(false)} className="font-light">lukos</Link>

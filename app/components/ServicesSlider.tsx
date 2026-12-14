@@ -1,6 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
+
+const MotionLink = motion.create(Link);
 import { Building2, Search, Microscope, Calculator, Layers, CameraIcon } from "lucide-react";
 
 const services = [
@@ -83,9 +86,9 @@ export default function ServicesGrid() {
             const Icon = service.icon;
             
             return (
-              <motion.a
+              <MotionLink
                 key={service.id}
-                href={`/services/${service.id}`}
+                href={`/engineering/services/${service.id}`}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -98,7 +101,7 @@ export default function ServicesGrid() {
 
                 {/* Number */}
                 <div className="absolute top-4 right-4 text-6xl font-bold text-white/5">
-                  {String(service.id).padStart(2, '0')}
+                  {String(index + 1).padStart(2, '0')}
                 </div>
 
                 {/* Icon */}
@@ -134,7 +137,7 @@ export default function ServicesGrid() {
                     </svg>
                   </div>
                 </div>
-              </motion.a>
+              </MotionLink>
             );
           })}
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Honeypot from "./Honeypot";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -29,7 +30,7 @@ export default function ContactForm({
   // Начальные значения полей (например, выбранная категория)
   defaults?: Record<string, string>;
 }) {
-  const [form, setForm] = useState<Record<string, string>>({ name: "", phone: "", email: "", message: "", ...defaults });
+  const [form, setForm] = useState<Record<string, string>>({ name: "", phone: "", email: "", message: "", website: "", ...defaults });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -50,11 +51,11 @@ export default function ContactForm({
       const res = await fetch("/api/bitrix", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: form.name, phone: form.phone, email: form.email, message, division }),
+        body: JSON.stringify({ name: form.name, phone: form.phone, email: form.email, message, division, website: form.website }),
       });
       if (res.ok) {
         setStatus("success");
-        setForm({ name: "", phone: "", email: "", message: "" });
+        setForm({ name: "", phone: "", email: "", message: "", website: "" });
       } else {
         setStatus("error");
       }
@@ -68,7 +69,8 @@ export default function ContactForm({
   const label = "block text-sm font-medium text-gray-700 mb-2";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="relative space-y-4">
+      <Honeypot value={form.website ?? ""} onChange={handleChange} />
       <div>
         <label className={label}>Ваше имя *</label>
         <input name="name" value={form.name} onChange={handleChange} required placeholder="Серик Сериков" className={input} />

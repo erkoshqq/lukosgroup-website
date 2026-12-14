@@ -1,5 +1,6 @@
 "use client";
 
+import Honeypot from "../../components/Honeypot";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Phone, Mail, MapPin, Clock, Send, User, MessageSquare } from "lucide-react";
@@ -15,7 +16,8 @@ export default function ContactPage() {
     phone: "",
     email: "",
     subject: "",
-    message: ""
+    message: "",
+    website: ""
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -62,11 +64,12 @@ export default function ContactPage() {
           email: formData.email,
           message,
           division: "Lukos Engineering",
+          website: formData.website,
         }),
       });
       if (res.ok) {
         setStatus("success");
-        setFormData({ name: "", phone: "", email: "", subject: "", message: "" });
+        setFormData({ name: "", phone: "", email: "", subject: "", message: "", website: "" });
       } else {
         setStatus("error");
       }
@@ -208,7 +211,8 @@ export default function ContactPage() {
                   Отправить сообщение
                 </h2>
 
-                <div className="space-y-5">
+                <div className="relative space-y-5">
+                  <Honeypot value={formData.website} onChange={handleChange} />
                   {/* Name */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">

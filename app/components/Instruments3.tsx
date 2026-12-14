@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 
-const equipment = [
+const allEquipment = [
   {
     "id": 1,
     "name": "OmniScan MX2",
@@ -218,11 +218,15 @@ const equipment = [
     "id": 27,
     "name": "Стрела-П",
     "category": "Динамический контроль конструкций",
-    "img": "/instrum/strela-p.jpg",
+    "img": "", // появится, когда будет фото: /instrum/strela-p.jpg
     "description": "Переносной комплекс ZETLAB для оценки технического состояния несущих конструкций по их динамическим характеристикам.",
     "specs": ["Цифровые виброметры ZET 7156", "Автономная запись до 600 часов", "Передача данных: Wi-Fi / GSM"]
   },
 ];
+
+// Приборы без фото не показываем
+const equipment = allEquipment.filter((item) => item.img);
+
 
 export default function EquipmentAppleDock() {
   const [centerIndex, setCenterIndex] = useState(0);
