@@ -59,3 +59,75 @@ Hero + 3 cards + footer; "Связаться" -> footer contacts; no form. Pepsi
 - Data from company: обследование от 3 дней; заключение ≈5 дней после; цена — индивидуально (не публикуем цифр); аккредитация KZ37VWC00275894 от 07.04.2026, уровни I и II; заключение принимают ГАСК, банки/финорганизации, суды, страховые, проектные орг., госорганы, собственники.
 - Legal base: Правила тех. обследования, приказ МПС РК № 263 от 29.05.2026 (с 01.07.2026), п.3 — 10 обязательных случаев. Old order 2015 (№702) repealed.
 - Extended blocks live in app/engineering/services/seoContent.ts (per slug) + [slug]/ServiceSeoSections.tsx, FAQPage JSON-LD. Done for all 6 service pages (PR #8). Other 5: сроки «индивидуально» (no data), no accepters block, no mandatory block. Geography: shared CITIES list (33 cities) — company travels anywhere in KZ (user). If user gives timelines per service, put them into facts.
+
+## BACKLOG — full audit 2026-12-14 (work step by step, tick off here)
+Legend: [me] can do without user data · [user] needs answer/material · [law] lawyer question.
+
+### Critical
+- [ ] [me] Eng home ServicesSlider: watermark renders service.id slug ("technical-inspection") instead of 01..06; links go to /services/<id> (redirect hop) → /engineering/services/<id>, use Link.
+- [ ] [me] Hide template projects 5–12 (ЖК «Северное сияние», ТЦ «Меридиан», «Бизнес-центр», мост и т.д.) + 11 broken images in ProjectsPage until real ~30 projects arrive [user].
+- [ ] [me] Hide "Скачать презентацию" (presentation.pdf 404) until PDF exists [user]; hide Strela-P card until strela-p.jpg [user].
+- [ ] [user] Unverifiable figures: "70% снижение риска аварий" (eng about), "точность 99.4%" (defectoscopy slider+meta), "Точность 100%" (lab meta), "100% покрытие РК", "100% выполненных работ" (user said keep 100%), "безупречная репутация".
+- [ ] [user] Conflicting figures: clients "Более 100+ компаний" (home, also double "более") vs "150+ довольных клиентов" (contacts); equipment "14 видов НК" vs "27 единиц" vs "9 методов"; Maint about "с 6-летней историей" vs "более 7 лет".
+- [ ] [user] "Лицензированная лаборатория" vs "аккредитованная лаборатория" (eng metas) — one correct wording + doc number.
+- [ ] [me] Forms security: honeypot + rate limit, server-side validation name/phone, don't return Bitrix error text to client, fail loudly if BITRIX_WEBHOOK_URL missing.
+- [ ] [law] Privacy policy: operator must be legal entity (ТОО + БИН), not "группа компаний"; KZ personal-data localization (Bitrix24 cloud servers outside KZ?); consent checkbox vs "нажимая кнопку".
+
+### Group home (/)
+- [ ] [me] ~100 words, no h2 — add short text block; add Organization JSON-LD for group; title 70→≤60, desc 196→≤160.
+- [ ] [user] "Государственная лицензия" vs accreditation wording on Eng card.
+- [ ] [me] Group header differs from directions ("lukosgroup", "Связаться" → footer) — align.
+
+### Engineering
+- [ ] [me] AboutIntro text "LUKOS GROUP — группа компаний, специализирующаяся на обследованиях" describes Eng not group; mentions "экспертиза ПБ, тех. надзор, аудит" not in services [user: are they offered?].
+- [ ] [me] CompletedProjects: "Подробнее" is a dead <button>; all 4 projects 2021.
+- [ ] [me] Instruments3: arrows without aria-label; decimals with dot (0.814 кг, 0.2–20 МГц) → comma; useEffect deps warning.
+- [ ] [me] Slider: "±1мм", "30м" → spaces; "Поверочный расчет"/"расчёт" mix.
+- [ ] [me] Eng home title 80 chars ("… | Дефектоскопия") → ≤60.
+- [ ] [me] Mobile: Eng hero h1 smaller than Tech/Maint; round chat widget overlaps stat cards on all directions.
+- [ ] [me] About: title suffix "| LUKOS GROUP" → "| Lukos Engineering"; meta "LUKOS GROUP - лидер" (hyphen, unproven "лидер"); "Lukos Group" casing; "ПРОКРУТИТЬ" label; "12.3М" → "12,3 млн".
+- [ ] [user] About: "Мобильные лаборатории" true? Photo "Военная база" OK to publish?
+- [ ] [me] Services page: ~150 words; OG title "Услуги LUKOS GROUP - Полный цикл обследования" mismatches; 7 unused vars/imports.
+- [ ] [me] Service pages metas: remove 99.4%/100%, soften "Официальное заключение о безопасности" (verification calc); descriptions 166–186 → ≤160; data.ts conclusion typo "заключение, который" → "которое".
+- [ ] [user] Timelines for 5 other services.
+- [ ] [me] Projects map: gray until hover, unusable on touch → color fill by count, tap support. "Более 3500 … проектов" vs "Найдено 12" wording.
+- [ ] [user] Projects meta names КазМунайГаз/Kazakhmys/КазАтомПром — permission to name?
+- [ ] [user] Contacts: "офис в центре города" true? Response time "в течение 1 часа в рабочее время" vs CTA "в течение часа" → unify (add "в рабочее время").
+- [ ] [me] Hours hardcoded in 3 places (Footer, ContactPage, contactInfo) → single source.
+- [ ] [later] Video 21 MB + 6 PNG ~14 MB → WebP/AVIF, compressed video + poster (user: will be replaced).
+
+### Technologies
+- [ ] [me] Hero stat "150+ брендов - официальный дилер" → "12 — официальный дилер / 150+ брендов поставляем"; hyphen→dash.
+- [ ] [me] Home process step 3 "Поставка" text is about alternatives → rewrite.
+- [ ] [me] "Печатная техника — Печатная техника для офиса и бизнеса" tautology.
+- [ ] [user] "Работаем напрямую с мировыми брендами" true (or via distributors)?
+- [ ] [me] About: "сотрудничаем…, поэтому отвечаем за качество" logic; meta "поставляет… поставляет".
+- [ ] [me/user] Category pages (6) ~90 words; brand pages (12) ~80 words same template (duplicate risk; Lenovo=ASUS description) → unique content: lines/models, typical tasks, delivery terms, warranty, FAQ.
+- [ ] [user] DIGIS is a distributor — keep as "официальный дилер"? page has no categories.
+- [ ] [me] /brands: brand names only in logo images → add text names.
+- [ ] [user] Cases, photos of deliveries, warranty, lead times, geography.
+- [ ] [me] Footer: add categories column (like Eng services column).
+- [ ] [me] Titles 77/84 chars, descriptions 198–212 → trim.
+
+### Maintenance
+- [ ] [me] About "с 6-летней историей" → 7 лет.
+- [ ] [user] Emergency hours: site says Mon–Fri 9–18 but promises emergency service — 24/7 number?
+- [ ] [user] "Поверка датчиков" — accreditation for поверка? else "обслуживание и калибровка".
+- [ ] [me] "Где мы работаем" (mining, metallurgy, cement) reads as experience → "С чем готовы работать" unless confirmed [user].
+- [ ] [me] Expand abbreviations ОТ и ПБ, КСУ, КИПиА, SAP on first use.
+- [ ] [me] Remove visible "иллюстрация" label on vibro SVG; "Новая услуга" badge will age.
+- [ ] [me] Duplicate text across home/services/process → make services/process unique.
+- [ ] [user/me] Photos, geography, cases, separate service pages (вибродиагностика, ремонт редукторов/насосов), FAQ.
+- [ ] [me] Title 82 / desc 204 → trim.
+
+### Site-wide
+- [ ] [me] Typography: hyphen→dash ("Пн–Пт: 9:00–18:00" etc.), decimal comma, unit spaces, consistent ё (choose: use ё everywhere), single brand spelling (LUKOS GROUP / Lukos Engineering …).
+- [ ] [me] OG image for all pages (none now).
+- [ ] [me] Yandex verification duplicated (layout meta + metadata.verification).
+- [ ] [me] Sitemap lastModified = build date for all pages → real dates or omit.
+- [ ] [later] Kazakh language version.
+- [ ] [me] Forms: <label htmlFor>/id, autocomplete="name"/"tel"/"email", consent checkbox [law].
+- [ ] [me] ESLint: 8 <img> → next/image, unused vars, hook deps; lenis package deprecated (@studio-freight/lenis → lenis) + respect prefers-reduced-motion; api route .tsx → .ts; JSON-LD phone hardcoded in ServiceDetailPage.
+- [ ] [me] "Подробнее" only on hover → visible on touch; chat widget overlap on mobile.
+- [ ] [user] Instagram link same for all directions — separate accounts?
+- [ ] [blocked] Lighthouse run was blocked by environment safety check; user can ask explicitly to retry.
