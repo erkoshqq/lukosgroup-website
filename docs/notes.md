@@ -54,3 +54,8 @@ Hero + 3 cards + footer; "Связаться" -> footer contacts; no form. Pepsi
 1. (done) header call button, widget everywhere, footer WhatsApp labels.
 2. Tech/Maint gaps (photos, cases).
 3. Eng service pages: price "от", terms, FAQ.
+
+## Service pages content (2026-12-14)
+- Data from company: обследование от 3 дней; заключение ≈5 дней после; цена — индивидуально (не публикуем цифр); аккредитация KZ37VWC00275894 от 07.04.2026, уровни I и II; заключение принимают ГАСК, банки/финорганизации, суды, страховые, проектные орг., госорганы, собственники.
+- Legal base: Правила тех. обследования, приказ МПС РК № 263 от 29.05.2026 (с 01.07.2026), п.3 — 10 обязательных случаев. Old order 2015 (№702) repealed.
+- Extended blocks live in app/engineering/services/seoContent.ts (per slug) + [slug]/ServiceSeoSections.tsx, FAQPage JSON-LD. Done: technical-inspection (branch service-pages, PR not merged until user approves). Next: other 5 services by same template.
