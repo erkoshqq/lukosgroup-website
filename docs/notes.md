@@ -125,6 +125,7 @@ Legend: [me] can do without user data · [user] needs answer/material · [law] l
 - [ ] [me] Title 82 / desc 204 → trim.
 
 ### Site-wide
+- [ ] [me] Mobile /engineering: 2px horizontal overflow (scrollWidth 392 at 390) — pre-existing, find source (not the menu aside, which is offscreen).
 - [ ] [me] Typography: hyphen→dash ("Пн–Пт: 9:00–18:00" etc.), decimal comma, unit spaces, consistent ё (choose: use ё everywhere), single brand spelling (LUKOS GROUP / Lukos Engineering …).
 - [ ] [me] OG image for all pages (none now).
 - [ ] [me] Yandex verification duplicated (layout meta + metadata.verification).
@@ -147,4 +148,4 @@ Slider (CertificatesSlider) shows 1,2,3,5,7,8 with captions «Сертифика
 - 7: ISO 45001 (СТ РК ISO 45001-2019) KZ.Q.01.0720.C25.14967, до 04.09.2028.
 - 8: ISO 9001 (СТ РК ISO 9001-2016) KZ.Q.01.0720.C25.14966, до 04.09.2028.
 - No laboratory accreditation among documents (lab wording removal in PR #12 correct).
-TODO: real captions/alt with number + validity; add new accreditation KZ37VWC00275894 image [user]; restore license wording; mention ISO 9001/45001, ПБ attestat, тех. надзор on site; legal entity for privacy policy (Engineering = LKS Engineering; Technologies/Maintenance entities? [user]).
+DONE 2026-12-14: block rebuilt as cards from app/components/permitDocuments.ts (kind, title, scope, №, dates, issuer, multi-page viewer); expired scans 4.jpg/6.jpg deleted; «Государственная лицензия и аккредитации» restored (Eng hero, group card); license № on geodetic/geological pages. TODO: scan of KZ37VWC00275894 [user] → put file in public/certificates and add path to images[] of 'accreditation-inspection'; consider service pages for экспертиза ПБ and технадзор [user]; legal entity for privacy policy (Engineering = LKS Engineering; Technologies/Maintenance entities? [user]).
