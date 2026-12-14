@@ -64,6 +64,7 @@ Hero + 3 cards + footer; "Связаться" -> footer contacts; no form. Pepsi
 Legend: [me] can do without user data · [user] needs answer/material · [law] lawyer question.
 
 ### Critical
+- [x] (2026-12-14) Project card/modal redesign: modal 2 columns (photo 4:3 uncropped + thumbnails | tags, title, text, Год/Город/Площадь|Длина, CTA «Обсудить похожий объект»); no-photo projects open compact text-only modal; gallery stripped of non-existent files; cards aspect 16/10, softer zoom. «Услуги N» box removed.
 - [x] (2026-12-14) Project modal: page scrolled instead of modal (Lenis). Fix: shared useScrollLock (html overflow hidden + lenis.stop, Esc closes) + data-lenis-prevent; applied to project modal, certificate/about/services lightboxes, mobile menu. Lenis disabled on prefers-reduced-motion. MISSED in audit — always test modals/scroll inside overlays.
 - [x] (2026-12-14) Strela-P hidden until photo (Instruments3 filters items without img; set img to /instrum/strela-p.jpg when added).
 - [x] (2026-12-14) [me] Eng home ServicesSlider: watermark renders service.id slug ("technical-inspection") instead of 01..06; links go to /services/<id> (redirect hop) → /engineering/services/<id>, use Link.
