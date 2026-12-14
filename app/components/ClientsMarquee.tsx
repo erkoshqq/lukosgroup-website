@@ -46,7 +46,7 @@ export default function ClientsMarquee() {
           className="mt-16 text-center"
         >
           <p className="text-gray-600 text-base">
-            Более <span className="font-semibold text-blue-900">100+ компаний</span> доверили нам обследование своих объектов
+            Более <span className="font-semibold text-blue-900">150 компаний</span> доверили нам обследование своих объектов
           </p>
         </motion.div>
       </div>

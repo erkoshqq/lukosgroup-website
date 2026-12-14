@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 }
 
 const stats = [
-  { value: '150+', label: 'брендов - официальный дилер' },
+  { value: '150+', label: 'брендов — официальный дилер' },
   { value: '6', label: 'категорий оборудования' },
   { value: 'Под ключ', label: 'поставка, монтаж, настройка' },
 ]
