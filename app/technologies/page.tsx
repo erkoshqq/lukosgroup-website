@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     'Поставка серверов, СХД, сетевого оборудования, ИБП и рабочих станций в Казахстане: подбор по ТЗ, поставка, монтаж и настройка.',
   alternates: { canonical: 'https://www.lukosgroup.kz/technologies' },
   openGraph: {
+    images: [{ url: '/technologies/opengraph-image.png', width: 1200, height: 630 }],
     title: 'Lukos Technologies - поставка ИТ-инфраструктуры',
     description: 'Серверы, СХД и сети: подбор по ТЗ, поставка, монтаж и настройка.',
     url: 'https://www.lukosgroup.kz/technologies',

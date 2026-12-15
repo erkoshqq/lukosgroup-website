@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     'Официальный дилер Lenovo, Dell, HP, HPE, Cisco, Huawei и других производителей. Поставляем оборудование более 150 брендов.',
   alternates: { canonical: 'https://www.lukosgroup.kz/technologies/brands' },
   openGraph: {
+    images: [{ url: '/technologies/opengraph-image.png', width: 1200, height: 630 }],
     title: 'Бренды - Lukos Technologies',
     description: 'Официальный дилер ведущих производителей ИТ-оборудования.',
     url: 'https://www.lukosgroup.kz/technologies/brands',

@@ -135,6 +135,33 @@ export default function GroupHomePage() {
         </motion.div>
       </div>
 
+      {/* О группе: короткий текст для людей и поисковиков */}
+      <section className="relative z-10 border-t border-white/10">
+        <div className="max-w-[1600px] mx-auto px-6 py-16 md:py-20 grid md:grid-cols-[1fr_1.4fr] gap-8 md:gap-16">
+          <h2 className="text-2xl md:text-3xl font-semibold leading-tight">
+            LUKOS GROUP - группа компаний из Караганды, работающая по всему Казахстану
+          </h2>
+          <div className="space-y-4 text-gray-400 leading-relaxed">
+            <p>
+              <Link href="/engineering" className="text-white hover:text-sky-400 transition-colors">Lukos Engineering</Link>{" "}
+              выполняет техническое обследование зданий и сооружений, дефектоскопию, лабораторные
+              испытания, геодезию и геологические изыскания. Работает по государственной лицензии
+              и аккредитациям, за плечами более 3500 обследованных объектов.
+            </p>
+            <p>
+              <Link href="/technologies" className="text-white hover:text-sky-400 transition-colors">Lukos Technologies</Link>{" "}
+              поставляет серверы, системы хранения данных, сетевое оборудование, рабочие станции и ИБП
+              для бизнеса и государственного сектора: подбор по ТЗ, поставка, монтаж и настройка.
+            </p>
+            <p>
+              <Link href="/maintenance" className="text-white hover:text-sky-400 transition-colors">Lukos Maintenance</Link>{" "}
+              обслуживает и ремонтирует оборудование на действующих производствах: своя бригада
+              выезжает на объект, работает по заявкам и в системах учёта предприятия.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );

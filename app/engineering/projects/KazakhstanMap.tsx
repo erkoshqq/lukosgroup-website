@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { useRef } from "react";
 
 
 
@@ -35,7 +34,6 @@ export default function KazakhstanMap() {
   const [hoveredRegion, setHoveredRegion] = useState<typeof regions[0] | null>(null);
   const [svgContent, setSvgContent] = useState<string>("");
 
-  const prevRegionRef = useRef<string | null>(null);
   const totalProjects = regions.reduce((sum, r) => sum + r.projects, 0);
 
   // Загружаем SVG
@@ -52,73 +50,39 @@ export default function KazakhstanMap() {
       .catch(err => console.error("Error loading map:", err));
   }, []);
 
-  // Обработчик клика по области на карте
-useEffect(() => {
-  if (!svgContent) return;
-
-  const container = document.getElementById("kz-map-container");
-  if (!container) return;
-
-  const paths = container.querySelectorAll<SVGPathElement>("path[id^='KZ']");
-
-  paths.forEach((path) => {
-    path.style.fill = "#CCCCCC";
-    path.style.stroke = "#ffffff";
-    path.style.strokeWidth = "1";
-    path.style.cursor = "pointer";
-    path.style.pointerEvents = "all";
-  });
-
-  const handleMove = (e: MouseEvent) => {
-    const target = e.target as SVGPathElement;
-
-    if (target?.tagName === "path" && target.id.startsWith("KZ")) {
-      const region = regions.find(r => r.id === target.id);
-      setHoveredRegion(region || null);
-    } else {
-      setHoveredRegion(null);
-    }
+  // Цвет региона по количеству проектов: от светло-голубого к тёмно-синему
+  const maxProjects = Math.max(...regions.map((r) => r.projects));
+  const shade = (n: number) => {
+    const t = 0.15 + 0.85 * (n / maxProjects);
+    const from = [219, 234, 254]; // blue-100
+    const to = [30, 58, 138]; // blue-900
+    const c = from.map((f, i) => Math.round(f + (to[i] - f) * t));
+    return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
   };
 
-  container.addEventListener("mousemove", handleMove);
-  container.addEventListener("mouseleave", () => setHoveredRegion(null));
+  // Раскраска через CSS: переживает любые перерисовки React, без ручной правки DOM
+  const mapCss =
+    regions.map((r) => `#kz-map-container path#${r.id}{fill:${shade(r.projects)};cursor:pointer;stroke:#fff;stroke-width:1;transition:opacity .2s}`).join("") +
+    (hoveredRegion
+      ? `#kz-map-container path[id^="KZ"]{opacity:.7}#kz-map-container path#${hoveredRegion.id}{opacity:1;stroke:#f59e0b;stroke-width:2.5}`
+      : "");
 
-  return () => {
-    container.removeEventListener("mousemove", handleMove);
+  // Наведение на компьютере, нажатие на телефоне
+  const regionAt = (target: EventTarget) => {
+    const el = target as Element;
+    return el.tagName === "path" && el.id.startsWith("KZ") ? regions.find((r) => r.id === el.id) || null : null;
   };
-}, [svgContent]);
-
-
-useEffect(() => {
-  const container = document.getElementById("kz-map-container");
-  if (!container) return;
-
-  // сбрасываем предыдущий регион
-  if (prevRegionRef.current) {
-    const prevPath = container.querySelector<SVGPathElement>(
-      `path#${prevRegionRef.current}`
-    );
-    if (prevPath) {
-      prevPath.style.fill = "#CCCCCC";
-    }
-  }
-
-  // красим текущий
-  if (hoveredRegion) {
-    const currentPath = container.querySelector<SVGPathElement>(
-      `path#${hoveredRegion.id}`
-    );
-    if (currentPath) {
-      currentPath.style.fill = hoveredRegion.color;
-    }
-
-    prevRegionRef.current = hoveredRegion.id;
-  } else {
-    prevRegionRef.current = null;
-  }
-}, [hoveredRegion]);
-
-
+  // Мышь: показываем при наведении. Палец: только по нажатию, без сброса синтетическими событиями
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse") setHoveredRegion(regionAt(e.target));
+  };
+  const onPointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse") setHoveredRegion(null);
+  };
+  const onTap = (e: React.MouseEvent<HTMLDivElement>) => {
+    const r = regionAt(e.target);
+    if (r) setHoveredRegion(r);
+  };
 
   return (
     <section className="w-full bg-white py-16 px-6 border-b border-gray-200">
@@ -137,7 +101,7 @@ useEffect(() => {
             Проекты по регионам Казахстана
           </h2>
           <p className="text-gray-600 text-lg">
-            Наведите на регион, чтобы увидеть количество проектов
+            Наведите или нажмите на регион, чтобы увидеть количество проектов
           </p>
         </motion.div>
 
@@ -150,23 +114,27 @@ useEffect(() => {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="absolute top-2 lg:top-4 left-2 lg:left-4 bg-white shadow-xl rounded-xl p-2 lg:p-4 z-10 border-2"
-          style={{ borderColor: hoveredRegion.color }}
+          className="pointer-events-none absolute top-2 lg:top-4 left-2 lg:left-4 bg-white shadow-xl rounded-xl p-2 lg:p-4 z-10 border-2"
+          style={{ borderColor: shade(hoveredRegion.projects) }}
         >
           <p className="font-semibold text-gray-900 text-sm lg:text-lg mb-1">
             {hoveredRegion.name}
           </p>
-          <p className="text-xl lg:text-3xl font-bold mb-1" style={{ color: hoveredRegion.color }}>
+          <p className="text-xl lg:text-3xl font-bold mb-1 text-blue-900">
             {hoveredRegion.projects}
           </p>
           <p className="text-xs lg:text-sm text-gray-500">проектов выполнено</p>
         </motion.div>
       )}
 
+      <style>{mapCss}</style>
       {/* SVG Map */}
       {svgContent ? (
         <div
           id="kz-map-container"
+          onPointerMove={onPointerMove}
+          onPointerLeave={onPointerLeave}
+          onClick={onTap}
           dangerouslySetInnerHTML={{ __html: svgContent }}
           className="w-full [&>svg]:w-full [&>svg]:h-auto [&>svg]:max-h-[400px] sm:[&>svg]:max-h-[500px] lg:[&>svg]:max-h-[600px]"
         />
@@ -177,6 +145,13 @@ useEffect(() => {
           </div>
         </div>
       )}
+
+      {/* Легенда */}
+      <div className="mt-4 flex items-center gap-3 text-xs text-gray-500">
+        <span>меньше проектов</span>
+        <span className="h-2 flex-1 max-w-48 rounded-full" style={{ background: `linear-gradient(to right, ${shade(0)}, ${shade(maxProjects)})` }} />
+        <span>больше</span>
+      </div>
     </div>
   </div>
 
@@ -187,7 +162,7 @@ useEffect(() => {
     </h3>
     
     <div className="space-y-2">
-      {regions
+      {[...regions]
         .sort((a, b) => b.projects - a.projects)
         .map((region, index) => (
           <motion.div
@@ -197,6 +172,7 @@ useEffect(() => {
             transition={{ duration: 0.3, delay: index * 0.03 }}
             onMouseEnter={() => setHoveredRegion(region)}
             onMouseLeave={() => setHoveredRegion(null)}
+            onClick={() => setHoveredRegion(region)}
             className={`p-3 lg:p-4 rounded-xl cursor-pointer transition-all ${
               hoveredRegion?.id === region.id
                 ? 'bg-blue-100 shadow-md scale-105'
@@ -207,7 +183,7 @@ useEffect(() => {
               <div className="flex items-center gap-2 lg:gap-3">
                 <div
                   className="w-2.5 h-2.5 lg:w-3 lg:h-3 rounded-full"
-                  style={{ backgroundColor: region.color }}
+                  style={{ backgroundColor: shade(region.projects) }}
                 />
                 <p className="font-medium text-gray-900 text-xs sm:text-sm">
                   {region.name}
@@ -222,9 +198,9 @@ useEffect(() => {
             <div className="w-full bg-gray-200 rounded-full h-1.5 lg:h-2 overflow-hidden">
               <motion.div
                 className="h-full rounded-full"
-                style={{ backgroundColor: region.color }}
+                style={{ backgroundColor: shade(region.projects) }}
                 initial={{ width: 0 }}
-                animate={{ width: `${(region.projects / totalProjects) * 100}%` }}
+                animate={{ width: `${(region.projects / maxProjects) * 100}%` }}
                 transition={{ duration: 0.8, delay: index * 0.03 }}
               />
             </div>

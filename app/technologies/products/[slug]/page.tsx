@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description,
     alternates: { canonical: `https://www.lukosgroup.kz/technologies/products/${category.slug}` },
     openGraph: {
+      images: [{ url: '/technologies/opengraph-image.png', width: 1200, height: 630 }],
       title,
       description,
       url: `https://www.lukosgroup.kz/technologies/products/${category.slug}`,

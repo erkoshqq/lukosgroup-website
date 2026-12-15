@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: 'техническое обследование зданий, дефектоскопия караганда, неразрушающий контроль, обследование конструкций, НК металла, экспертиза зданий',
   alternates: { canonical: 'https://www.lukosgroup.kz/engineering' },
   openGraph: {
+    images: [{ url: '/engineering/opengraph-image.png', width: 1200, height: 630 }],
     title: 'Lukos Engineering - Техническое обследование зданий',
     description: '3500+ обследованных объектов по Казахстану. Лицензии и аккредитации',
     url: 'https://www.lukosgroup.kz/engineering',

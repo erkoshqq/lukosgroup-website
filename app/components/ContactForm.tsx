@@ -1,7 +1,7 @@
 "use client";
 
 import Honeypot from "./Honeypot";
-import { useState } from "react";
+import { useState, useId } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -30,6 +30,7 @@ export default function ContactForm({
   // Начальные значения полей (например, выбранная категория)
   defaults?: Record<string, string>;
 }) {
+  const uid = useId();
   const [form, setForm] = useState<Record<string, string>>({ name: "", phone: "", email: "", message: "", website: "", ...defaults });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
@@ -72,39 +73,39 @@ export default function ContactForm({
     <form onSubmit={handleSubmit} className="relative space-y-4">
       <Honeypot value={form.website ?? ""} onChange={handleChange} />
       <div>
-        <label className={label}>Ваше имя *</label>
-        <input name="name" value={form.name} onChange={handleChange} required placeholder="Серик Сериков" className={input} />
+        <label className={label} htmlFor={`${uid}-name`}>Ваше имя *</label>
+        <input id={`${uid}-name`} autoComplete="name" name="name" value={form.name} onChange={handleChange} required placeholder="Серик Сериков" className={input} />
       </div>
       <div>
-        <label className={label}>Телефон *</label>
-        <input name="phone" type="tel" value={form.phone} onChange={handleChange} required placeholder="+7 (700) 000-00-00" className={input} />
+        <label className={label} htmlFor={`${uid}-phone`}>Телефон *</label>
+        <input id={`${uid}-phone`} autoComplete="tel" name="phone" type="tel" value={form.phone} onChange={handleChange} required placeholder="+7 (700) 000-00-00" className={input} />
       </div>
       <div>
-        <label className={label}>Email</label>
-        <input name="email" type="email" value={form.email} onChange={handleChange} placeholder="example@gmail.com" className={input} />
+        <label className={label} htmlFor={`${uid}-email`}>Email</label>
+        <input id={`${uid}-email`} autoComplete="email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="example@gmail.com" className={input} />
       </div>
       {extraFields.length > 0 && (
         <div className="grid sm:grid-cols-2 gap-4">
           {extraFields.map((f) => (
             <div key={f.name}>
-              <label className={label}>{f.label}</label>
+              <label className={label} htmlFor={`${uid}-${f.name}`}>{f.label}</label>
               {f.options ? (
-                <select name={f.name} value={form[f.name] ?? ""} onChange={handleChange} className={input}>
+                <select id={`${uid}-${f.name}`} name={f.name} value={form[f.name] ?? ""} onChange={handleChange} className={input}>
                   <option value="">Не выбрано</option>
                   {f.options.map((o) => (
                     <option key={o} value={o}>{o}</option>
                   ))}
                 </select>
               ) : (
-                <input name={f.name} value={form[f.name] ?? ""} onChange={handleChange} placeholder={f.placeholder} className={input} />
+                <input id={`${uid}-${f.name}`} autoComplete={f.name === "company" ? "organization" : f.name === "city" ? "address-level2" : "off"} name={f.name} value={form[f.name] ?? ""} onChange={handleChange} placeholder={f.placeholder} className={input} />
               )}
             </div>
           ))}
         </div>
       )}
       <div>
-        <label className={label}>Сообщение</label>
-        <textarea name="message" value={form.message} onChange={handleChange} rows={4} placeholder={placeholder} className={`${input} resize-none`} />
+        <label className={label} htmlFor={`${uid}-message`}>Сообщение</label>
+        <textarea id={`${uid}-message`} name="message" value={form.message} onChange={handleChange} rows={4} placeholder={placeholder} className={`${input} resize-none`} />
       </div>
 
       <button

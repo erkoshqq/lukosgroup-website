@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: 'о компании lukos, техническое обследование караганда, лаборатория неразрушающего контроля, аттестованные эксперты',
   alternates: { canonical: 'https://www.lukosgroup.kz/engineering/about' },
   openGraph: {
+    images: [{ url: '/engineering/opengraph-image.png', width: 1200, height: 630 }],
     title: 'О направлении Lukos Engineering',
     description: '7 лет опыта, 3500+ объектов, 26 экспертов',
     url: 'https://www.lukosgroup.kz/engineering/about',

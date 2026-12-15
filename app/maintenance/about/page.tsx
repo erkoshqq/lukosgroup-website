@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     'Lukos Maintenance - сервис и ремонт промышленного оборудования на производстве с опорой на инженерные ресурсы группы LUKOS GROUP.',
   alternates: { canonical: 'https://www.lukosgroup.kz/maintenance/about' },
   openGraph: {
+    images: [{ url: '/maintenance/opengraph-image.png', width: 1200, height: 630 }],
     title: 'О направлении - Lukos Maintenance',
     description: 'Сервис и ремонт оборудования на производстве, опора на группу компаний LUKOS.',
     url: 'https://www.lukosgroup.kz/maintenance/about',
