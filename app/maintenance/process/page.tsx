@@ -51,7 +51,8 @@ export default function Page() {
                       <div>
                         <p className="text-xs text-gray-500 tracking-[0.2em] uppercase mb-2">Шаг {i + 1}</p>
                         <h3 className="text-xl font-semibold text-gray-900 mb-2">{s.title}</h3>
-                        <p className="text-gray-600 leading-relaxed">{s.text}</p>
+                        <p className="text-gray-900 leading-relaxed mb-2">{s.text}</p>
+                        <p className="text-gray-600 leading-relaxed">{s.details}</p>
                       </div>
                     </div>
                   </Reveal>

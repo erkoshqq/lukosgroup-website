@@ -56,16 +56,21 @@ export default function Page() {
                             <div className="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center">
                               <Icon className="w-7 h-7 text-blue-100" />
                             </div>
-                            <span className="text-xs font-medium text-blue-900 bg-blue-100 rounded-full px-3 py-1">
-                              Новая услуга
-                            </span>
                           </div>
                           <h3 className="text-2xl md:text-3xl font-semibold mb-4">{s.title}</h3>
                           <p className="text-blue-100 leading-relaxed mb-4">{s.text}</p>
-                          <p className="text-blue-100 leading-relaxed">
+                          <p className="text-blue-100 leading-relaxed mb-5">
                             Видим развивающийся дефект заранее и планируем ремонт, а не
                             останавливаем линию аварийно.
                           </p>
+                          <ul className="space-y-2">
+                            {s.details.map((d) => (
+                              <li key={d} className="flex items-start gap-3 text-blue-50">
+                                <span className="w-1.5 h-1.5 rounded-full bg-blue-300 mt-2.5 shrink-0" />
+                                {d}
+                              </li>
+                            ))}
+                          </ul>
                         </div>
                         <VibrationPanel />
                       </div>
@@ -86,7 +91,15 @@ export default function Page() {
                       </div>
                       <div>
                         <h3 className="text-xl font-semibold text-gray-900 mb-3">{s.title}</h3>
-                        <p className="text-gray-600 leading-relaxed">{s.text}</p>
+                        <p className="text-gray-600 leading-relaxed mb-4">{s.text}</p>
+                        <ul className="space-y-2">
+                          {s.details.map((d) => (
+                            <li key={d} className="flex items-start gap-3 text-sm text-gray-700">
+                              <span className="w-1.5 h-1.5 rounded-full bg-blue-900 mt-2 shrink-0" />
+                              {d}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
                   </article>
