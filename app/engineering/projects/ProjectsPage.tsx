@@ -19,10 +19,8 @@ const categories = [
   { id: "geological", name: SERVICE.geological, icon: Layers },
 ].filter((cat) => cat.id === "all" || projects.some((p) => p.services.includes(cat.name)));
 
-// Сначала проекты с фото, внутри - от новых к старым
-const sortedProjects = [...projects].sort(
-  (a, b) => Number(!a.images.length) - Number(!b.images.length) || Number(b.year) - Number(a.year),
-);
+// От новых к старым
+const sortedProjects = [...projects].sort((a, b) => Number(b.year) - Number(a.year));
 
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");

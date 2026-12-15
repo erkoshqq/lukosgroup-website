@@ -163,3 +163,4 @@ DONE 2026-12-14: block rebuilt as cards from app/components/permitDocuments.ts (
 - Page sort: photos first, then year desc.
 - 2024 added (4 cards, numbering 16-19 from company). Not published: 16 photo (business centre facade, identifiable; card without photo), 18.png and 18_3 (cluster of red TV towers on a hill, identifiable; used 18_2 only), 19.png (looks AI-generated), 17.png (exterior looks AI-generated; used interior 17_1).
 - Open: 2025-11 power plant (works to confirm); ask whether 2025 ФОК photo is AI-processed.
+- (2026-12-15) User: all photos are real (incl. ФОК, 19.png, 17.png → added as second photos). Rule: publish ONLY projects with photo and full works list. Removed no-photo cards (2026 лаборатория, админздания, 2025 детский дом, 2024 бизнес-центр). 24 projects. Power plant 2025-11 stays out until works confirmed.
