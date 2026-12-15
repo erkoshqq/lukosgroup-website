@@ -157,6 +157,6 @@ DONE 2026-12-14: block rebuilt as cards from app/components/permitDocuments.ts (
 ## Projects (2026-12-15)
 - Data: app/engineering/projects/projectsData.ts (shared by /engineering/projects and CompletedProjects on Engineering home). Old 12 projects replaced by 2026 list from the company (14 rows → 13 cards: two identical «Административное здание» merged).
 - Rule: no city, no client, no area. Year only. Photos must not reveal the place: blur signs, plaques, addresses, names, car plates; crop neighbours. Pipeline: /home/claude/proj/make.py (blur boxes + crop, WebP q80, ≤1600 px, no EXIF) → public/projects/<year>/.
-- Not published (identifiable): 2 (sine-yellow lab facade), 13 (granite building with flag), 14 (long glass facade), 11 photo with «СПЕЦСООРУЖЕНИЕ» sign. Projects 2 and 13+14 shown without photo.
+- Not published (identifiable): 2 (blue-yellow lab facade), 13 (granite building with flag), 14 (long glass facade), 11 photo with «СПЕЦСООРУЖЕНИЕ» sign. Projects 2 and 13+14 shown without photo.
 - Filters = service tags; empty categories hidden automatically.
 - Pending: 2025 and 2024 projects from the user (same table format + photos).
