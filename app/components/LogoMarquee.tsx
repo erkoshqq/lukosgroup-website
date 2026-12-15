@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import type { CSSProperties } from "react";
 
 export interface MarqueeItem {
@@ -48,11 +50,16 @@ export default function LogoMarquee({
                 className="flex w-48 h-24 mx-6 shrink-0 items-center justify-center grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
               >
                 {item.logo ? (
-                  <img
-                    src={item.logo}
-                    alt={item.name}
-                    className="w-full h-16 object-contain"
-                  />
+                  <div className="relative w-full h-16">
+                    <Image
+                      fill
+                      sizes="192px"
+                      unoptimized={item.logo.endsWith(".svg")}
+                      src={item.logo}
+                      alt={item.name}
+                      className="object-contain"
+                    />
+                  </div>
                 ) : (
                   <span className="text-2xl font-bold text-gray-700 text-center leading-tight">
                     {item.name}

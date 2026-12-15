@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCallback, useState } from "react";
 import useScrollLock from "../../components/useScrollLock";
@@ -155,10 +156,12 @@ const toggleService = (id: string) => {
                                 className="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer group"
                                 onClick={() => openLightbox(service.image)}
                               >
-                                <img 
+                                <Image
+                                  fill
+                                  sizes="(min-width: 768px) 40vw, 100vw"
                                   src={service.image} 
                                   alt={service.title}
-                                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                                  className="object-cover transition-transform duration-300 group-hover:scale-110"
                                 />
                                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
                                   <Search className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -174,10 +177,12 @@ const toggleService = (id: string) => {
                                       className="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer group"
                                       onClick={() => openLightbox(img)}
                                     >
-                                      <img 
+                                      <Image
+                                        fill
+                                        sizes="(min-width: 768px) 40vw, 100vw"
                                         src={img} 
                                         alt={`${service.title} ${idx + 1}`}
-                                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                                        className="object-cover transition-transform duration-300 group-hover:scale-110"
                                       />
                                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
                                         <Search className="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

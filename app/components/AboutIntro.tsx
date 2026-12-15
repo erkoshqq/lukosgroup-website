@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import CertificatesSlider from "./CertificatesSlider";
 
 import { motion } from "framer-motion";
@@ -32,9 +33,9 @@ export default function AboutIntro() {
             className="lg:col-span-2 lg:pr-16"
           >
             <h2 className="text-2xl md:text-4xl lg:text-5xl font-semibold leading-tight text-gray-900">
-              Проводим техническое обследование зданий и сооружений, оказываем
-              услуги по дефектоскопии, экспертизе ПБ, техническому надзору и
-              аудиту
+              Проводим техническое обследование зданий и сооружений,
+              дефектоскопию, экспертизу промышленной безопасности
+              и технический надзор
             </h2>
           </motion.div>
 
@@ -47,17 +48,18 @@ export default function AboutIntro() {
             className="flex flex-col lg:pl-16 justify-between"
           >
             <p className="text-gray-600 text-base md:text-lg leading-relaxed mb-8">
-              LUKOS GROUP - группа компаний, специализирующаяся на выполнении комплексных технических 
-              обследований зданий и сооружений, включая дефектоскопию с использованием методов неразрушающего контроля.
+              Lukos Engineering - инженерное направление группы компаний LUKOS GROUP. Выполняем комплексные
+              технические обследования зданий и сооружений, неразрушающий контроль, лабораторные испытания,
+              геодезию и поверочные расчёты по всему Казахстану.
             </p>
 
-            <a
+            <Link
               href="/engineering/about"
               className="inline-flex items-center gap-2 px-6 py-3 border-2 border-blue-900 text-blue-900 font-medium text-sm tracking-wide hover:bg-blue-900 hover:text-white transition-all duration-300 rounded-md w-fit"
             >
               БОЛЬШЕ О КОМПАНИИ
               <span className="text-lg">→</span>
-            </a>
+            </Link>
           </motion.div>
         </div>
 
