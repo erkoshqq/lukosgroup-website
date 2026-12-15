@@ -153,3 +153,10 @@ Slider (CertificatesSlider) shows 1,2,3,5,7,8 with captions «Сертифика
 - 8: ISO 9001 (СТ РК ISO 9001-2016) KZ.Q.01.0720.C25.14966, до 04.09.2028.
 - No laboratory accreditation among documents (lab wording removal in PR #12 correct).
 DONE 2026-12-14: block rebuilt as cards from app/components/permitDocuments.ts (kind, title, scope, №, dates, issuer, multi-page viewer); expired scans 4.jpg/6.jpg deleted; «Государственная лицензия и аккредитации» restored (Eng hero, group card); license № on geodetic/geological pages. TODO: scan of KZ37VWC00275894 [user] → put file in public/certificates and add path to images[] of 'accreditation-inspection'; consider service pages for экспертиза ПБ and технадзор [user]; legal entity for privacy policy (Engineering = LKS Engineering; Technologies/Maintenance entities? [user]).
+
+## Projects (2026-12-15)
+- Data: app/engineering/projects/projectsData.ts (shared by /engineering/projects and CompletedProjects on Engineering home). Old 12 projects replaced by 2026 list from the company (14 rows → 13 cards: two identical «Административное здание» merged).
+- Rule: no city, no client, no area. Year only. Photos must not reveal the place: blur signs, plaques, addresses, names, car plates; crop neighbours. Pipeline: /home/claude/proj/make.py (blur boxes + crop, WebP q80, ≤1600 px, no EXIF) → public/projects/<year>/.
+- Not published (identifiable): 2 (sine-yellow lab facade), 13 (granite building with flag), 14 (long glass facade), 11 photo with «СПЕЦСООРУЖЕНИЕ» sign. Projects 2 and 13+14 shown without photo.
+- Filters = service tags; empty categories hidden automatically.
+- Pending: 2025 and 2024 projects from the user (same table format + photos).

@@ -2,42 +2,21 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import { projects as allProjects, SERVICE } from "../engineering/projects/projectsData";
 
-const projects = [
-  {
-    id: 1,
-    title: "Водовод протяженностью 1,8 км",
-    desc: "Определение технических характеристик наружных сетей водоснабжения с использованием современных методов диагностики.",
-    date: "2021",
-    category: "Техническое обследование",
-    img: "/images/photo1.jpg",
-  },
-  {
-    id: 2,
-    title: "Общеобразовательная средняя школа с интернатом",
-    desc: "Комплексное техническое обследование и оценка состояния конструкций здания с выдачей заключения о возможности дальнейшей эксплуатации.",
-    date: "2021",
-    category: "Техническое обследование",
-    img: "/images/nuray1.jpg",
-  },
-  {
-    id: 3,
-    title: "Детский сад и здание мастерской",
-    desc: "Техническое обследование конструкций с оценкой возможности проведения капитального ремонта и перепланировки помещений.",
-    date: "2021",
-    category: "Техническое обследование",
-    img: "/images/nursipribor.jpg",
-  },
-  {
-    id: 4,
-    title: "Тепловые насосные станции",
-    desc: "Техническое обследование состояния конструкций с учётом диагностики грузоподъемного механизма и систем безопасности.",
-    date: "2021",
-    category: "Техническое обследование",
-    img: "/images/spina2.jpg",
-  }
-];
+// Четыре проекта с фото из общего списка
+const SHOWCASE = ["2026-10", "2026-08", "2026-05", "2026-01"];
+const projects = SHOWCASE.map((id) => allProjects.find((p) => p.id === id)!).map((p) => ({
+  id: p.id,
+  title: p.title,
+  desc: p.description,
+  date: p.year,
+  // самая узкая услуга проекта: «Техническое обследование» есть почти везде
+  category: p.services.find((s) => s !== SERVICE.inspection) ?? p.services[0],
+  img: p.images[0],
+}));
 
 export default function ProjectsSection() {
   return (
@@ -85,10 +64,12 @@ export default function ProjectsSection() {
             >
               {/* Image */}
               <div className="relative h-64 overflow-hidden">
-                <img 
-                  src={project.img} 
+                <Image
+                  src={project.img}
                   alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 
                 {/* Category Badge */}
