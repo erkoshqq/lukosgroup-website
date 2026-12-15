@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-// Hero внутренних страниц направления — тот же стиль, что у страниц Engineering:
+// Hero внутренних страниц направления - тот же стиль, что у страниц Engineering:
 // синий градиент, сетка, подпись капсом, крупный заголовок.
 export default function DivisionPageHero({
   eyebrow,

@@ -40,7 +40,7 @@ export function PhoneList({ brand, onPick }: { brand: BrandKey; onPick?: () => v
   );
 }
 
-// Кнопка «Позвонить» в шапке. Один номер — сразу звонок, несколько — выпадающий список.
+// Кнопка «Позвонить» в шапке. Один номер - сразу звонок, несколько - выпадающий список.
 export default function CallMenu({ brand, compact = false }: { brand: BrandKey; compact?: boolean }) {
   const phones = getPhones(brand);
   const [open, setOpen] = useState(false);

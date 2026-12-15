@@ -8,12 +8,12 @@ import { contactInfo, getPhones } from '../../components/contactInfo'
 import { services } from '../data'
 
 export const metadata: Metadata = {
-  title: 'Контакты — Lukos Maintenance | Заявка на обслуживание оборудования',
+  title: 'Контакты | Lukos Maintenance',
   description:
     'Свяжитесь с Lukos Maintenance: +7 702 907 8646, info@lukosgroup.kz. Заявка на плановое или аварийное обслуживание и ремонт оборудования.',
   alternates: { canonical: 'https://www.lukosgroup.kz/maintenance/contact' },
   openGraph: {
-    title: 'Контакты — Lukos Maintenance',
+    title: 'Контакты - Lukos Maintenance',
     description: 'Заявка на обслуживание и ремонт промышленного оборудования.',
     url: 'https://www.lukosgroup.kz/maintenance/contact',
     siteName: 'LUKOS GROUP',
@@ -102,7 +102,7 @@ export default function Page() {
               </div>
 
               <div className="relative h-64 rounded-2xl overflow-hidden shadow-xl">
-                <Image src="/images/office.png" alt="Офис Lukos Group" fill className="object-cover" />
+                <Image src="/images/office.png" alt="Офис LUKOS GROUP в Караганде" fill className="object-cover" />
                 <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
                 <div className="absolute bottom-6 left-6 text-white">
                   <p className="text-sm font-medium">Наш офис</p>

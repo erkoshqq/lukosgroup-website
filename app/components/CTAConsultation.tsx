@@ -19,7 +19,7 @@ export default function CTAConsultation() {
 
   const handleSubmit = async (e: React.MouseEvent) => {
     e.preventDefault();
-    // Без <form> атрибут required не работает — проверяем вручную
+    // Без <form> атрибут required не работает - проверяем вручную
     const digits = formData.phone.replace(/\D/g, "");
     if (!formData.name.trim() || digits.length < 10) {
       setStatus("invalid");
@@ -54,7 +54,7 @@ export default function CTAConsultation() {
 
   return (
     <section className="relative w-full py-24 md:py-32 px-6 overflow-hidden">
-      {/* Фон — градиент в стиле остальных блоков сайта */}
+      {/* Фон - градиент в стиле остальных блоков сайта */}
       <div className="absolute inset-0 bg-linear-to-br from-blue-900 via-blue-800 to-gray-900" />
 
       {/* Subtle pattern overlay */}

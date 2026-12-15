@@ -14,7 +14,7 @@ const categories = [
   { id: "technical", name: "Техническое обследование", icon: FileText },
   { id: "defectoscopy", name: "Дефектоскопия", icon: Search },
   { id: "laboratory", name: "Лабораторные испытания", icon: Microscope },
-  { id: "geodetic", name: "Геодезическая съемка", icon: MapPin },
+  { id: "geodetic", name: "Геодезическая съёмка", icon: MapPin },
   { id: "calculation", name: "Поверочный расчёт", icon: Calculator },
   { id: "geological", name: "Геологические изыскания", icon: Layers }
 ];
@@ -62,7 +62,7 @@ const projects = [
   {
     id: 4,
     title: "Тепловые насосные станции",
-    description: "Техническое обследование состояния конструкций с учетом диагностики грузоподъемного механизма.",
+    description: "Техническое обследование состояния конструкций с учётом диагностики грузоподъемного механизма.",
     category: "defectoscopy",
     location: "Шымкент",
     date: "2021",
@@ -90,7 +90,7 @@ const projects = [
     date: "2022",
     area: "15000 м²",
     image: "",
-    services: ["Техническое обследование", "Геодезическая съемка"]
+    services: ["Техническое обследование", "Геодезическая съёмка"]
   },
   {
     id: 7,
@@ -112,7 +112,7 @@ const projects = [
     date: "2023",
     area: "450 м",
     image: "",
-    services: ["Геодезическая съемка", "Техническое обследование", "Дефектоскопия"]
+    services: ["Геодезическая съёмка", "Техническое обследование", "Дефектоскопия"]
   },
   {
     id: 9,
@@ -156,7 +156,7 @@ const projects = [
     date: "2024",
     area: "18500 м²",
     image: "",
-    services: ["Техническое обследование", "Дефектоскопия", "Геодезическая съемка", "Поверочный расчёт"]
+    services: ["Техническое обследование", "Дефектоскопия", "Геодезическая съёмка", "Поверочный расчёт"]
   }
 ];
 
@@ -212,7 +212,7 @@ export default function ProjectsPage() {
               Реализованные проекты
             </h1>
             <p className="text-xl text-gray-300 mb-12 max-w-3xl leading-relaxed">
-              Более 3500 успешно завершенных проектов по всему Казахстану — 
+              Более 3500 успешно завершённых проектов по всему Казахстану - 
               от жилых комплексов до крупных промышленных объектов
             </p>
 
@@ -220,7 +220,7 @@ export default function ProjectsPage() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-[1100px]">
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
                 <p className="text-3xl font-bold text-white mb-2">3500+</p>
-                <p className="text-sm text-gray-300">завершенных проектов</p>
+                <p className="text-sm text-gray-300">завершённых проектов</p>
               </div>
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
                 <p className="text-3xl font-bold text-white mb-2">12.3М</p>
@@ -392,7 +392,7 @@ export default function ProjectsPage() {
               <X className="w-5 h-5 text-gray-700" />
             </button>
 
-            {/* Фото: без обрезки по высоте — пропорции фото 4:3 сохраняются. Нет фото — блок не показываем */}
+            {/* Фото: без обрезки по высоте - пропорции фото 4:3 сохраняются. Нет фото - блок не показываем */}
             {gallery.length > 0 && (
             <div className="bg-gray-100 lg:rounded-l-2xl rounded-t-2xl lg:rounded-tr-none overflow-hidden">
               <div className="relative aspect-[4/3]">
@@ -488,7 +488,7 @@ function NoPhoto() {
   );
 }
 
-// «1800 м» — протяжённость (сети, мосты), «8500 м²» — площадь
+// «1800 м» - протяжённость (сети, мосты), «8500 м²» - площадь
 function sizeLabel(area: string) {
   return area.trim().endsWith("м²") ? "Площадь" : "Длина";
 }

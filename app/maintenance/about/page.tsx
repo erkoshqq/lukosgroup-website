@@ -8,12 +8,12 @@ import MaintCTA from '../MaintCTA'
 import { industries } from '../data'
 
 export const metadata: Metadata = {
-  title: 'О направлении — Lukos Maintenance | LUKOS GROUP',
+  title: 'О направлении | Lukos Maintenance',
   description:
-    'Lukos Maintenance — сервисное направление группы компаний LUKOS: обслуживание и ремонт динамического оборудования на производственных предприятиях. Опыт на действующем пищевом производстве.',
+    'Lukos Maintenance - сервис и ремонт промышленного оборудования на производстве с опорой на инженерные ресурсы группы LUKOS GROUP.',
   alternates: { canonical: 'https://www.lukosgroup.kz/maintenance/about' },
   openGraph: {
-    title: 'О направлении — Lukos Maintenance',
+    title: 'О направлении - Lukos Maintenance',
     description: 'Сервис и ремонт оборудования на производстве, опора на группу компаний LUKOS.',
     url: 'https://www.lukosgroup.kz/maintenance/about',
     siteName: 'LUKOS GROUP',
@@ -43,7 +43,7 @@ export default function Page() {
       <DivisionPageHero
         eyebrow="О НАПРАВЛЕНИИ"
         title="Сервис, на который можно опереться"
-        description="Lukos Maintenance — направление группы компаний LUKOS по обслуживанию и ремонту динамического оборудования на производстве"
+        description="Lukos Maintenance - направление группы компаний LUKOS по обслуживанию и ремонту динамического оборудования на производстве"
       />
 
       {/* О направлении */}

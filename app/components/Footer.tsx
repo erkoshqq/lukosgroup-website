@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { brands, groupInfo, type BrandKey } from "./brands";
-import { getPhones } from "./contactInfo";
+import { contactInfo, getPhones } from "./contactInfo";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function Footer({ brand }: { brand?: BrandKey }) {
@@ -11,10 +11,10 @@ export default function Footer({ brand }: { brand?: BrandKey }) {
   const description = division?.description ?? groupInfo.description;
   const companyLinks = division?.footerCompanyLinks ?? groupInfo.footerCompanyLinks;
   const serviceLinks = division?.footerServiceLinks ?? [];
-  // Другие направления группы — одинаково во всех футерах направлений
+  // Другие направления группы - одинаково во всех футерах направлений
   const groupLinks = division
     ? [
-        { title: "lukos group — главная", href: "/" },
+        { title: "lukos group - главная", href: "/" },
         ...groupInfo.footerCompanyLinks
           .filter((l) => l.href !== division.homeHref)
           .map((l) => ({ ...l, title: `Lukos ${l.title}` })),
@@ -142,8 +142,9 @@ export default function Footer({ brand }: { brand?: BrandKey }) {
               <li className="flex items-start gap-3">
                 <Clock className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
                 <span className="text-sm">
-                  Пн-Пт: 9:00 - 18:00<br />
-                  Сб-Вс: Выходной
+                  {contactInfo.hours.map((h) => (
+                    <span key={h} className="block">{h}</span>
+                  ))}
                 </span>
               </li>
             </ul>

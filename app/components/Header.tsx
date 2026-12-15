@@ -45,7 +45,7 @@ export default function Header({ brand }: { brand: BrandKey }) {
       <header className="fixed top-0 w-full z-50 text-white bg-black/40 backdrop-blur-lg transition-all duration-500">
         <nav className="max-w-[1600px] mx-auto px-6 py-6 flex items-center justify-between gap-4 transition-all duration-500">
 
-          {/* Разделённый логотип: LUKOS ведёт на главную группы, название направления — на его главную */}
+          {/* Разделённый логотип: LUKOS ведёт на главную группы, название направления - на его главную */}
           <div className="flex items-baseline text-2xl sm:text-3xl shrink-0">
             <Link href="/" className="hover:text-blue-400 transition-colors font-light">
               lukos

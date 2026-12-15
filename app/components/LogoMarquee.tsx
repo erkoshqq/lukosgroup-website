@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 export interface MarqueeItem {
   name: string;
-  // Путь к логотипу в /public. Если не задан — показываем название текстом.
+  // Путь к логотипу в /public. Если не задан - показываем название текстом.
   logo?: string;
 }
 

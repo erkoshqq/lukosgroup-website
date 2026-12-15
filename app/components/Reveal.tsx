@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-// Плавное появление блока при прокрутке — как на страницах Engineering.
+// Плавное появление блока при прокрутке - как на страницах Engineering.
 export default function Reveal({
   children,
   delay = 0,

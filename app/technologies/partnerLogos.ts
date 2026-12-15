@@ -43,7 +43,7 @@ export function getBrandLogo(slug: string): string | undefined {
   return undefined
 }
 
-// Для ленты партнёров. Если файла нет — логотип не задаётся, лента показывает название текстом.
+// Для ленты партнёров. Если файла нет - логотип не задаётся, лента показывает название текстом.
 export function getPartnerItems(): MarqueeItem[] {
   return brandList.map((b) => ({ name: b.name, logo: getBrandLogo(b.slug) }))
 }

@@ -64,7 +64,7 @@ export default function AboutPageHero() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight"
             >
-              Обеспечиваем безопасность и надежность объектов
+              Обеспечиваем безопасность и надёжность объектов
             </motion.h1>
 
             <motion.p
@@ -73,8 +73,8 @@ export default function AboutPageHero() {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="text-xl text-gray-300 mb-12 leading-relaxed"
             >
-              Компания Lukos Group занимается комплексным техническим обследованием зданий и сооружений, 
-              обеспечивая безопасность и надежность объектов различного назначения по всему Казахстану
+              Lukos Engineering занимается комплексным техническим обследованием зданий и сооружений, 
+              обеспечивая безопасность и надёжность объектов различного назначения по всему Казахстану
             </motion.p>
 
             {/* Key Stats */}
@@ -120,7 +120,7 @@ export default function AboutPageHero() {
                     <MapPin className="w-5 h-5 text-blue-400" />
                   </div>
                 </div>
-                <p className="text-3xl font-bold text-white mb-1">12.3М</p>
+                <p className="text-3xl font-bold text-white mb-1">12,3 млн</p>
                 <p className="text-sm text-gray-400">м² обследовано</p>
               </div>
             </motion.div>
@@ -132,9 +132,8 @@ export default function AboutPageHero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-400"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-400" aria-hidden="true"
         >
-          <span className="text-xs tracking-wider uppercase">Прокрутить</span>
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.5, repeat: Infinity }}
@@ -165,7 +164,7 @@ export default function AboutPageHero() {
               </h2>
               <div className="space-y-6 text-gray-600 leading-relaxed">
                 <p className="text-lg">
-                  Компания Lukos Group реализовала множество проектов по оценке технического состояния зданий, 
+                  Lukos Engineering реализовала множество проектов по оценке технического состояния зданий, 
                   инженерных сетей и строительных конструкций. В штате компании работают высококвалифицированные 
                   аттестованные эксперты с глубокими знаниями и многолетним опытом.
                 </p>
@@ -175,7 +174,7 @@ export default function AboutPageHero() {
                   позволяет оперативно и точно проводить обследование объектов любой сложности.
                 </p>
                 <p className="text-lg">
-                  От жилых домов до промышленных и инфраструктурных сооружений — мы готовы работать с объектами 
+                  От жилых домов до промышленных и инфраструктурных сооружений - мы готовы работать с объектами 
                   любого масштаба и уровня сложности.
                 </p>
               </div>
@@ -184,7 +183,7 @@ export default function AboutPageHero() {
               <div className="mt-8 relative h-80 rounded-2xl overflow-hidden shadow-xl">
                 <Image 
                   src="/images/spina.jpg" 
-                  alt="Команда Lukos Group на объекте"
+                  alt="Команда Lukos Engineering на объекте"
                   fill
                   className="w-full h-full object-cover"
                 />
@@ -207,7 +206,7 @@ export default function AboutPageHero() {
               <div className="bg-blue-900 text-white p-8 rounded-2xl">
                 <h3 className="text-2xl font-semibold mb-4">Наша миссия</h3>
                 <p className="text-blue-100 leading-relaxed">
-                  Обеспечение безопасности и надежности зданий и сооружений через комплексную техническую 
+                  Обеспечение безопасности и надёжности зданий и сооружений через комплексную техническую 
                   диагностику и профессиональные рекомендации по их эксплуатации и усилению.
                 </p>
               </div>
@@ -237,7 +236,7 @@ export default function AboutPageHero() {
                   <div>
                     <h3 className="text-xl font-semibold text-gray-900 mb-2">Мобильные лаборатории</h3>
                     <p className="text-gray-600 leading-relaxed">
-                      В нашем арсенале — мобильные лаборатории для проведения исследований непосредственно 
+                      В нашем арсенале - мобильные лаборатории для проведения исследований непосредственно 
                       на строительных площадках, что обеспечивает оперативность и точность результатов.
                     </p>
                   </div>
@@ -497,8 +496,8 @@ export default function AboutPageHero() {
             className="mt-16 text-center max-w-3xl mx-auto"
           >
             <p className="text-xl text-gray-700 font-medium">
-              Доверие таких крупных игроков рынка — результат нашего профессионализма, 
-              надежности и безупречного качества работ
+              Доверие таких крупных игроков рынка - результат нашего профессионализма, 
+              надёжности и безупречного качества работ
             </p>
           </motion.div>
         </div>

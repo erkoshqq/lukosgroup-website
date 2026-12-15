@@ -10,12 +10,12 @@ import { GearPair, VibrationPanel, EquipmentIcon } from './visuals'
 import { services, principles, equipment, industries } from './data'
 
 export const metadata: Metadata = {
-  title: 'Lukos Maintenance — обслуживание и ремонт промышленного оборудования | LUKOS GROUP',
+  title: 'Обслуживание промышленного оборудования | Lukos Maintenance',
   description:
-    'Lukos Maintenance — сервисное обслуживание и ремонт динамического оборудования на производстве: приводы, редукторы, насосы, конвейеры. Собственная бригада на объекте заказчика, учёт работ в SAP заказчика.',
+    'Плановое и аварийное обслуживание и ремонт оборудования на производстве: бригада на объекте заказчика, сварка, электрика, запчасти.',
   alternates: { canonical: 'https://www.lukosgroup.kz/maintenance' },
   openGraph: {
-    title: 'Lukos Maintenance — обслуживание и ремонт оборудования',
+    title: 'Lukos Maintenance - обслуживание и ремонт оборудования',
     description: 'Бригада на объекте заказчика: плановое и аварийное обслуживание, сварка, электрика, запчасти.',
     url: 'https://www.lukosgroup.kz/maintenance',
     siteName: 'LUKOS GROUP',

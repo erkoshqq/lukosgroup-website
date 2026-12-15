@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.lukosgroup.kz'),
 
   // Запасные значения для страниц, которые не задали свои
-  title: 'LUKOS GROUP — Инженерия, технологии и промышленный сервис',
+  title: 'LUKOS GROUP - инженерия, ИТ и промышленный сервис',
   description:
     'Группа компаний LUKOS: техническое обследование зданий (Engineering), поставка ИТ-оборудования (Technologies), обслуживание промышленного оборудования (Maintenance).',
 
@@ -26,10 +26,6 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru">
-      <head>
-        {/* Мета-тег для подтверждения Яндекса */}
-        <meta name="yandex-verification" content="c48008d0d9d66101" />
-      </head>
       <body>
         <SmoothScroll />
         {children}

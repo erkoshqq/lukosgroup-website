@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 const BITRIX_WEBHOOK = process.env.BITRIX_WEBHOOK_URL; // задаётся в настройках Vercel
 
 // Простейшее ограничение частоты: не больше 5 заявок в 10 минут с одного IP.
-// Хранится в памяти экземпляра сервера — защищает от примитивного спама, не от целевой атаки.
+// Хранится в памяти экземпляра сервера - защищает от примитивного спама, не от целевой атаки.
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
 const hits = new Map<string, number[]>();
@@ -53,7 +53,7 @@ export async function POST(request: Request) {
   }
 
   if (!BITRIX_WEBHOOK) {
-    console.error('BITRIX_WEBHOOK_URL is not set — lead was not sent', { division });
+    console.error('BITRIX_WEBHOOK_URL is not set - lead was not sent', { division });
     return NextResponse.json({ error: 'Не удалось отправить заявку' }, { status: 500 });
   }
 
@@ -76,7 +76,7 @@ export async function POST(request: Request) {
     const result = await response.json();
 
     if (!response.ok || result.error) {
-      // Подробности — только в логах сервера, посетителю общий текст
+      // Подробности - только в логах сервера, посетителю общий текст
       console.error('Bitrix API error:', result.error, result.error_description);
       return NextResponse.json({ error: 'Не удалось отправить заявку' }, { status: 502 });
     }

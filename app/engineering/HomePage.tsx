@@ -13,7 +13,7 @@ const EquipmentAppleDock = dynamic(
   { ssr: false }
 );
 
-// Ссылка на презентацию. Пустая — кнопка скрыта. Положите PDF в public и впишите "/presentation.pdf".
+// Ссылка на презентацию. Пустая - кнопка скрыта. Положите PDF в public и впишите "/presentation.pdf".
 const PRESENTATION_URL = "";
 
 export default function HomePage() {
@@ -134,14 +134,14 @@ export default function HomePage() {
               </motion.div>
             </div>
 
-            {/* Правая часть — сетка 5 фото как на макете */}
+            {/* Правая часть - сетка 5 фото как на макете */}
             <motion.div
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.9, delay: 0.4 }}
               className="hidden lg:flex flex-col gap-3"
             >
-              {/* Верхний ряд — левая шире правой */}
+              {/* Верхний ряд - левая шире правой */}
               <div className="grid gap-3 h-52 xl:h-60" style={{ gridTemplateColumns: '3fr 2fr' }}>
                 {[
                   { src: "/images/building_corner.png", alt: "Здание" },
@@ -164,7 +164,7 @@ export default function HomePage() {
                 ))}
               </div>
 
-              {/* Нижний ряд — 3 фото */}
+              {/* Нижний ряд - 3 фото */}
               <div className="grid grid-cols-3 gap-3 h-40 xl:h-48">
                 {[
                   { src: "/images/laser.png", alt: "Колонны" },

@@ -11,7 +11,7 @@ export interface ExtraField {
   name: string;
   label: string;
   placeholder?: string;
-  // Если заданы options — поле отображается как выпадающий список
+  // Если заданы options - поле отображается как выпадающий список
   options?: string[];
 }
 

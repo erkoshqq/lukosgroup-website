@@ -2,12 +2,12 @@ import type { Metadata } from 'next'
 import ServicesPage from './ServicePage';
 
 export const metadata: Metadata = {
-  title: 'Услуги — техническое обследование, дефектоскопия, НК | Lukos Engineering',
-  description: 'Полный спектр услуг: техническое обследование зданий, дефектоскопия металлоконструкций, лабораторные испытания, геодезическая съемка, поверочный расчёт, геологические изыскания.',
+  title: 'Услуги по обследованию зданий | Lukos Engineering',
+  description: 'Техническое обследование зданий, дефектоскопия, лабораторные испытания, геодезия, поверочный расчёт и геологические изыскания.',
   keywords: 'услуги технического обследования, дефектоскопия услуги, неразрушающий контроль цена, обследование зданий стоимость, лабораторные испытания',
   alternates: { canonical: 'https://www.lukosgroup.kz/engineering/services' },
   openGraph: {
-    title: 'Услуги LUKOS GROUP - Полный цикл обследования',
+    title: 'Услуги Lukos Engineering',
     description: 'Техническое обследование, дефектоскопия, лабораторные испытания, геодезия',
     url: 'https://www.lukosgroup.kz/engineering/services',
     siteName: 'LUKOS GROUP',

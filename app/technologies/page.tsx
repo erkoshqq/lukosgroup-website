@@ -12,12 +12,12 @@ import { categories, steps, brandByName } from './data'
 import { getPartnerItems, getBrandLogo } from './partnerLogos'
 
 export const metadata: Metadata = {
-  title: 'Lukos Technologies — поставка ИТ-инфраструктуры, серверов и СХД | LUKOS GROUP',
+  title: 'Поставка серверов и ИТ-оборудования | Lukos Technologies',
   description:
-    'Lukos Technologies — комплексные поставки серверного оборудования, систем хранения данных и сетевых решений для бизнеса и государственного сектора. Официальный дилер Lenovo, Dell, HP, HPE, Huawei, Cisco и других.',
+    'Поставка серверов, СХД, сетевого оборудования, ИБП и рабочих станций в Казахстане: подбор по ТЗ, поставка, монтаж и настройка.',
   alternates: { canonical: 'https://www.lukosgroup.kz/technologies' },
   openGraph: {
-    title: 'Lukos Technologies — поставка ИТ-инфраструктуры',
+    title: 'Lukos Technologies - поставка ИТ-инфраструктуры',
     description: 'Серверы, СХД и сети: подбор по ТЗ, поставка, монтаж и настройка.',
     url: 'https://www.lukosgroup.kz/technologies',
     siteName: 'LUKOS GROUP',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 }
 
 const stats = [
-  { value: '150+', label: 'брендов — официальный дилер' },
+  { value: '150+', label: 'брендов - официальный дилер' },
   { value: '6', label: 'категорий оборудования' },
   { value: 'Под ключ', label: 'поставка, монтаж, настройка' },
 ]
@@ -92,7 +92,7 @@ export default function Page() {
           <SectionHeading
             eyebrow="ОБОРУДОВАНИЕ"
             title="Что мы поставляем"
-            description="Серверы, хранение данных, сети, рабочие места, питание и печать — всё для ИТ-инфраструктуры компании"
+            description="Серверы, хранение данных, сети, рабочие места, питание и печать - всё для ИТ-инфраструктуры компании"
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {categories.map((c, i) => (

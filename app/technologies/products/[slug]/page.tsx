@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const category = categories.find((c) => c.slug === slug)
   if (!category) return {}
-  const title = `${category.title} — поставка в Казахстане | Lukos Technologies`
+  const title = `${category.title} в Казахстане | Lukos Technologies`
   const description = `${category.text} Бренды: ${category.brands.join(', ')}. Подбор по ТЗ, поставка, монтаж и настройка.`
   return {
     title,

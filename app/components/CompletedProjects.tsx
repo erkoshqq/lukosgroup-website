@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 const projects = [
   {
@@ -31,7 +32,7 @@ const projects = [
   {
     id: 4,
     title: "Тепловые насосные станции",
-    desc: "Техническое обследование состояния конструкций с учетом диагностики грузоподъемного механизма и систем безопасности.",
+    desc: "Техническое обследование состояния конструкций с учётом диагностики грузоподъемного механизма и систем безопасности.",
     date: "2021",
     category: "Техническое обследование",
     img: "/images/spina2.jpg",
@@ -116,10 +117,13 @@ export default function ProjectsSection() {
                 </p>
 
                 {/* Read More Link */}
-                <button className="inline-flex items-center gap-2 text-blue-900 font-medium text-sm opacity-0 group-hover:opacity-100 transition-opacity">
-                  Подробнее
+                <Link
+                  href="/engineering/projects"
+                  className="inline-flex items-center gap-2 text-blue-900 font-medium text-sm lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100 transition-opacity"
+                >
+                  Все проекты
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </Link>
               </div>
             </motion.div>
           ))}

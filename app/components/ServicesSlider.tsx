@@ -33,7 +33,7 @@ const services = [
   },
   {
     id: "geodetic-survey",
-    title: "Геодезическая съемка",
+    title: "Геодезическая съёмка",
     description: "Высокоточные измерения деформаций, осадок и геометрии сооружений",
     icon: CameraIcon,
     stats: { value: "3D", label: "лазерное сканирование" },
@@ -41,8 +41,8 @@ const services = [
   },
   {
     id: "verification-calculation",
-    title: "Поверочный расчет",
-    description: "Моделирование нагрузок и расчет несущей способности в ЛИРА САПР и SCAD",
+    title: "Поверочный расчёт",
+    description: "Моделирование нагрузок и расчёт несущей способности в ЛИРА САПР и SCAD",
     icon: Calculator,
     stats: { value: "3D", label: "моделирование" },
     color: "from-fuchsia-600 to-fuchsia-800"
@@ -76,7 +76,7 @@ export default function ServicesGrid() {
             Полный цикл <br />технических решений
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            От обследования до укрепления — комплексный подход к безопасности вашего объекта
+            От обследования до укрепления - комплексный подход к безопасности вашего объекта
           </p>
         </motion.div>
 

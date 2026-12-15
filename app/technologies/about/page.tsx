@@ -6,12 +6,12 @@ import Reveal from '../../components/Reveal'
 import TechCTA from '../TechCTA'
 
 export const metadata: Metadata = {
-  title: 'О направлении — Lukos Technologies | LUKOS GROUP',
+  title: 'О направлении | Lukos Technologies',
   description:
-    'Lukos Technologies поставляет серверное оборудование, СХД и сетевые решения для бизнеса и госсектора, поставляет оборудование в том числе по итогам закупок. Подбор строго по ТЗ, без привязки к производителю.',
+    'Lukos Technologies - поставки ИТ-инфраструктуры для бизнеса и госсектора Казахстана: подбор, поставка, монтаж и настройка оборудования.',
   alternates: { canonical: 'https://www.lukosgroup.kz/technologies/about' },
   openGraph: {
-    title: 'О направлении — Lukos Technologies',
+    title: 'О направлении - Lukos Technologies',
     description: 'Поставки ИТ-инфраструктуры для бизнеса и госсектора.',
     url: 'https://www.lukosgroup.kz/technologies/about',
     siteName: 'LUKOS GROUP',
@@ -44,7 +44,7 @@ export default function Page() {
       <DivisionPageHero
         eyebrow="О НАПРАВЛЕНИИ"
         title="Поставляем ИТ-инфраструктуру под задачу заказчика"
-        description="Lukos Technologies — направление группы компаний LUKOS по комплексным поставкам серверного оборудования, систем хранения данных и сетевых решений"
+        description="Lukos Technologies - направление группы компаний LUKOS по комплексным поставкам серверного оборудования, систем хранения данных и сетевых решений"
       />
 
       {/* История и подход */}
@@ -54,7 +54,7 @@ export default function Page() {
             <Reveal>
               <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-6">ЧЕМ МЫ ЗАНИМАЕМСЯ</p>
               <h2 className="text-3xl md:text-5xl font-semibold text-gray-900 mb-8 leading-tight">
-                Не просто поставка — готовое решение
+                Не просто поставка - готовое решение
               </h2>
               <div className="space-y-6 text-gray-600 leading-relaxed">
                 <p className="text-lg">
@@ -69,7 +69,7 @@ export default function Page() {
                 </p>
                 <p className="text-lg">
                   После поставки монтируем и настраиваем оборудование на месте и вводим его
-                  в эксплуатацию — заказчику не нужно искать отдельных исполнителей.
+                  в эксплуатацию - заказчику не нужно искать отдельных исполнителей.
                 </p>
               </div>
             </Reveal>
@@ -79,7 +79,7 @@ export default function Page() {
                 <h3 className="text-2xl font-semibold mb-4">Наш подход</h3>
                 <p className="text-blue-100 leading-relaxed">
                   Подобрать именно то оборудование, которое подходит под ТЗ заказчика,
-                  и довести проект до рабочего состояния — с поставкой, монтажом и настройкой.
+                  и довести проект до рабочего состояния - с поставкой, монтажом и настройкой.
                 </p>
               </div>
 
