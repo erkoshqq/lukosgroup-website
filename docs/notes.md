@@ -159,4 +159,6 @@ DONE 2026-12-14: block rebuilt as cards from app/components/permitDocuments.ts (
 - Rule: no city, no client, no area. Year only. Photos must not reveal the place: blur signs, plaques, addresses, names, car plates; crop neighbours. Pipeline: /home/claude/proj/make.py (blur boxes + crop, WebP q80, ≤1600 px, no EXIF) → public/projects/<year>/.
 - Not published (identifiable): 2 (blue-yellow lab facade), 13 (granite building with flag), 14 (long glass facade), 11 photo with «СПЕЦСООРУЖЕНИЕ» sign. Projects 2 and 13+14 shown without photo.
 - Filters = service tags; empty categories hidden automatically.
-- Pending: 2025 and 2024 projects from the user (same table format + photos).
+- 2025 added (11 cards). Not published: 11 «Главный корпус электростанции» (works list unconfirmed by company; photo with chimney is identifiable), photo of 2 «Детский дом» (identifiable, children's institution; card without photo), photo 12.2 (scenic bridge with hills). People on 2025/10 removed by inpainting (cv2.inpaint), not blur boxes.
+- Page sort: photos first, then year desc.
+- Pending: 2024 projects; project 2025-11 once works are confirmed.

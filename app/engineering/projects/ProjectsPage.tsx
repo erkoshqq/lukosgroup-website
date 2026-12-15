@@ -19,6 +19,11 @@ const categories = [
   { id: "geological", name: SERVICE.geological, icon: Layers },
 ].filter((cat) => cat.id === "all" || projects.some((p) => p.services.includes(cat.name)));
 
+// Сначала проекты с фото, внутри - от новых к старым
+const sortedProjects = [...projects].sort(
+  (a, b) => Number(!a.images.length) - Number(!b.images.length) || Number(b.year) - Number(a.year),
+);
+
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -30,7 +35,7 @@ export default function ProjectsPage() {
   const categoryName = categories.find((c) => c.id === selectedCategory)?.name;
 
   const query = searchQuery.trim().toLowerCase();
-  const filteredProjects = projects.filter((project) => {
+  const filteredProjects = sortedProjects.filter((project) => {
     const matchesCategory = selectedCategory === "all" || project.services.includes(categoryName ?? "");
     const matchesSearch =
       !query ||
