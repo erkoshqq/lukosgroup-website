@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Building2, Server, Wrench, ArrowUpRight } from "lucide-react";
 import Footer from "./components/Footer";
+import CallMenu from "./components/CallMenu";
 
 const divisions = [
   {
@@ -67,18 +68,26 @@ export default function GroupHomePage() {
           <div className="absolute -bottom-48 left-1/3 w-[30rem] h-[30rem] bg-amber-500/10 rounded-full blur-[120px]" />
         </div>
 
-        {/* Тонкая верхняя панель - не полноценный навбар направления, это и есть главная */}
-        <header className="relative z-10 max-w-[1600px] mx-auto w-full px-6 py-6 flex items-center justify-between shrink-0">
-          <span className="text-3xl">
+        {/* Шапка в том же стиле, что у направлений: lukos/group, ссылки на направления, «Позвонить» */}
+        <header className="relative z-20 max-w-[1600px] mx-auto w-full px-6 py-6 flex items-center justify-between gap-4 shrink-0">
+          <span className="flex items-baseline text-2xl sm:text-3xl">
             <span className="font-light">lukos</span>
+            <span className="text-white/30 font-light">/</span>
             <span className="font-bold">group</span>
           </span>
-          <a
-            href="#contacts"
-            className="text-xl font-medium px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 transition-colors"
-          >
-            Связаться
-          </a>
+          <nav aria-label="Направления" className="hidden md:flex gap-12 text-xl">
+            {divisions.map((d) => (
+              <Link key={d.key} href={d.href} className="hover:text-blue-400 transition-colors">
+                {d.name}
+              </Link>
+            ))}
+          </nav>
+          <div className="hidden md:block">
+            <CallMenu brand="group" />
+          </div>
+          <div className="md:hidden">
+            <CallMenu brand="group" compact />
+          </div>
         </header>
 
         {/* Hero + карточки - вместе занимают весь оставшийся экран, ровно 100vh вместе с хедером */}

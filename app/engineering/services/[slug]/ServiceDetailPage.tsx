@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { Check, ArrowLeft } from "lucide-react";
 import { services } from "../data";
+import { contactInfo } from "../../../components/contactInfo";
 import { seoContent } from "../seoContent";
 import {
   ServiceFacts, ServiceIntro, ServiceMandatory, ServiceDeliverables,
@@ -22,9 +23,9 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
     "description": service.fullDesc,
     "provider": {
       "@type": "Organization",
-      "name": "LUKOS GROUP",
-      "url": "https://www.lukosgroup.kz",
-      "telephone": "+77089537178",
+      "name": "Lukos Engineering",
+      "url": "https://www.lukosgroup.kz/engineering",
+      "telephone": contactInfo.phones[0].href.replace("tel:", ""),
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Караганда",
@@ -36,8 +37,6 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
   };
   
   const Icon = service.icon;
-
-
 
   return (
     <>

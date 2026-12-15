@@ -81,19 +81,19 @@ Legend: [me] can do without user data · [user] needs answer/material · [law] l
 ### Group home (/)
 - [x] (2026-12-15) [me] ~100 words, no h2 - add short text block; add Organization JSON-LD for group. (title/desc trimmed 2026-12-15)
 - [x] resolved via documents (license 25031217 exists).
-- [ ] [me] Group header differs from directions ("lukosgroup", "Связаться" → footer) - align.
+- [x] (2026-12-15, lukos/group + direction links + «Позвонить» with phones of all 3 directions; legal pages logo too) [me] Group header differs from directions ("lukosgroup", "Связаться" → footer) - align.
 
 ### Engineering
-- [ ] [me] AboutIntro text "LUKOS GROUP - группа компаний, специализирующаяся на обследованиях" describes Eng not group; mentions "экспертиза ПБ, тех. надзор, аудит" not in services [user: are they offered?].
+- [x] (2026-12-15, text now about Lukos Engineering; «аудит» removed, ПБ and технадзор kept: attestat/accreditation exist) [me] AboutIntro text "LUKOS GROUP - группа компаний, специализирующаяся на обследованиях" describes Eng not group; mentions "экспертиза ПБ, тех. надзор, аудит" not in services [user: are they offered?].
 - [x] (2026-12-15, now link «Все проекты», visible on touch) CompletedProjects: "Подробнее" is a dead <button>; all 4 projects 2021.
 - [x] (2026-12-15; also keyboard arrows no longer hijack form inputs; removed spec «280x282x? мм») Instruments3: arrows without aria-label; decimals with dot (0.814 кг, 0.2-20 МГц) → comma; useEffect deps warning.
 - [x] (2026-12-15) Slider: "±1мм", "30м" → spaces; "Поверочный расчет"/"расчёт" mix.
 - [x] (2026-12-15) Eng home title 80 chars ("… | Дефектоскопия") → ≤60.
-- [ ] [me] Mobile: Eng hero h1 smaller than Tech/Maint; round chat widget overlaps stat cards on all directions.
+- [x] (2026-12-15, h1 30px; widget hidden on first mobile screen, smaller on mobile) [me] Mobile: Eng hero h1 smaller than Tech/Maint; round chat widget overlaps stat cards on all directions.
 - [x] (2026-12-15) About: title suffix "| LUKOS GROUP" → "| Lukos Engineering"; meta "LUKOS GROUP - лидер" (hyphen, unproven "лидер"); "Lukos Group" casing; "ПРОКРУТИТЬ" label; "12.3М" → "12,3 млн".
 - [ ] [user] About: "Мобильные лаборатории" true? Photo "Военная база" OK to publish?
-- [ ] [me] Services page: ~150 words; OG title "Услуги LUKOS GROUP - Полный цикл обследования" mismatches; 7 unused vars/imports.
-- [ ] [me] Service pages metas: remove 99.4%/100%, soften "Официальное заключение о безопасности" (verification calc); descriptions 166-186 → ≤160; data.ts conclusion typo "заключение, который" → "которое".
+- [x] (2026-12-15, OG/unused vars done; word count still low) [me] Services page: ~150 words; OG title "Услуги LUKOS GROUP - Полный цикл обследования" mismatches; 7 unused vars/imports.
+- [x] (2026-12-15) [me] Service pages metas: remove 99.4%/100%, soften "Официальное заключение о безопасности" (verification calc); descriptions 166-186 → ≤160; data.ts conclusion typo "заключение, который" → "которое".
 - [ ] [user] Timelines for 5 other services.
 - [x] (2026-12-15) [me] Projects map: gray until hover, unusable on touch → color fill by count, tap support. "Более 3500 … проектов" vs "Найдено 12" wording.
 - [ ] [user] Projects meta names КазМунайГаз/Kazakhmys/КазАтомПром - permission to name?
@@ -133,11 +133,11 @@ Legend: [me] can do without user data · [user] needs answer/material · [law] l
 - [x] (2026-12-15, inverted per user: all dashes → hyphen; ё; decimal comma; unit spaces; brand spelling) Typography: hyphen→dash ("Пн-Пт: 9:00-18:00" etc.), decimal comma, unit spaces, consistent ё (choose: use ё everywhere), single brand spelling (LUKOS GROUP / Lukos Engineering …).
 - [x] (2026-12-15) [me] OG image for all pages (none now).
 - [x] (2026-12-15) Yandex verification duplicated (layout meta + metadata.verification).
-- [ ] [me] Sitemap lastModified = build date for all pages → real dates or omit.
+- [x] (2026-12-15, SITE_UPDATED + PAGE_UPDATED in app/sitemap.ts - update when content changes) [me] Sitemap lastModified = build date for all pages → real dates or omit.
 - [ ] [later] Kazakh language version.
 - [x] (2026-12-15) [me] Forms: <label htmlFor>/id, autocomplete="name"/"tel"/"email", consent checkbox [law].
-- [ ] [me] ESLint: 8 <img> → next/image, unused vars, hook deps; lenis package deprecated (@studio-freight/lenis → lenis) + respect prefers-reduced-motion; api route .tsx → .ts; JSON-LD phone hardcoded in ServiceDetailPage.
-- [ ] [me] "Подробнее" only on hover → visible on touch; chat widget overlap on mobile.
+- [x] (2026-12-15, all <img> → next/image; lenis package; route.ts; JSON-LD phone from contactInfo; eslint clean) [me] ESLint: 8 <img> → next/image, unused vars, hook deps; lenis package deprecated (@studio-freight/lenis → lenis) + respect prefers-reduced-motion; api route .tsx → .ts; JSON-LD phone hardcoded in ServiceDetailPage.
+- [x] [me] "Подробнее" only on hover → visible on touch; chat widget overlap on mobile.
 - [ ] [user] Instagram link same for all directions - separate accounts?
 - [ ] [blocked] Lighthouse run was blocked by environment safety check; user can ask explicitly to retry.
 
@@ -164,3 +164,4 @@ DONE 2026-12-14: block rebuilt as cards from app/components/permitDocuments.ts (
 - 2024 added (4 cards, numbering 16-19 from company). Not published: 16 photo (business centre facade, identifiable; card without photo), 18.png and 18_3 (cluster of red TV towers on a hill, identifiable; used 18_2 only), 19.png (looks AI-generated), 17.png (exterior looks AI-generated; used interior 17_1).
 - Open: 2025-11 power plant (works to confirm); ask whether 2025 ФОК photo is AI-processed.
 - (2026-12-15) User: all photos are real (incl. ФОК, 19.png, 17.png → added as second photos). Rule: publish ONLY projects with photo and full works list. Removed no-photo cards (2026 лаборатория, админздания, 2025 детский дом, 2024 бизнес-центр). 24 projects. Power plant 2025-11 stays out until works confirmed.
+- Engineering home showcase (CompletedProjects SHOWCASE): 2024-19 эстакада, 2025-07 незавершённое строительство, 2024-18 АМС, 2025-05 ФОК.

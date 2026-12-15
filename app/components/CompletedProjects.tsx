@@ -7,7 +7,7 @@ import Link from "next/link";
 import { projects as allProjects, SERVICE } from "../engineering/projects/projectsData";
 
 // Четыре проекта с фото из общего списка
-const SHOWCASE = ["2026-10", "2026-08", "2026-05", "2026-01"];
+const SHOWCASE = ["2024-19", "2025-07", "2024-18", "2025-05"];
 const projects = SHOWCASE.map((id) => allProjects.find((p) => p.id === id)!).map((p) => ({
   id: p.id,
   title: p.title,

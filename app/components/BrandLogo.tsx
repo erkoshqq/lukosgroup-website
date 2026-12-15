@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 // Логотип бренда в рамке фиксированного размера.
 // Логотип вписывается в рамку с сохранением пропорций (object-contain), поэтому
 // широкие и узкие логотипы занимают одинаковое по размеру место.
@@ -16,12 +18,15 @@ export default function BrandLogo({
   fallbackClassName?: string;
 }) {
   return (
-    <div className={`flex items-center ${align === "center" ? "justify-center" : ""} ${className}`}>
+    <div className={`relative flex items-center ${align === "center" ? "justify-center" : ""} ${className}`}>
       {logo ? (
-        <img
+        <Image
+          fill
+          sizes="200px"
+          unoptimized={logo.endsWith(".svg")}
           src={logo}
           alt={name}
-          className={`w-full h-full object-contain ${align === "center" ? "object-center" : "object-left"}`}
+          className={`object-contain ${align === "center" ? "object-center" : "object-left"}`}
         />
       ) : (
         <span className={fallbackClassName}>{name}</span>

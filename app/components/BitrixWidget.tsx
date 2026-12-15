@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MessageSquare, FileText, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -11,9 +11,25 @@ import { PhoneList } from "./CallMenu";
 export default function BitrixWidget({ brand }: { brand: BrandKey }) {
   const [isOpen, setIsOpen] = useState(false);
   const config = brands[brand];
+  // На телефоне первый экран занят карточками и кнопками, а «Позвонить» уже есть в шапке:
+  // показываем кнопку после прокрутки, чтобы она ничего не закрывала.
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setVisible(!mq.matches || window.scrollY > window.innerHeight * 0.8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    mq.addEventListener("change", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      mq.removeEventListener("change", update);
+    };
+  }, []);
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end">
+    <div
+      className={`fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end transition-all duration-300 ${visible || isOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"}`}
+    >
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -43,7 +59,7 @@ export default function BitrixWidget({ brand }: { brand: BrandKey }) {
         onClick={() => setIsOpen((v) => !v)}
         aria-label={isOpen ? "Закрыть" : "Связаться с нами"}
         aria-expanded={isOpen}
-        className="relative w-16 h-16 bg-blue-900 hover:bg-blue-800 rounded-full flex items-center justify-center shadow-xl transition-colors"
+        className="relative w-14 h-14 md:w-16 md:h-16 bg-blue-900 hover:bg-blue-800 rounded-full flex items-center justify-center shadow-xl transition-colors"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >

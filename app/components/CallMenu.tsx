@@ -41,8 +41,15 @@ export function PhoneList({ brand, onPick }: { brand: BrandKey; onPick?: () => v
 }
 
 // Кнопка «Позвонить» в шапке. Один номер - сразу звонок, несколько - выпадающий список.
-export default function CallMenu({ brand, compact = false }: { brand: BrandKey; compact?: boolean }) {
-  const phones = getPhones(brand);
+// brand="group" - для главной группы: номера всех трёх направлений с подписями
+const GROUP_SECTIONS: { brand: BrandKey; title: string }[] = [
+  { brand: "engineering", title: "Engineering - обследование" },
+  { brand: "technologies", title: "Technologies - оборудование" },
+  { brand: "maintenance", title: "Maintenance - сервис" },
+];
+
+export default function CallMenu({ brand, compact = false }: { brand: BrandKey | "group"; compact?: boolean }) {
+  const phones = brand === "group" ? [] : getPhones(brand);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -58,7 +65,7 @@ export default function CallMenu({ brand, compact = false }: { brand: BrandKey; 
     ? "w-11 h-11 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
     : "flex items-center gap-2 text-lg font-medium rounded-lg bg-white/10 hover:bg-white/20 px-4 py-2 transition-colors whitespace-nowrap";
 
-  if (phones.length === 1) {
+  if (brand !== "group" && phones.length === 1) {
     const ph = phones[0];
     return (
       <a href={ph.href} className={buttonClass} aria-label={`Позвонить ${ph.label}`}>
@@ -86,7 +93,16 @@ export default function CallMenu({ brand, compact = false }: { brand: BrandKey; 
       </button>
       {open && (
         <div className="absolute right-0 top-full mt-3 w-72 bg-blue-950/95 backdrop-blur-md rounded-xl shadow-2xl border border-white/10 p-2 text-white z-50">
-          <PhoneList brand={brand} onPick={() => setOpen(false)} />
+          {brand === "group" ? (
+            GROUP_SECTIONS.map((sec) => (
+              <div key={sec.brand} className="not-first:mt-2 not-first:pt-2 not-first:border-t not-first:border-white/10">
+                <p className="px-3 pt-1 pb-1 text-xs uppercase tracking-widest text-blue-300">{sec.title}</p>
+                <PhoneList brand={sec.brand} onPick={() => setOpen(false)} />
+              </div>
+            ))
+          ) : (
+            <PhoneList brand={brand} onPick={() => setOpen(false)} />
+          )}
         </div>
       )}
     </div>

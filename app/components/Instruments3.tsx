@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -374,16 +375,18 @@ export default function EquipmentAppleDock() {
               onClick={() => setCenterIndex(index)}
             >
               <div
-                className={`rounded-2xl overflow-hidden shadow-xl ${
+                className={`relative rounded-2xl overflow-hidden shadow-xl ${
                   isMobile
                     ? isCenter ? "w-44 h-44" : "w-32 h-32"
                     : isCenter ? "w-72 h-72" : "w-56 h-56"
                 }`}
               >
-                <img 
+                <Image
+                  fill
+                  sizes={isCenter ? "288px" : "224px"}
                   src={item.img} 
                   alt={item.name} 
-                  className="w-full h-full object-cover"
+                  className="object-cover"
                   draggable={false}
                   onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
                 />
