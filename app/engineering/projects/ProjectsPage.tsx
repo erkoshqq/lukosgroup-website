@@ -3,187 +3,44 @@
 import { motion } from "framer-motion";
 import { useCallback, useState } from "react";
 import useScrollLock from "../../components/useScrollLock";
-import { Calendar, MapPin, Ruler, FileText, Search, Microscope, Calculator, Layers, X, ImageOff } from "lucide-react";
+import { Calendar, MapPin, ListChecks, FileText, Search, Microscope, Calculator, Layers, X, ImageOff } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import KazakhstanMap from "./KazakhstanMap";
-
+import { projects, SERVICE, type Project } from "./projectsData";
 
 const categories = [
   { id: "all", name: "Все проекты", icon: FileText },
-  { id: "technical", name: "Техническое обследование", icon: FileText },
-  { id: "defectoscopy", name: "Дефектоскопия", icon: Search },
-  { id: "laboratory", name: "Лабораторные испытания", icon: Microscope },
-  { id: "geodetic", name: "Геодезическая съёмка", icon: MapPin },
-  { id: "calculation", name: "Поверочный расчёт", icon: Calculator },
-  { id: "geological", name: "Геологические изыскания", icon: Layers }
-];
+  { id: "inspection", name: SERVICE.inspection, icon: FileText },
+  { id: "ndt", name: SERVICE.ndt, icon: Search },
+  { id: "lab", name: SERVICE.lab, icon: Microscope },
+  { id: "geodetic", name: SERVICE.geodetic, icon: MapPin },
+  { id: "calculation", name: SERVICE.calculation, icon: Calculator },
+  { id: "geological", name: SERVICE.geological, icon: Layers },
+].filter((cat) => cat.id === "all" || projects.some((p) => p.services.includes(cat.name)));
 
-const projects = [
-  {
-    id: 1,
-    title: "Водовод протяженностью 1,8 км",
-    description: "Определение технических характеристик наружных сетей водоснабжения с использованием современных методов диагностики.",
-    category: "technical",
-    location: "Караганда",
-    date: "2021",
-    area: "1800 м",
-    image: "/images/nuray1.jpg",
-    services: ["Техническое обследование", "Дефектоскопия"],
-    imageGallery: [
-      "/images/nuray1.jpg",
-      "/images/nuray2.jpg",
-      "/images/nursipribor.jpg",
-      "/images/photo1.jpg",
-    ]
-  },
-  {
-    id: 2,
-    title: "Общеобразовательная средняя школа с интернатом",
-    description: "Комплексное техническое обследование и оценка технического состояния конструкций здания с выдачей заключения о возможности дальнейшей эксплуатации.",
-    category: "technical",
-    location: "Астана",
-    date: "2021",
-    area: "8500 м²",
-    image: "",
-    services: ["Техническое обследование", "Поверочный расчёт"]
-  },
-  {
-    id: 3,
-    title: "Детский сад и здание мастерской",
-    description: "Техническое обследование конструкций с оценкой возможности проведения капитального ремонта и перепланировки помещений.",
-    category: "technical",
-    location: "Алматы",
-    date: "2021",
-    area: "3200 м²",
-    image: "",
-    services: ["Техническое обследование", "Лабораторные испытания"]
-  },
-  {
-    id: 4,
-    title: "Тепловые насосные станции",
-    description: "Техническое обследование состояния конструкций с учётом диагностики грузоподъемного механизма.",
-    category: "defectoscopy",
-    location: "Шымкент",
-    date: "2021",
-    area: "1500 м²",
-    image: "",
-    services: ["Дефектоскопия", "Техническое обследование"]
-  },
-  {
-    id: 5,
-    title: "Производственный комплекс",
-    description: "Комплексное обследование производственных цехов с оценкой несущей способности металлических конструкций.",
-    category: "calculation",
-    location: "Павлодар",
-    date: "2022",
-    area: "12000 м²",
-    image: "",
-    services: ["Поверочный расчёт", "Дефектоскопия"]
-  },
-  {
-    id: 6,
-    title: "Жилой комплекс «Северное сияние»",
-    description: "Техническое обследование многоквартирного дома перед проведением капитального ремонта фасада и кровли.",
-    category: "technical",
-    location: "Караганда",
-    date: "2022",
-    area: "15000 м²",
-    image: "",
-    services: ["Техническое обследование", "Геодезическая съёмка"]
-  },
-  {
-    id: 7,
-    title: "Торговый центр «Меридиан»",
-    description: "Обследование несущих конструкций и фундамента торгового центра с применением неразрушающих методов контроля.",
-    category: "defectoscopy",
-    location: "Астана",
-    date: "2022",
-    area: "8900 м²",
-    image: "",
-    services: ["Дефектоскопия", "Лабораторные испытания"]
-  },
-  {
-    id: 8,
-    title: "Мостовое сооружение через реку",
-    description: "Техническое освидетельствование мостового перехода с проведением геодезических работ и оценкой состояния опор.",
-    category: "geodetic",
-    location: "Усть-Каменогорск",
-    date: "2023",
-    area: "450 м",
-    image: "",
-    services: ["Геодезическая съёмка", "Техническое обследование", "Дефектоскопия"]
-  },
-  {
-    id: 9,
-    title: "Складской терминал",
-    description: "Исследование грунтового основания и оценка деформаций фундамента складского комплекса.",
-    category: "geological",
-    location: "Алматы",
-    date: "2023",
-    area: "6500 м²",
-    image: "",
-    services: ["Геологические изыскания", "Техническое обследование"]
-  },
-  {
-    id: 10,
-    title: "Спортивный комплекс",
-    description: "Лабораторные испытания образцов бетона и металлоконструкций купола спортивного сооружения.",
-    category: "laboratory",
-    location: "Шымкент",
-    date: "2023",
-    area: "5200 м²",
-    image: "",
-    services: ["Лабораторные испытания", "Поверочный расчёт"]
-  },
-  {
-    id: 11,
-    title: "Промышленный цех",
-    description: "Поверочный расчёт несущих конструкций после реконструкции производственного здания.",
-    category: "calculation",
-    location: "Караганда",
-    date: "2023",
-    area: "9800 м²",
-    image: "",
-    services: ["Поверочный расчёт", "Техническое обследование"]
-  },
-  {
-    id: 12,
-    title: "Офисное здание «Бизнес-центр»",
-    description: "Комплексное обследование высотного здания с применением всего спектра услуг компании.",
-    category: "technical",
-    location: "Астана",
-    date: "2024",
-    area: "18500 м²",
-    image: "",
-    services: ["Техническое обследование", "Дефектоскопия", "Геодезическая съёмка", "Поверочный расчёт"]
-  }
-];
+// Сначала проекты с фото, внутри - от новых к старым
+const sortedProjects = [...projects].sort(
+  (a, b) => Number(!a.images.length) - Number(!b.images.length) || Number(b.year) - Number(a.year),
+);
 
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeImage, setActiveImage] = useState<string | null>(null);
   const closeProject = useCallback(() => setSelectedProject(null), []);
   useScrollLock(Boolean(selectedProject), closeProject);
-  const gallery = selectedProject
-    ? (selectedProject.imageGallery?.length ? selectedProject.imageGallery : [selectedProject.image]).filter(Boolean)
-    : [];
+  const gallery = selectedProject?.images ?? [];
+  const categoryName = categories.find((c) => c.id === selectedCategory)?.name;
 
-  const filteredProjects = projects.filter(project => {
-    const matchesCategory = selectedCategory === "all" || project.category === selectedCategory;
-    const query = searchQuery.toLowerCase();
-
+  const query = searchQuery.trim().toLowerCase();
+  const filteredProjects = sortedProjects.filter((project) => {
+    const matchesCategory = selectedCategory === "all" || project.services.includes(categoryName ?? "");
     const matchesSearch =
-      project.title.toLowerCase().includes(query) ||
-      project.description.toLowerCase().includes(query) ||
-      project.location.toLowerCase().includes(query) ||
-      project.date.toLowerCase().includes(query) ||
-      project.area.toLowerCase().includes(query) ||
-      project.services.some((service) =>
-        service.toLowerCase().includes(query)
-      );
+      !query ||
+      [project.title, project.description, project.year, ...project.services, ...project.works]
+        .some((text) => text.toLowerCase().includes(query));
     return matchesCategory && matchesSearch;
   });
 
@@ -302,15 +159,15 @@ export default function ProjectsPage() {
                   transition={{ duration: 0.3 }}
                   onClick={() => {
                     setSelectedProject(project);
-                    setActiveImage(project.imageGallery?.[0] ?? project.image);
+                    setActiveImage(project.images[0] ?? null);
                   }}
                   className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer"
                 >
                   {/* Image */}
                   <div className="relative aspect-[16/10] overflow-hidden">
-                    {project.image ? (
+                    {project.images[0] ? (
                       <Image
-                        src={project.image}
+                        src={project.images[0]}
                         alt={project.title}
                         fill
                         sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
@@ -349,15 +206,11 @@ export default function ProjectsPage() {
                     <div className="flex flex-wrap gap-4 text-sm text-gray-500">
                       <div className="flex items-center gap-1">
                         <Calendar className="w-4 h-4" />
-                        <span>{project.date}</span>
+                        <span>{project.year}</span>
                       </div>
                       <div className="flex items-center gap-1">
-                        <MapPin className="w-4 h-4" />
-                        <span>{project.location}</span>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Ruler className="w-4 h-4" />
-                        <span>{project.area}</span>
+                        <ListChecks className="w-4 h-4" />
+                        <span>{worksLabel(project.works.length)}</span>
                       </div>
                     </div>
                   </div>
@@ -402,7 +255,7 @@ export default function ProjectsPage() {
                     alt={selectedProject.title}
                     fill
                     sizes="(min-width: 1024px) 640px, 100vw"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 ) : (
                   <NoPhoto />
@@ -439,20 +292,18 @@ export default function ProjectsPage() {
               </h2>
               <p className="text-gray-600 leading-relaxed mb-6">{selectedProject.description}</p>
 
-              <dl className="grid grid-cols-3 gap-3 mb-8">
-                <div className="bg-gray-50 p-3 rounded-lg">
-                  <dt className="text-gray-500 text-xs mb-1 flex items-center gap-1"><Calendar className="w-3.5 h-3.5" />Год</dt>
-                  <dd className="font-semibold text-gray-900">{selectedProject.date}</dd>
-                </div>
-                <div className="bg-gray-50 p-3 rounded-lg">
-                  <dt className="text-gray-500 text-xs mb-1 flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />Город</dt>
-                  <dd className="font-semibold text-gray-900">{selectedProject.location}</dd>
-                </div>
-                <div className="bg-gray-50 p-3 rounded-lg">
-                  <dt className="text-gray-500 text-xs mb-1 flex items-center gap-1"><Ruler className="w-3.5 h-3.5" />{sizeLabel(selectedProject.area)}</dt>
-                  <dd className="font-semibold text-gray-900 whitespace-nowrap">{selectedProject.area}</dd>
-                </div>
-              </dl>
+              <h3 className="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                <ListChecks className="w-4 h-4 text-blue-900" />
+                Выполненные работы · {selectedProject.year}
+              </h3>
+              <ul className="space-y-2 mb-8">
+                {selectedProject.works.map((work) => (
+                  <li key={work} className="flex gap-2 text-sm text-gray-700 leading-relaxed">
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-blue-700 shrink-0" />
+                    {work}
+                  </li>
+                ))}
+              </ul>
 
               <Link
                 href="/engineering/contact"
@@ -488,7 +339,9 @@ function NoPhoto() {
   );
 }
 
-// «1800 м» - протяжённость (сети, мосты), «8500 м²» - площадь
-function sizeLabel(area: string) {
-  return area.trim().endsWith("м²") ? "Площадь" : "Длина";
+// 1 вид работ, 2 вида, 5 видов
+function worksLabel(n: number) {
+  const d = n % 10, h = n % 100;
+  const word = d === 1 && h !== 11 ? "вид" : d >= 2 && d <= 4 && (h < 12 || h > 14) ? "вида" : "видов";
+  return `${n} ${word} работ`;
 }

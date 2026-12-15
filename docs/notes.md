@@ -153,3 +153,13 @@ Slider (CertificatesSlider) shows 1,2,3,5,7,8 with captions «Сертифика
 - 8: ISO 9001 (СТ РК ISO 9001-2016) KZ.Q.01.0720.C25.14966, до 04.09.2028.
 - No laboratory accreditation among documents (lab wording removal in PR #12 correct).
 DONE 2026-12-14: block rebuilt as cards from app/components/permitDocuments.ts (kind, title, scope, №, dates, issuer, multi-page viewer); expired scans 4.jpg/6.jpg deleted; «Государственная лицензия и аккредитации» restored (Eng hero, group card); license № on geodetic/geological pages. TODO: scan of KZ37VWC00275894 [user] → put file in public/certificates and add path to images[] of 'accreditation-inspection'; consider service pages for экспертиза ПБ and технадзор [user]; legal entity for privacy policy (Engineering = LKS Engineering; Technologies/Maintenance entities? [user]).
+
+## Projects (2026-12-15)
+- Data: app/engineering/projects/projectsData.ts (shared by /engineering/projects and CompletedProjects on Engineering home). Old 12 projects replaced by 2026 list from the company (14 rows → 13 cards: two identical «Административное здание» merged).
+- Rule: no city, no client, no area. Year only. Photos must not reveal the place: blur signs, plaques, addresses, names, car plates; crop neighbours. Pipeline: /home/claude/proj/make.py (blur boxes + crop, WebP q80, ≤1600 px, no EXIF) → public/projects/<year>/.
+- Not published (identifiable): 2 (blue-yellow lab facade), 13 (granite building with flag), 14 (long glass facade), 11 photo with «СПЕЦСООРУЖЕНИЕ» sign. Projects 2 and 13+14 shown without photo.
+- Filters = service tags; empty categories hidden automatically.
+- 2025 added (11 cards). Not published: 11 «Главный корпус электростанции» (works list unconfirmed by company; photo with chimney is identifiable), photo of 2 «Детский дом» (identifiable, children's institution; card without photo), photo 12.2 (scenic bridge with hills). People on 2025/10 removed by inpainting (cv2.inpaint), not blur boxes.
+- Page sort: photos first, then year desc.
+- 2024 added (4 cards, numbering 16-19 from company). Not published: 16 photo (business centre facade, identifiable; card without photo), 18.png and 18_3 (cluster of red TV towers on a hill, identifiable; used 18_2 only), 19.png (looks AI-generated), 17.png (exterior looks AI-generated; used interior 17_1).
+- Open: 2025-11 power plant (works to confirm); ask whether 2025 ФОК photo is AI-processed.
