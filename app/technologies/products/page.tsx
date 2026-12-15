@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     'Серверы, системы хранения данных, сетевое оборудование, рабочие станции, ИБП и печатная техника с поставкой по Казахстану.',
   alternates: { canonical: 'https://www.lukosgroup.kz/technologies/products' },
   openGraph: {
+    images: [{ url: '/technologies/opengraph-image.png', width: 1200, height: 630 }],
     title: 'Оборудование - Lukos Technologies',
     description: 'Серверы, СХД, сети, рабочие станции, ИБП и печатная техника.',
     url: 'https://www.lukosgroup.kz/technologies/products',

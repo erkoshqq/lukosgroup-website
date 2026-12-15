@@ -2,7 +2,7 @@
 
 import Honeypot from "../../components/Honeypot";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, useId } from "react";
 import { Phone, Mail, MapPin, Clock, Send, User, MessageSquare } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,6 +11,7 @@ import { contactInfo } from "../../components/contactInfo";
 
 
 export default function ContactPage() {
+  const uid = useId();
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -216,14 +217,14 @@ export default function ContactPage() {
                   <Honeypot value={formData.website} onChange={handleChange} />
                   {/* Name */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor={`${uid}-name`}>
                       Ваше имя *
                     </label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                         <User className="w-5 h-5 text-gray-400" />
                       </div>
-                      <input
+                      <input id={`${uid}-name`} autoComplete="name"
                         type="text"
                         name="name"
                         value={formData.name}
@@ -237,14 +238,14 @@ export default function ContactPage() {
 
                   {/* Phone */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor={`${uid}-phone`}>
                       Телефон *
                     </label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                         <Phone className="w-5 h-5 text-gray-400" />
                       </div>
-                      <input
+                      <input id={`${uid}-phone`} autoComplete="tel"
                         type="tel"
                         name="phone"
                         value={formData.phone}
@@ -258,14 +259,14 @@ export default function ContactPage() {
 
                   {/* Email */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor={`${uid}-email`}>
                       Email
                     </label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                         <Mail className="w-5 h-5 text-gray-400" />
                       </div>
-                      <input
+                      <input id={`${uid}-email`} autoComplete="email"
                         type="email"
                         name="email"
                         value={formData.email}
@@ -278,10 +279,10 @@ export default function ContactPage() {
 
                   {/* Subject */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor={`${uid}-subject`}>
                       Тема обращения
                     </label>
-                    <select
+                    <select id={`${uid}-subject`}
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
@@ -300,14 +301,14 @@ export default function ContactPage() {
 
                   {/* Message */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor={`${uid}-message`}>
                       Сообщение *
                     </label>
                     <div className="relative">
                       <div className="absolute top-3 left-0 pl-4 pointer-events-none">
                         <MessageSquare className="w-5 h-5 text-gray-400" />
                       </div>
-                      <textarea
+                      <textarea id={`${uid}-message`}
                         name="message"
                         value={formData.message}
                         onChange={handleChange}

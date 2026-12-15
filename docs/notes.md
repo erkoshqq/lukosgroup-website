@@ -79,7 +79,7 @@ Legend: [me] can do without user data · [user] needs answer/material · [law] l
 - [ ] [law] Privacy policy: operator must be legal entity (ТОО + БИН), not "группа компаний"; KZ personal-data localization (Bitrix24 cloud servers outside KZ?); consent checkbox vs "нажимая кнопку".
 
 ### Group home (/)
-- [ ] [me] ~100 words, no h2 - add short text block; add Organization JSON-LD for group. (title/desc trimmed 2026-12-15)
+- [x] (2026-12-15) [me] ~100 words, no h2 - add short text block; add Organization JSON-LD for group. (title/desc trimmed 2026-12-15)
 - [x] resolved via documents (license 25031217 exists).
 - [ ] [me] Group header differs from directions ("lukosgroup", "Связаться" → footer) - align.
 
@@ -95,7 +95,7 @@ Legend: [me] can do without user data · [user] needs answer/material · [law] l
 - [ ] [me] Services page: ~150 words; OG title "Услуги LUKOS GROUP - Полный цикл обследования" mismatches; 7 unused vars/imports.
 - [ ] [me] Service pages metas: remove 99.4%/100%, soften "Официальное заключение о безопасности" (verification calc); descriptions 166-186 → ≤160; data.ts conclusion typo "заключение, который" → "которое".
 - [ ] [user] Timelines for 5 other services.
-- [ ] [me] Projects map: gray until hover, unusable on touch → color fill by count, tap support. "Более 3500 … проектов" vs "Найдено 12" wording.
+- [x] (2026-12-15) [me] Projects map: gray until hover, unusable on touch → color fill by count, tap support. "Более 3500 … проектов" vs "Найдено 12" wording.
 - [ ] [user] Projects meta names КазМунайГаз/Kazakhmys/КазАтомПром - permission to name?
 - [ ] [user] Contacts: "офис в центре города" true? Response time "в течение 1 часа в рабочее время" vs CTA "в течение часа" → unify (add "в рабочее время").
 - [x] (2026-12-15) Hours hardcoded in 3 places (Footer, ContactPage, contactInfo) → single source.
@@ -128,13 +128,14 @@ Legend: [me] can do without user data · [user] needs answer/material · [law] l
 - [x] (2026-12-15) Title 82 / desc 204 → trim.
 
 ### Site-wide
+- note 2026-12-15: share images = app/opengraph-image.png + per direction (generated with PIL + Inter, script idea: gradient+grid, lukos/<dir>, title, subtitle); every page openGraph has images:[/<dir>/opengraph-image.png]. Map colored via CSS <style> (not DOM mutation: React re-render reset it), pointer events: mouse hover / tap click.
 - [x] (2026-12-15, Instruments3 section overflow-x-clip) Mobile /engineering: 2px horizontal overflow (scrollWidth 392 at 390) - pre-existing, find source (not the menu aside, which is offscreen).
 - [x] (2026-12-15, inverted per user: all dashes → hyphen; ё; decimal comma; unit spaces; brand spelling) Typography: hyphen→dash ("Пн-Пт: 9:00-18:00" etc.), decimal comma, unit spaces, consistent ё (choose: use ё everywhere), single brand spelling (LUKOS GROUP / Lukos Engineering …).
-- [ ] [me] OG image for all pages (none now).
+- [x] (2026-12-15) [me] OG image for all pages (none now).
 - [x] (2026-12-15) Yandex verification duplicated (layout meta + metadata.verification).
 - [ ] [me] Sitemap lastModified = build date for all pages → real dates or omit.
 - [ ] [later] Kazakh language version.
-- [ ] [me] Forms: <label htmlFor>/id, autocomplete="name"/"tel"/"email", consent checkbox [law].
+- [x] (2026-12-15) [me] Forms: <label htmlFor>/id, autocomplete="name"/"tel"/"email", consent checkbox [law].
 - [ ] [me] ESLint: 8 <img> → next/image, unused vars, hook deps; lenis package deprecated (@studio-freight/lenis → lenis) + respect prefers-reduced-motion; api route .tsx → .ts; JSON-LD phone hardcoded in ServiceDetailPage.
 - [ ] [me] "Подробнее" only on hover → visible on touch; chat widget overlap on mobile.
 - [ ] [user] Instagram link same for all directions - separate accounts?

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: 'услуги технического обследования, дефектоскопия услуги, неразрушающий контроль цена, обследование зданий стоимость, лабораторные испытания',
   alternates: { canonical: 'https://www.lukosgroup.kz/engineering/services' },
   openGraph: {
+    images: [{ url: '/engineering/opengraph-image.png', width: 1200, height: 630 }],
     title: 'Услуги Lukos Engineering',
     description: 'Техническое обследование, дефектоскопия, лабораторные испытания, геодезия',
     url: 'https://www.lukosgroup.kz/engineering/services',

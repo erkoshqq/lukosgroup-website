@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: 'проекты обследования зданий, кейсы технического обследования, портфолио дефектоскопии, реализованные проекты караганда',
   alternates: { canonical: 'https://www.lukosgroup.kz/engineering/projects' },
   openGraph: {
+    images: [{ url: '/engineering/opengraph-image.png', width: 1200, height: 630 }],
     title: 'Проекты Lukos Engineering',
     description: '3500+ объектов по всему Казахстану',
     url: 'https://www.lukosgroup.kz/engineering/projects',

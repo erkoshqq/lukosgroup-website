@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     'Lukos Technologies - поставки ИТ-инфраструктуры для бизнеса и госсектора Казахстана: подбор, поставка, монтаж и настройка оборудования.',
   alternates: { canonical: 'https://www.lukosgroup.kz/technologies/about' },
   openGraph: {
+    images: [{ url: '/technologies/opengraph-image.png', width: 1200, height: 630 }],
     title: 'О направлении - Lukos Technologies',
     description: 'Поставки ИТ-инфраструктуры для бизнеса и госсектора.',
     url: 'https://www.lukosgroup.kz/technologies/about',

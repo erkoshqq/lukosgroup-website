@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     'Плановое и аварийное обслуживание и ремонт оборудования на производстве: бригада на объекте заказчика, сварка, электрика, запчасти.',
   alternates: { canonical: 'https://www.lukosgroup.kz/maintenance' },
   openGraph: {
+    images: [{ url: '/maintenance/opengraph-image.png', width: 1200, height: 630 }],
     title: 'Lukos Maintenance - обслуживание и ремонт оборудования',
     description: 'Бригада на объекте заказчика: плановое и аварийное обслуживание, сварка, электрика, запчасти.',
     url: 'https://www.lukosgroup.kz/maintenance',

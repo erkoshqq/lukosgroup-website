@@ -2,11 +2,12 @@
 
 import Honeypot from "./Honeypot";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, useId } from "react";
 import Link from "next/link";
 import { Phone, Mail, ArrowRight } from "lucide-react";
 
 export default function CTAConsultation() {
+  const uid = useId();
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -146,10 +147,10 @@ export default function CTAConsultation() {
                 <Honeypot value={formData.website} onChange={handleChange} />
                 {/* Name */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor={`${uid}-name`}>
                     Ваше имя *
                   </label>
-                  <input
+                  <input id={`${uid}-name`} autoComplete="name"
                     type="text"
                     name="name"
                     value={formData.name}
@@ -162,10 +163,10 @@ export default function CTAConsultation() {
 
                 {/* Phone */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor={`${uid}-phone`}>
                     Телефон *
                   </label>
-                  <input
+                  <input id={`${uid}-phone`} autoComplete="tel"
                     type="tel"
                     name="phone"
                     value={formData.phone}
@@ -178,10 +179,10 @@ export default function CTAConsultation() {
 
                 {/* Email */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor={`${uid}-email`}>
                     Email
                   </label>
-                  <input
+                  <input id={`${uid}-email`} autoComplete="email"
                     type="email"
                     name="email"
                     value={formData.email}
@@ -193,10 +194,10 @@ export default function CTAConsultation() {
 
                 {/* Message */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor={`${uid}-message`}>
                     Сообщение
                   </label>
-                  <textarea
+                  <textarea id={`${uid}-message`}
                     name="message"
                     value={formData.message}
                     onChange={handleChange}

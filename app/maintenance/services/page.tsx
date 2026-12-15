@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     'Обслуживание и ремонт динамического оборудования, сварочные и электромонтажные работы, вибродиагностика и поставка запчастей.',
   alternates: { canonical: 'https://www.lukosgroup.kz/maintenance/services' },
   openGraph: {
+    images: [{ url: '/maintenance/opengraph-image.png', width: 1200, height: 630 }],
     title: 'Услуги - Lukos Maintenance',
     description: 'Обслуживание и ремонт динамического оборудования на производстве.',
     url: 'https://www.lukosgroup.kz/maintenance/services',

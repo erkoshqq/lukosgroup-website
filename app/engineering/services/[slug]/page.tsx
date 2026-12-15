@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     keywords: service.seo.keywords,
     alternates: { canonical: `https://www.lukosgroup.kz/engineering/services/${service.id}` },
     openGraph: {
+      images: [{ url: '/engineering/opengraph-image.png', width: 1200, height: 630 }],
       title: service.seo.title,
       description: service.seo.description,
       url: `https://www.lukosgroup.kz/engineering/services/${service.id}`,
