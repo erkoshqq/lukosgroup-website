@@ -161,4 +161,5 @@ DONE 2026-12-14: block rebuilt as cards from app/components/permitDocuments.ts (
 - Filters = service tags; empty categories hidden automatically.
 - 2025 added (11 cards). Not published: 11 «Главный корпус электростанции» (works list unconfirmed by company; photo with chimney is identifiable), photo of 2 «Детский дом» (identifiable, children's institution; card without photo), photo 12.2 (scenic bridge with hills). People on 2025/10 removed by inpainting (cv2.inpaint), not blur boxes.
 - Page sort: photos first, then year desc.
-- Pending: 2024 projects; project 2025-11 once works are confirmed.
+- 2024 added (4 cards, numbering 16-19 from company). Not published: 16 photo (business centre facade, identifiable; card without photo), 18.png and 18_3 (cluster of red TV towers on a hill, identifiable; used 18_2 only), 19.png (looks AI-generated), 17.png (exterior looks AI-generated; used interior 17_1).
+- Open: 2025-11 power plant (works to confirm); ask whether 2025 ФОК photo is AI-processed.
