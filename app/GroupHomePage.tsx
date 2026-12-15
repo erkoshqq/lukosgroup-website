@@ -60,14 +60,14 @@ export default function GroupHomePage() {
   return (
     <div className="bg-gray-950 text-white">
       <div className="flex flex-col relative md:h-screen md:overflow-hidden">
-        {/* Мягкое фоновое свечение — растягивается на весь экран, независимо от ширины контента */}
+        {/* Мягкое фоновое свечение - растягивается на весь экран, независимо от ширины контента */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -left-40 w-[36rem] h-[36rem] bg-sky-500/10 rounded-full blur-[120px]" />
           <div className="absolute top-1/3 -right-40 w-[32rem] h-[32rem] bg-cyan-500/10 rounded-full blur-[120px]" />
           <div className="absolute -bottom-48 left-1/3 w-[30rem] h-[30rem] bg-amber-500/10 rounded-full blur-[120px]" />
         </div>
 
-        {/* Тонкая верхняя панель — не полноценный навбар направления, это и есть главная */}
+        {/* Тонкая верхняя панель - не полноценный навбар направления, это и есть главная */}
         <header className="relative z-10 max-w-[1600px] mx-auto w-full px-6 py-6 flex items-center justify-between shrink-0">
           <span className="text-3xl">
             <span className="font-light">lukos</span>
@@ -81,7 +81,7 @@ export default function GroupHomePage() {
           </a>
         </header>
 
-        {/* Hero + карточки — вместе занимают весь оставшийся экран, ровно 100vh вместе с хедером */}
+        {/* Hero + карточки - вместе занимают весь оставшийся экран, ровно 100vh вместе с хедером */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -90,7 +90,7 @@ export default function GroupHomePage() {
         >
           <div className="text-center max-w-3xl">
             <h1 className="text-2xl md:text-4xl font-semibold leading-tight mb-4 text-balance">
-              Инженерия, технологии и промышленный сервис — в одной группе компаний
+              Инженерия, технологии и промышленный сервис - в одной группе компаний
             </h1>
             <p className="text-gray-400 text-sm md:text-base leading-relaxed max-w-2xl mx-auto">
               Три направления, каждое сфокусировано на своей задаче: обследуем здания,

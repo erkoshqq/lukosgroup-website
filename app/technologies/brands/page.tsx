@@ -9,12 +9,12 @@ import { brandList } from '../data'
 import { getBrandLogo } from '../partnerLogos'
 
 export const metadata: Metadata = {
-  title: 'Бренды — официальный дилер Lenovo, Dell, HP, HPE, Cisco, Huawei | Lukos Technologies',
+  title: 'Бренды и производители | Lukos Technologies',
   description:
-    'Lukos Technologies — официальный дилер Lenovo, Dell, HP, HPE, Huawei, Cisco, Synology, APC by Schneider Electric, Legrand, ASUS, Acer, DIGIS. Поставляем оборудование более 150 международных брендов.',
+    'Официальный дилер Lenovo, Dell, HP, HPE, Cisco, Huawei и других производителей. Поставляем оборудование более 150 брендов.',
   alternates: { canonical: 'https://www.lukosgroup.kz/technologies/brands' },
   openGraph: {
-    title: 'Бренды — Lukos Technologies',
+    title: 'Бренды - Lukos Technologies',
     description: 'Официальный дилер ведущих производителей ИТ-оборудования.',
     url: 'https://www.lukosgroup.kz/technologies/brands',
     siteName: 'LUKOS GROUP',
@@ -37,7 +37,7 @@ export default function Page() {
           <SectionHeading
             eyebrow="ОФИЦИАЛЬНЫЙ ДИЛЕР"
             title="Наши партнёры"
-            description="Основные производители, с которыми мы работаем. Полный список брендов значительно шире — уточните нужный у менеджера"
+            description="Основные производители, с которыми мы работаем. Полный список брендов значительно шире - уточните нужный у менеджера"
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {brandList.map((b, i) => (
@@ -63,7 +63,7 @@ export default function Page() {
               <h3 className="text-2xl font-semibold mb-4">международных брендов</h3>
               <p className="text-blue-100 leading-relaxed max-w-2xl mx-auto mb-8">
                 Помимо перечисленных, поставляем оборудование других производителей.
-                Нужного бренда нет в списке — напишите, и мы подберём решение.
+                Нужного бренда нет в списке - напишите, и мы подберём решение.
               </p>
               <Link
                 href="/technologies/contact"

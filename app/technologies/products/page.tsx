@@ -11,12 +11,12 @@ import { categories, brandByName } from '../data'
 import { getBrandLogo } from '../partnerLogos'
 
 export const metadata: Metadata = {
-  title: 'Оборудование — Lukos Technologies | Серверы, СХД, сети, ИБП',
+  title: 'Оборудование: серверы, СХД, сети, ИБП | Lukos Technologies',
   description:
-    'Поставка серверного оборудования, систем хранения данных, сетевых решений, рабочих станций, ИБП и печатной техники ведущих производителей. Lukos Technologies, Казахстан.',
+    'Серверы, системы хранения данных, сетевое оборудование, рабочие станции, ИБП и печатная техника с поставкой по Казахстану.',
   alternates: { canonical: 'https://www.lukosgroup.kz/technologies/products' },
   openGraph: {
-    title: 'Оборудование — Lukos Technologies',
+    title: 'Оборудование - Lukos Technologies',
     description: 'Серверы, СХД, сети, рабочие станции, ИБП и печатная техника.',
     url: 'https://www.lukosgroup.kz/technologies/products',
     siteName: 'LUKOS GROUP',
@@ -31,7 +31,7 @@ export default function Page() {
       <DivisionPageHero
         eyebrow="ОБОРУДОВАНИЕ"
         title="Что мы поставляем"
-        description="Серверы, хранение данных, сети, рабочие места, питание и печать — подберём технику под ваше ТЗ"
+        description="Серверы, хранение данных, сети, рабочие места, питание и печать - подберём технику под ваше ТЗ"
       />
 
       <section className="w-full bg-white py-24 md:py-32 px-6">
@@ -101,7 +101,7 @@ export default function Page() {
               <div className="flex-1">
                 <h3 className="text-2xl font-semibold text-gray-900 mb-2">Не нашли нужную позицию?</h3>
                 <p className="text-gray-600 leading-relaxed">
-                  Каталог пока не онлайн, а мы работаем с более чем 150 международными брендами —
+                  Каталог пока не онлайн, а мы работаем с более чем 150 международными брендами -
                   опишите задачу, и мы подберём оборудование.
                 </p>
               </div>

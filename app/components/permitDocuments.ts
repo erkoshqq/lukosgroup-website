@@ -67,7 +67,7 @@ export const permitDocuments: PermitDocument[] = [
   {
     id: "iso-9001",
     kind: "Сертификат",
-    title: "ISO 9001 — система менеджмента качества",
+    title: "ISO 9001 - система менеджмента качества",
     scope: "Соответствие СТ РК ISO 9001-2016 (ISO 9001:2015)",
     number: "KZ.Q.01.0720.C25.14966",
     issued: "04.09.2025",
@@ -77,7 +77,7 @@ export const permitDocuments: PermitDocument[] = [
   {
     id: "iso-45001",
     kind: "Сертификат",
-    title: "ISO 45001 — безопасность труда и охрана здоровья",
+    title: "ISO 45001 - безопасность труда и охрана здоровья",
     scope: "Соответствие СТ РК ISO 45001-2019 (ISO 45001:2018)",
     number: "KZ.Q.01.0720.C25.14967",
     issued: "04.09.2025",

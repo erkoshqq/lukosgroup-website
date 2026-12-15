@@ -5,7 +5,7 @@ import { Phone, Mail } from "lucide-react";
 import ContactForm from "./ContactForm";
 import { contactInfo, getPhones } from "./contactInfo";
 
-// Блок "Оставьте заявку" в конце страниц направления — по структуре как CTAConsultation у Engineering.
+// Блок "Оставьте заявку" в конце страниц направления - по структуре как CTAConsultation у Engineering.
 export default function DivisionCTA({
   division,
   eyebrow,

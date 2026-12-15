@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const brand = brandList.find((b) => b.slug === slug)
   if (!brand) return {}
-  const title = `Официальный дилер ${brand.name} в Казахстане | Lukos Technologies`
-  const description = `${brand.text}. Lukos Technologies — официальный дилер ${brand.name}: подбор по ТЗ, поставка, монтаж и настройка.`
+  const title = `${brand.name} в Казахстане: дилер | Lukos Technologies`
+  const description = `${brand.text}. Lukos Technologies - официальный дилер ${brand.name}: подбор по ТЗ, поставка, монтаж и настройка.`
   return {
     title,
     description,
@@ -64,7 +64,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 Поставка оборудования {brand.name}
               </h2>
               <p className="text-gray-600 text-lg leading-relaxed mb-8">
-                Lukos Technologies — официальный дилер {brand.name}. Подбираем оборудование под
+                Lukos Technologies - официальный дилер {brand.name}. Подбираем оборудование под
                 ваше ТЗ, поставляем, монтируем и настраиваем на месте.
               </p>
 

@@ -1,14 +1,15 @@
-# lukosgroup-website — context (state of origin/main @ d15d974, 2026-12-02)
+# lukosgroup-website - context (state of origin/main @ d15d974, 2026-12-02)
 Репозиторий: github.com/erkoshqq/lukosgroup-website. Рабочие заметки по сайту (для разработки, на сайт не попадают).
 Merged: #1 cleanup, #2 numbers+Strela+map, #3 engineering-fixes. No open PRs.
 
 ## Rules / decisions from the user
+- TYPOGRAPHY RULE (user, 2026-12-15): NO long dashes (- or -) anywhere. Use a plain hyphen "-" (" - " between words, "9:00-18:00" in ranges): long dashes look AI-generated. Also use ё consistently, decimal comma, space before units.
 - While discussing: do NOT push or open PRs. Only when user says "делай/исправляй". Merging allowed when user asks (user said "сделай сам").
 - Pepsi must NOT be mentioned anywhere.
 - No "procurement assistance" wording that implies collusion; only "участие в закупках в качестве поставщика".
-- Figures (updated 2026-12-14): clients «более 150» everywhere (Eng home + contacts); 14 видов оборудования НК and 26 instruments both correct (user); 70% → replaced by «26 экспертов»; 99.4% and ±1 мм removed (±1 мм → «3D лазерное сканирование»); «Государственная лицензия» → «Аккредитация I и II уровней»; lab «лицензированная/аккредитованная» wording removed (no lab accreditation confirmed); Technologies: official dealer of MANY more brands than the 12 listed (user) — «150+ брендов — официальный дилер» is OK, brands page says list is partial.
+- Figures (updated 2026-12-14): clients «более 150» everywhere (Eng home + contacts); 14 видов оборудования НК and 26 instruments both correct (user); 70% → replaced by «26 экспертов»; 99.4% and ±1 мм removed (±1 мм → «3D лазерное сканирование»); «Государственная лицензия» → «Аккредитация I и II уровней»; lab «лицензированная/аккредитованная» wording removed (no lab accreditation confirmed); Technologies: official dealer of MANY more brands than the 12 listed (user) - «150+ брендов - официальный дилер» is OK, brands page says list is partial.
 - Figures (older): 3500+ objects, 7 лет (everywhere incl. Maintenance), 26 экспертов, 12,3 млн м² keep, "100%" keep, 150+ довольных клиентов on Eng contacts keep, "9 методик НК / 30 м / 3D" keep.
-- Map regions = 3500 total (W/C bigger, S smaller, N/E ~equal) — illustrative, not real data.
+- Map regions = 3500 total (W/C bigger, S smaller, N/E ~equal) - illustrative, not real data.
 - Video and big PNGs in public/images: don't touch (will change).
 - Projects catalog: user will add ~30 real projects later (NDA on rest). Don't touch now.
 - Presentation PDF: none yet, leave the button as is.
@@ -26,7 +27,7 @@ Merged: #1 cleanup, #2 numbers+Strela+map, #3 engineering-fixes. No open PRs.
 - Footer of every direction has column "Группа LUKOS": link to group home + the other two directions (same style everywhere). Email everywhere info@lukosgroup.kz.
 
 ## SEO (2026-12-02)
-- Primary domain: https://www.lukosgroup.kz (apex redirects to www — confirmed by user). All metadataBase/canonical/og/sitemap/JSON-LD use www.
+- Primary domain: https://www.lukosgroup.kz (apex redirects to www - confirmed by user). All metadataBase/canonical/og/sitemap/JSON-LD use www.
 - Every page has canonical (alternates) = its own www URL; titles unique, 1 h1 per page.
 - robots.txt -> www sitemap, Disallow /api/. *.vercel.app gets X-Robots-Tag noindex (next.config headers).
 - Old pre-restructure URLs 308 -> new: /contact,/about,/services,/services/:slug,/projects,/request,/blog (-> /engineering).
@@ -57,94 +58,94 @@ Hero + 3 cards + footer; "Связаться" -> footer contacts; no form. Pepsi
 3. Eng service pages: price "от", terms, FAQ.
 
 ## Service pages content (2026-12-14)
-- Data from company: обследование от 3 дней; заключение ≈5 дней после; цена — индивидуально (не публикуем цифр); аккредитация KZ37VWC00275894 от 07.04.2026, уровни I и II; заключение принимают ГАСК, банки/финорганизации, суды, страховые, проектные орг., госорганы, собственники.
-- Legal base: Правила тех. обследования, приказ МПС РК № 263 от 29.05.2026 (с 01.07.2026), п.3 — 10 обязательных случаев. Old order 2015 (№702) repealed.
-- Extended blocks live in app/engineering/services/seoContent.ts (per slug) + [slug]/ServiceSeoSections.tsx, FAQPage JSON-LD. Done for all 6 service pages (PR #8). Other 5: сроки «индивидуально» (no data), no accepters block, no mandatory block. Geography: shared CITIES list (33 cities) — company travels anywhere in KZ (user). If user gives timelines per service, put them into facts.
+- Data from company: обследование от 3 дней; заключение ≈5 дней после; цена - индивидуально (не публикуем цифр); аккредитация KZ37VWC00275894 от 07.04.2026, уровни I и II; заключение принимают ГАСК, банки/финорганизации, суды, страховые, проектные орг., госорганы, собственники.
+- Legal base: Правила тех. обследования, приказ МПС РК № 263 от 29.05.2026 (с 01.07.2026), п.3 - 10 обязательных случаев. Old order 2015 (№702) repealed.
+- Extended blocks live in app/engineering/services/seoContent.ts (per slug) + [slug]/ServiceSeoSections.tsx, FAQPage JSON-LD. Done for all 6 service pages (PR #8). Other 5: сроки «индивидуально» (no data), no accepters block, no mandatory block. Geography: shared CITIES list (33 cities) - company travels anywhere in KZ (user). If user gives timelines per service, put them into facts.
 
-## BACKLOG — full audit 2026-12-14 (work step by step, tick off here)
+## BACKLOG - full audit 2026-12-14 (work step by step, tick off here)
 Legend: [me] can do without user data · [user] needs answer/material · [law] lawyer question.
 
 ### Critical
 - [x] (2026-12-14) Project card/modal redesign: modal 2 columns (photo 4:3 uncropped + thumbnails | tags, title, text, Год/Город/Площадь|Длина, CTA «Обсудить похожий объект»); no-photo projects open compact text-only modal; gallery stripped of non-existent files; cards aspect 16/10, softer zoom. «Услуги N» box removed.
-- [x] (2026-12-14) Project modal: page scrolled instead of modal (Lenis). Fix: shared useScrollLock (html overflow hidden + lenis.stop, Esc closes) + data-lenis-prevent; applied to project modal, certificate/about/services lightboxes, mobile menu. Lenis disabled on prefers-reduced-motion. MISSED in audit — always test modals/scroll inside overlays.
+- [x] (2026-12-14) Project modal: page scrolled instead of modal (Lenis). Fix: shared useScrollLock (html overflow hidden + lenis.stop, Esc closes) + data-lenis-prevent; applied to project modal, certificate/about/services lightboxes, mobile menu. Lenis disabled on prefers-reduced-motion. MISSED in audit - always test modals/scroll inside overlays.
 - [x] (2026-12-14) Strela-P hidden until photo (Instruments3 filters items without img; set img to /instrum/strela-p.jpg when added).
 - [x] (2026-12-14) [me] Eng home ServicesSlider: watermark renders service.id slug ("technical-inspection") instead of 01..06; links go to /services/<id> (redirect hop) → /engineering/services/<id>, use Link.
-- [x] (2026-12-14) Projects are REAL (user) — kept; missing photos now show placeholder «Фото готовится» (image: ""). Was: [me] Hide template projects 5–12 (ЖК «Северное сияние», ТЦ «Меридиан», «Бизнес-центр», мост и т.д.) + 11 broken images in ProjectsPage until real ~30 projects arrive [user].
+- [x] (2026-12-14) Projects are REAL (user) - kept; missing photos now show placeholder «Фото готовится» (image: ""). Was: [me] Hide template projects 5-12 (ЖК «Северное сияние», ТЦ «Меридиан», «Бизнес-центр», мост и т.д.) + 11 broken images in ProjectsPage until real ~30 projects arrive [user].
 - [x] (2026-12-14) [me] Hide "Скачать презентацию" (PRESENTATION_URL const in engineering/HomePage.tsx) (presentation.pdf 404) until PDF exists [user]; hide Strela-P card until strela-p.jpg [user].
 - [x] (2026-12-14) Unverifiable figures resolved (see Figures): "70% снижение риска аварий" (eng about), "точность 99.4%" (defectoscopy slider+meta), "Точность 100%" (lab meta), "100% покрытие РК", "100% выполненных работ" (user said keep 100%), "безупречная репутация".
 - [x] (2026-12-14) Conflicting figures resolved: clients "Более 100+ компаний" (home, also double "более") vs "150+ довольных клиентов" (contacts); equipment "14 видов НК" vs "27 единиц" vs "9 методов"; Maint about "с 6-летней историей" vs "более 7 лет".
-- [x] (2026-12-14) "Лицензированная лаборатория" vs "аккредитованная лаборатория" (eng metas) — one correct wording + doc number.
+- [x] (2026-12-14) "Лицензированная лаборатория" vs "аккредитованная лаборатория" (eng metas) - one correct wording + doc number.
 - [x] (2026-12-14) [me] Forms security (honeypot `website`, 5/10min per IP, server validation, generic errors, missing env logged): honeypot + rate limit, server-side validation name/phone, don't return Bitrix error text to client, fail loudly if BITRIX_WEBHOOK_URL missing.
 - [ ] [law] Privacy policy: operator must be legal entity (ТОО + БИН), not "группа компаний"; KZ personal-data localization (Bitrix24 cloud servers outside KZ?); consent checkbox vs "нажимая кнопку".
 
 ### Group home (/)
-- [ ] [me] ~100 words, no h2 — add short text block; add Organization JSON-LD for group; title 70→≤60, desc 196→≤160.
-- [ ] [user] "Государственная лицензия" vs accreditation wording on Eng card.
-- [ ] [me] Group header differs from directions ("lukosgroup", "Связаться" → footer) — align.
+- [ ] [me] ~100 words, no h2 - add short text block; add Organization JSON-LD for group. (title/desc trimmed 2026-12-15)
+- [x] resolved via documents (license 25031217 exists).
+- [ ] [me] Group header differs from directions ("lukosgroup", "Связаться" → footer) - align.
 
 ### Engineering
-- [ ] [me] AboutIntro text "LUKOS GROUP — группа компаний, специализирующаяся на обследованиях" describes Eng not group; mentions "экспертиза ПБ, тех. надзор, аудит" not in services [user: are they offered?].
-- [ ] [me] CompletedProjects: "Подробнее" is a dead <button>; all 4 projects 2021.
-- [ ] [me] Instruments3: arrows without aria-label; decimals with dot (0.814 кг, 0.2–20 МГц) → comma; useEffect deps warning.
-- [ ] [me] Slider: "±1мм", "30м" → spaces; "Поверочный расчет"/"расчёт" mix.
-- [ ] [me] Eng home title 80 chars ("… | Дефектоскопия") → ≤60.
+- [ ] [me] AboutIntro text "LUKOS GROUP - группа компаний, специализирующаяся на обследованиях" describes Eng not group; mentions "экспертиза ПБ, тех. надзор, аудит" not in services [user: are they offered?].
+- [x] (2026-12-15, now link «Все проекты», visible on touch) CompletedProjects: "Подробнее" is a dead <button>; all 4 projects 2021.
+- [x] (2026-12-15; also keyboard arrows no longer hijack form inputs; removed spec «280x282x? мм») Instruments3: arrows without aria-label; decimals with dot (0.814 кг, 0.2-20 МГц) → comma; useEffect deps warning.
+- [x] (2026-12-15) Slider: "±1мм", "30м" → spaces; "Поверочный расчет"/"расчёт" mix.
+- [x] (2026-12-15) Eng home title 80 chars ("… | Дефектоскопия") → ≤60.
 - [ ] [me] Mobile: Eng hero h1 smaller than Tech/Maint; round chat widget overlaps stat cards on all directions.
-- [ ] [me] About: title suffix "| LUKOS GROUP" → "| Lukos Engineering"; meta "LUKOS GROUP - лидер" (hyphen, unproven "лидер"); "Lukos Group" casing; "ПРОКРУТИТЬ" label; "12.3М" → "12,3 млн".
+- [x] (2026-12-15) About: title suffix "| LUKOS GROUP" → "| Lukos Engineering"; meta "LUKOS GROUP - лидер" (hyphen, unproven "лидер"); "Lukos Group" casing; "ПРОКРУТИТЬ" label; "12.3М" → "12,3 млн".
 - [ ] [user] About: "Мобильные лаборатории" true? Photo "Военная база" OK to publish?
 - [ ] [me] Services page: ~150 words; OG title "Услуги LUKOS GROUP - Полный цикл обследования" mismatches; 7 unused vars/imports.
-- [ ] [me] Service pages metas: remove 99.4%/100%, soften "Официальное заключение о безопасности" (verification calc); descriptions 166–186 → ≤160; data.ts conclusion typo "заключение, который" → "которое".
+- [ ] [me] Service pages metas: remove 99.4%/100%, soften "Официальное заключение о безопасности" (verification calc); descriptions 166-186 → ≤160; data.ts conclusion typo "заключение, который" → "которое".
 - [ ] [user] Timelines for 5 other services.
 - [ ] [me] Projects map: gray until hover, unusable on touch → color fill by count, tap support. "Более 3500 … проектов" vs "Найдено 12" wording.
-- [ ] [user] Projects meta names КазМунайГаз/Kazakhmys/КазАтомПром — permission to name?
+- [ ] [user] Projects meta names КазМунайГаз/Kazakhmys/КазАтомПром - permission to name?
 - [ ] [user] Contacts: "офис в центре города" true? Response time "в течение 1 часа в рабочее время" vs CTA "в течение часа" → unify (add "в рабочее время").
-- [ ] [me] Hours hardcoded in 3 places (Footer, ContactPage, contactInfo) → single source.
+- [x] (2026-12-15) Hours hardcoded in 3 places (Footer, ContactPage, contactInfo) → single source.
 - [ ] [later] Video 21 MB + 6 PNG ~14 MB → WebP/AVIF, compressed video + poster (user: will be replaced).
 
 ### Technologies
-- [x] (2026-12-14, dash fixed; user: dealer of 150+ is true) Hero stat "150+ брендов - официальный дилер" → "12 — официальный дилер / 150+ брендов поставляем"; hyphen→dash.
+- [x] (2026-12-14, dash fixed; user: dealer of 150+ is true) Hero stat "150+ брендов - официальный дилер" → "12 - официальный дилер / 150+ брендов поставляем"; hyphen→dash.
 - [ ] [me] Home process step 3 "Поставка" text is about alternatives → rewrite.
-- [ ] [me] "Печатная техника — Печатная техника для офиса и бизнеса" tautology.
+- [ ] [me] "Печатная техника - Печатная техника для офиса и бизнеса" tautology.
 - [ ] [user] "Работаем напрямую с мировыми брендами" true (or via distributors)?
 - [ ] [me] About: "сотрудничаем…, поэтому отвечаем за качество" logic; meta "поставляет… поставляет".
 - [ ] [me/user] Category pages (6) ~90 words; brand pages (12) ~80 words same template (duplicate risk; Lenovo=ASUS description) → unique content: lines/models, typical tasks, delivery terms, warranty, FAQ.
-- [ ] [user] DIGIS is a distributor — keep as "официальный дилер"? page has no categories.
+- [ ] [user] DIGIS is a distributor - keep as "официальный дилер"? page has no categories.
 - [ ] [me] /brands: brand names only in logo images → add text names.
 - [ ] [user] Cases, photos of deliveries, warranty, lead times, geography.
 - [ ] [me] Footer: add categories column (like Eng services column).
-- [ ] [me] Titles 77/84 chars, descriptions 198–212 → trim.
+- [x] (2026-12-15) Titles 77/84 chars, descriptions 198-212 → trim.
 
 ### Maintenance
 - [x] (2026-12-14) About "с 6-летней историей" → 7 лет.
-- [ ] [user] Emergency hours: site says Mon–Fri 9–18 but promises emergency service — 24/7 number?
-- [ ] [user] "Поверка датчиков" — accreditation for поверка? else "обслуживание и калибровка".
+- [ ] [user] Emergency hours: site says Mon-Fri 9-18 but promises emergency service - 24/7 number?
+- [ ] [user] "Поверка датчиков" - accreditation for поверка? else "обслуживание и калибровка".
 - [ ] [me] "Где мы работаем" (mining, metallurgy, cement) reads as experience → "С чем готовы работать" unless confirmed [user].
 - [ ] [me] Expand abbreviations ОТ и ПБ, КСУ, КИПиА, SAP on first use.
 - [ ] [me] Remove visible "иллюстрация" label on vibro SVG; "Новая услуга" badge will age.
 - [ ] [me] Duplicate text across home/services/process → make services/process unique.
 - [ ] [user/me] Photos, geography, cases, separate service pages (вибродиагностика, ремонт редукторов/насосов), FAQ.
-- [ ] [me] Title 82 / desc 204 → trim.
+- [x] (2026-12-15) Title 82 / desc 204 → trim.
 
 ### Site-wide
-- [ ] [me] Mobile /engineering: 2px horizontal overflow (scrollWidth 392 at 390) — pre-existing, find source (not the menu aside, which is offscreen).
-- [ ] [me] Typography: hyphen→dash ("Пн–Пт: 9:00–18:00" etc.), decimal comma, unit spaces, consistent ё (choose: use ё everywhere), single brand spelling (LUKOS GROUP / Lukos Engineering …).
+- [x] (2026-12-15, Instruments3 section overflow-x-clip) Mobile /engineering: 2px horizontal overflow (scrollWidth 392 at 390) - pre-existing, find source (not the menu aside, which is offscreen).
+- [x] (2026-12-15, inverted per user: all dashes → hyphen; ё; decimal comma; unit spaces; brand spelling) Typography: hyphen→dash ("Пн-Пт: 9:00-18:00" etc.), decimal comma, unit spaces, consistent ё (choose: use ё everywhere), single brand spelling (LUKOS GROUP / Lukos Engineering …).
 - [ ] [me] OG image for all pages (none now).
-- [ ] [me] Yandex verification duplicated (layout meta + metadata.verification).
+- [x] (2026-12-15) Yandex verification duplicated (layout meta + metadata.verification).
 - [ ] [me] Sitemap lastModified = build date for all pages → real dates or omit.
 - [ ] [later] Kazakh language version.
 - [ ] [me] Forms: <label htmlFor>/id, autocomplete="name"/"tel"/"email", consent checkbox [law].
 - [ ] [me] ESLint: 8 <img> → next/image, unused vars, hook deps; lenis package deprecated (@studio-freight/lenis → lenis) + respect prefers-reduced-motion; api route .tsx → .ts; JSON-LD phone hardcoded in ServiceDetailPage.
 - [ ] [me] "Подробнее" only on hover → visible on touch; chat widget overlap on mobile.
-- [ ] [user] Instagram link same for all directions — separate accounts?
+- [ ] [user] Instagram link same for all directions - separate accounts?
 - [ ] [blocked] Lighthouse run was blocked by environment safety check; user can ask explicitly to retry.
 
 ## Permit documents (public/certificates, checked 2026-12-14)
 Legal entity of Engineering: ТОО «LKS Engineering», БИН 220240040704, Караганда, ул. Орлова 113/2.
 Slider (CertificatesSlider) shows 1,2,3,5,7,8 with captions «Сертификат N» (meaningless).
-- 1–2: Государственная ЛИЦЕНЗИЯ № 25031217 от 08.09.2025, изыскательская деятельность, класс 1 (инж.-геологические и инж.-геодезические работы); лицензиар — Управление ГАСК Карагандинской обл. → «Государственная лицензия» on site was TRUE (I replaced it with accreditation in PR #12 without checking — restore).
+- 1-2: Государственная ЛИЦЕНЗИЯ № 25031217 от 08.09.2025, изыскательская деятельность, класс 1 (инж.-геологические и инж.-геодезические работы); лицензиар - Управление ГАСК Карагандинской обл. → «Государственная лицензия» on site was TRUE (I replaced it with accreditation in PR #12 without checking - restore).
 - 3: Аттестат на работы в области промышленной безопасности KZ81VEK00017219 от 03.12.2024, 5 лет (до 03.12.2029): экспертиза ПБ (технологии, тех. устройства, материалы на ОПО; проектная документация по недропользованию; опасные тех. устройства). → «экспертиза ПБ» claim is real.
-- 4 (NOT shown): аккредитация KZ57VWC00206179 (LKS Engineering) тех. обследование I–II ур., действовала до 08.04.2026 — EXPIRED; replaced by KZ37VWC00275894 от 07.04.2026 (user) — image of new one NOT in repo.
-- 5: аккредитация KZ41VWC00252736 — инжиниринговые услуги по ТЕХНИЧЕСКОМУ НАДЗОРУ, I уровень, до 07.08.2027. → «технический надзор» is real (no service page yet).
-- 6 (NOT shown): аккредитация KZ87VWC00199043 ТОО «Lukos Group» тех. обследование, до 29.01.2026 — EXPIRED.
+- 4 (NOT shown): аккредитация KZ57VWC00206179 (LKS Engineering) тех. обследование I-II ур., действовала до 08.04.2026 - EXPIRED; replaced by KZ37VWC00275894 от 07.04.2026 (user) - image of new one NOT in repo.
+- 5: аккредитация KZ41VWC00252736 - инжиниринговые услуги по ТЕХНИЧЕСКОМУ НАДЗОРУ, I уровень, до 07.08.2027. → «технический надзор» is real (no service page yet).
+- 6 (NOT shown): аккредитация KZ87VWC00199043 ТОО «Lukos Group» тех. обследование, до 29.01.2026 - EXPIRED.
 - 7: ISO 45001 (СТ РК ISO 45001-2019) KZ.Q.01.0720.C25.14967, до 04.09.2028.
 - 8: ISO 9001 (СТ РК ISO 9001-2016) KZ.Q.01.0720.C25.14966, до 04.09.2028.
 - No laboratory accreditation among documents (lab wording removal in PR #12 correct).

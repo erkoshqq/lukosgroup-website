@@ -12,7 +12,7 @@ const allEquipment = [
     "category": "Ультразвуковой контроль",
     "img": "/instrum/OmniScanMX2.jpg",
     "description": "Современный ультразвуковой дефектоскоп с цифровой обработкой сигналов.",
-    "specs": ["Диапазон частот: 0.2–20 МГц", "Вес: 3 кг", "Батарея: 6 часов работы"]
+    "specs": ["Диапазон частот: 0,2-20 МГц", "Вес: 3 кг", "Батарея: 6 часов работы"]
   },
   {
     "id": 2,
@@ -28,7 +28,7 @@ const allEquipment = [
     "category": "Ультразвуковой толщиномер",
     "img": "/instrum/Olympus38DLPLUS.jpg",
     "description": "Портативный ультразвуковой толщиномер для измерения толщины от коррозированных труб до тонких многослойных материалов.",
-    "specs": ["Диапазон толщин: 0.08–635 мм", "Вес: 0.814 кг", "Батарея: до 14 часов"]
+    "specs": ["Диапазон толщин: 0,08-635 мм", "Вес: 0,814 кг", "Батарея: до 14 часов"]
   },
   {
     "id": 4,
@@ -36,7 +36,7 @@ const allEquipment = [
     "category": "Вихретоковый контроль",
     "img": "/instrum/MagnaFORM.jpg",
     "description": "Вихретоковый массивный инспектор для контроля сварных швов углеродистой стали.",
-    "specs": ["Вес: 0.965 кг (с зондом)", "Размеры: 158x128x90 мм", "Частоты: до 10 МГц"]
+    "specs": ["Вес: 0,965 кг (с зондом)", "Размеры: 158x128x90 мм", "Частоты: до 10 МГц"]
   },
   {
     "id": 5,
@@ -44,7 +44,7 @@ const allEquipment = [
     "category": "Ультразвуковой дефектоскоп",
     "img": "/instrum/ud23c.jpg",
     "description": "Компактный ультразвуковой дефектоскоп для теневого и зеркально-эхо теневого контроля.",
-    "specs": ["Температура: -20 до +50°C", "Размеры: 280x282x? мм", "Питание: 220В AC"]
+    "specs": ["Температура: от -20 до +50 °C", "Питание: 220 В AC"]
   },
   {
     "id": 6,
@@ -68,7 +68,7 @@ const allEquipment = [
     "category": "Вибродиагностика",
     "img": "/instrum/baltech.jpg",
     "description": "Универсальный виброанализатор для диагностики, балансировки и мониторинга оборудования.",
-    "specs": ["Частоты: 0.5-10000 Гц", "Вес: 1 кг", "Батарея: 8 часов"]
+    "specs": ["Частоты: 0,5-10000 Гц", "Вес: 1 кг", "Батарея: 8 часов"]
   },
   {
     "id": 9,
@@ -84,7 +84,7 @@ const allEquipment = [
     "category": "Контроль прочности",
     "img": "/instrum/molotok.jpg",
     "description": "Склерометр для неразрушающего контроля прочности бетона толщиной от 70 мм.",
-    "specs": ["Прочность: 10-70 МПа", "Энергия удара: 2.207 Дж", "Соответствует ГОСТ 22690"]
+    "specs": ["Прочность: 10-70 МПа", "Энергия удара: 2,207 Дж", "Соответствует ГОСТ 22690"]
   },
   {
     "id": 11,
@@ -92,7 +92,7 @@ const allEquipment = [
     "category": "Измеритель защитного слоя",
     "img": "/instrum/poisk26.webp",
     "description": "Вихретоковый измеритель толщины защитного слоя и диаметра арматуры в бетоне.",
-    "specs": ["Слой: 5-130 мм", "Диаметр: 3-50 мм", "Вес: 0.54 кг"]
+    "specs": ["Слой: 5-130 мм", "Диаметр: 3-50 мм", "Вес: 0,54 кг"]
   },
   {
     "id": 12,
@@ -108,7 +108,7 @@ const allEquipment = [
     "category": "Тахеометр",
     "img": "/instrum/GeoMax-Zoom-10-1.jpg",
     "description": "Оптический тахеометр для точных геодезических измерений на стройплощадках.",
-    "specs": ["Угловое расстояние", "Портативный", "Для топосъемки"]
+    "specs": ["Угловое расстояние", "Портативный", "Для топосъёмки"]
   },
   {
     "id": 14,
@@ -116,7 +116,7 @@ const allEquipment = [
     "category": "Тахеометр",
     "img": "/instrum/LEICA TS06plus R500.jpg",
     "description": "Рефлекторлессный тахеометр Leica для измерений до 500 м без призмы.",
-    "specs": ["Дальность: 500 м рефлекторлесс", "Точность: 2.5''", "ПЗС матрица"]
+    "specs": ["Дальность: 500 м рефлекторлесс", "Точность: 2,5''", "ПЗС матрица"]
   },
   {
     "id": 15,
@@ -164,7 +164,7 @@ const allEquipment = [
     "category": "Тепловизор",
     "img": "/instrum/Testo.jpg",
     "description": "Инфракрасный тепловизор для поиска утечек и перегревов.",
-    "specs": ["Разрешение: 160x120", "Темп. -20 до +280°C", "Вес: 0.5 кг"]
+    "specs": ["Разрешение: 160x120", "Температура: от -20 до +280 °C", "Вес: 0,5 кг"]
   },
   {
     "id": 21,
@@ -172,7 +172,7 @@ const allEquipment = [
     "category": "Измерение",
     "img": "/instrum/RZA60.webp",
     "description": "Лазерный дальномер для точных расстояний до 60 м.",
-    "specs": ["Дальность: 60 м", "Точность: ±1.5 мм", "Перезарядка"]
+    "specs": ["Дальность: 60 м", "Точность: ±1,5 мм", "Перезарядка"]
   },
   {
     "id": 22,
@@ -212,7 +212,7 @@ const allEquipment = [
     "category": "Магнитопорошковый контроль",
     "img": "/instrum/magus-m.jpg",
     "description": "Универсальный магнитопорошковый дефектоскоп для контроля сварных швов и деталей.",
-    "specs": ["Диапазон толщин: 0.5–50 мм", "Вес: 2.5 кг", "Питание: аккумулятор 12 В"]
+    "specs": ["Диапазон толщин: 0,5-50 мм", "Вес: 2,5 кг", "Питание: аккумулятор 12 В"]
   },
   {
     "id": 27,
@@ -301,13 +301,16 @@ export default function EquipmentAppleDock() {
 
   /* Keyboard */
   useEffect(() => {
+    // Стрелки клавиатуры листают карусель, но не мешают вводу в формах
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") handlePrev();
-      if (e.key === "ArrowRight") handleNext();
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName))) return;
+      if (e.key === "ArrowLeft") setCenterIndex((prev) => (prev - 1 + totalItems) % totalItems);
+      if (e.key === "ArrowRight") setCenterIndex((prev) => (prev + 1) % totalItems);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [totalItems]);
 
   /* Oval layout */
   const getItemStyle = (index: number) => {
@@ -335,7 +338,7 @@ export default function EquipmentAppleDock() {
   const currentEquipment = equipment[centerIndex];
 
   return (
-    <section className="min-h-screen w-full bg-gray-900 py-16 px-4">
+    <section className="min-h-screen w-full bg-gray-900 py-16 px-4 overflow-x-clip">
       {/* HEADER */}
       <div className="max-w-[1600px] mx-auto text-center text-white mb-8">
         <p className="text-xs text-blue-400 tracking-[0.2em] uppercase mb-3">
@@ -394,10 +397,10 @@ export default function EquipmentAppleDock() {
 
         {!isMobile && (
           <>
-            <button onClick={handlePrev} className="absolute left-4 z-50 w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors">
+            <button onClick={handlePrev} aria-label="Предыдущий прибор" className="absolute left-4 z-50 w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors">
               <ChevronLeft className="w-7 h-7 text-white" />
             </button>
-            <button onClick={handleNext} className="absolute right-4 z-50 w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors">
+            <button onClick={handleNext} aria-label="Следующий прибор" className="absolute right-4 z-50 w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors">
               <ChevronRight className="w-7 h-7 text-white" />
             </button>
           </>

@@ -8,12 +8,12 @@ import { VibrationPanel } from '../visuals'
 import { services } from '../data'
 
 export const metadata: Metadata = {
-  title: 'Услуги — Lukos Maintenance | Обслуживание и ремонт оборудования',
+  title: 'Услуги по обслуживанию оборудования | Lukos Maintenance',
   description:
-    'Плановое и аварийное обслуживание, ремонт приводов, редукторов, насосов, конвейеров и линий упаковки. Сварочные и слесарные работы, электромонтаж, запчасти, вибродиагностика, датчики и КИПиА.',
+    'Обслуживание и ремонт динамического оборудования, сварочные и электромонтажные работы, вибродиагностика и поставка запчастей.',
   alternates: { canonical: 'https://www.lukosgroup.kz/maintenance/services' },
   openGraph: {
-    title: 'Услуги — Lukos Maintenance',
+    title: 'Услуги - Lukos Maintenance',
     description: 'Обслуживание и ремонт динамического оборудования на производстве.',
     url: 'https://www.lukosgroup.kz/maintenance/services',
     siteName: 'LUKOS GROUP',
@@ -42,7 +42,7 @@ export default function Page() {
             {services.map((s, i) => {
               const Icon = s.icon
 
-              // Вибродиагностика — новая услуга, показываем её крупно и с иллюстрацией
+              // Вибродиагностика - новая услуга, показываем её крупно и с иллюстрацией
               if (s.slug === 'vibration') {
                 return (
                   <Reveal key={s.slug} className="md:col-span-2">

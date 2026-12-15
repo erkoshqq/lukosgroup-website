@@ -27,7 +27,7 @@ export default function ContactPage() {
     inspection: "Техническое обследование",
     defectoscopy: "Дефектоскопия",
     laboratory: "Лабораторные испытания",
-    geodetic: "Геодезическая съемка",
+    geodetic: "Геодезическая съёмка",
     calculation: "Поверочный расчёт",
     geological: "Геологические изыскания",
     other: "Другое",
@@ -177,8 +177,9 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Режим работы</h3>
                     <p className="text-gray-600">
-                      Пн-Пт: 9:00 - 18:00<br />
-                      Сб-Вс: Выходной
+                      {contactInfo.hours.map((h) => (
+                        <span key={h} className="block">{h}</span>
+                      ))}
                     </p>
                   </div>
                 </div>
@@ -188,7 +189,7 @@ export default function ContactPage() {
               <div className="relative h-64 rounded-2xl overflow-hidden shadow-xl">
                 <Image
                   src="/images/office.png"
-                  alt="Офис Lukos Group"
+                  alt="Офис LUKOS GROUP в Караганде"
                   fill
                   className="object-cover"
                 />
@@ -290,7 +291,7 @@ export default function ContactPage() {
                       <option value="inspection">Техническое обследование</option>
                       <option value="defectoscopy">Дефектоскопия</option>
                       <option value="laboratory">Лабораторные испытания</option>
-                      <option value="geodetic">Геодезическая съемка</option>
+                      <option value="geodetic">Геодезическая съёмка</option>
                       <option value="calculation">Поверочный расчёт</option>
                       <option value="geological">Геологические изыскания</option>
                       <option value="other">Другое</option>

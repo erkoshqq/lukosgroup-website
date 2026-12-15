@@ -2,12 +2,12 @@ import type { Metadata } from 'next'
 import ProjectsPage from './ProjectsPage';
 
 export const metadata: Metadata = {
-  title: 'Проекты — 3500+ обследованных объектов по Казахстану | Lukos Engineering',
+  title: 'Проекты и объекты | Lukos Engineering',
   description: 'Портфолио выполненных проектов: промышленные объекты, жилые комплексы, инфраструктура. Работаем с КазМунайГаз, Kazakhmys, КазАтомПром и др.',
   keywords: 'проекты обследования зданий, кейсы технического обследования, портфолио дефектоскопии, реализованные проекты караганда',
   alternates: { canonical: 'https://www.lukosgroup.kz/engineering/projects' },
   openGraph: {
-    title: 'Проекты LUKOS GROUP',
+    title: 'Проекты Lukos Engineering',
     description: '3500+ объектов по всему Казахстану',
     url: 'https://www.lukosgroup.kz/engineering/projects',
     siteName: 'LUKOS GROUP',

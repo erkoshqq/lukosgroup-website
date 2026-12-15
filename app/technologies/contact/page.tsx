@@ -16,12 +16,12 @@ const extraFields = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Контакты — Lukos Technologies | Заказать поставку оборудования',
+  title: 'Контакты | Lukos Technologies',
   description:
     'Свяжитесь с Lukos Technologies: +7 708 594 8981, info@lukosgroup.kz. Караганда, ул. Орлова 113/2. Подберём оборудование и посчитаем стоимость по вашему ТЗ.',
   alternates: { canonical: 'https://www.lukosgroup.kz/technologies/contact' },
   openGraph: {
-    title: 'Контакты — Lukos Technologies',
+    title: 'Контакты - Lukos Technologies',
     description: 'Заявка на поставку ИТ-оборудования.',
     url: 'https://www.lukosgroup.kz/technologies/contact',
     siteName: 'LUKOS GROUP',
@@ -111,7 +111,7 @@ export default async function Page({
               </div>
 
               <div className="relative h-64 rounded-2xl overflow-hidden shadow-xl">
-                <Image src="/images/office.png" alt="Офис Lukos Group" fill className="object-cover" />
+                <Image src="/images/office.png" alt="Офис LUKOS GROUP в Караганде" fill className="object-cover" />
                 <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
                 <div className="absolute bottom-6 left-6 text-white">
                   <p className="text-sm font-medium">Наш офис</p>
