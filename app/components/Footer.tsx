@@ -70,7 +70,7 @@ export default function Footer({ brand }: { brand?: BrandKey }) {
           {/* Services */}
           {serviceLinks.length > 0 && (
             <div>
-              <h3 className="text-white font-semibold text-lg mb-6">Услуги</h3>
+              <h3 className="text-white font-semibold text-lg mb-6">{division?.footerServiceTitle ?? "Услуги"}</h3>
               <ul className="space-y-3">
                 {serviceLinks.map((link) => (
                   <li key={link.title + link.href}>

@@ -102,26 +102,28 @@ Legend: [me] can do without user data · [user] needs answer/material · [law] l
 - [ ] [later] Video 21 MB + 6 PNG ~14 MB → WebP/AVIF, compressed video + poster (user: will be replaced).
 
 ### Technologies
+- note 2026-12-15: About now says «работаем с производителями и их официальными дистрибьюторами, оригинальное оборудование с гарантией производителя» - confirm with user (pending question).
 - [x] (2026-12-14, dash fixed; user: dealer of 150+ is true) Hero stat "150+ брендов - официальный дилер" → "12 - официальный дилер / 150+ брендов поставляем"; hyphen→dash.
-- [ ] [me] Home process step 3 "Поставка" text is about alternatives → rewrite.
-- [ ] [me] "Печатная техника - Печатная техника для офиса и бизнеса" tautology.
+- [x] (2026-12-15) [me] Home process step 3 "Поставка" text is about alternatives → rewrite.
+- [x] (2026-12-15) [me] "Печатная техника - Печатная техника для офиса и бизнеса" tautology.
 - [ ] [user] "Работаем напрямую с мировыми брендами" true (or via distributors)?
-- [ ] [me] About: "сотрудничаем…, поэтому отвечаем за качество" logic; meta "поставляет… поставляет".
+- [x] (2026-12-15) [me] About: "сотрудничаем…, поэтому отвечаем за качество" logic; meta "поставляет… поставляет".
 - [ ] [me/user] Category pages (6) ~90 words; brand pages (12) ~80 words same template (duplicate risk; Lenovo=ASUS description) → unique content: lines/models, typical tasks, delivery terms, warranty, FAQ.
 - [ ] [user] DIGIS is a distributor - keep as "официальный дилер"? page has no categories.
-- [ ] [me] /brands: brand names only in logo images → add text names.
+- [x] (2026-12-15) [me] /brands: brand names only in logo images → add text names.
 - [ ] [user] Cases, photos of deliveries, warranty, lead times, geography.
-- [ ] [me] Footer: add categories column (like Eng services column).
+- [x] (2026-12-15) [me] Footer: add categories column (like Eng services column).
 - [x] (2026-12-15) Titles 77/84 chars, descriptions 198-212 → trim.
 
 ### Maintenance
+- note 2026-12-15: «поверка» replaced by «обслуживание/калибровка» until user confirms accreditation; services/process now have own details (data.ts details); footers of Tech (Оборудование) and Maint (Услуги) have link columns.
 - [x] (2026-12-14) About "с 6-летней историей" → 7 лет.
 - [ ] [user] Emergency hours: site says Mon-Fri 9-18 but promises emergency service - 24/7 number?
 - [ ] [user] "Поверка датчиков" - accreditation for поверка? else "обслуживание и калибровка".
-- [ ] [me] "Где мы работаем" (mining, metallurgy, cement) reads as experience → "С чем готовы работать" unless confirmed [user].
-- [ ] [me] Expand abbreviations ОТ и ПБ, КСУ, КИПиА, SAP on first use.
-- [ ] [me] Remove visible "иллюстрация" label on vibro SVG; "Новая услуга" badge will age.
-- [ ] [me] Duplicate text across home/services/process → make services/process unique.
+- [x] (2026-12-15) [me] "Где мы работаем" (mining, metallurgy, cement) reads as experience → "С чем готовы работать" unless confirmed [user].
+- [x] (2026-12-15) [me] Expand abbreviations ОТ и ПБ, КСУ, КИПиА, SAP on first use.
+- [x] (2026-12-15) [me] Remove visible "иллюстрация" label on vibro SVG; "Новая услуга" badge will age.
+- [x] (2026-12-15) [me] Duplicate text across home/services/process → make services/process unique.
 - [ ] [user/me] Photos, geography, cases, separate service pages (вибродиагностика, ремонт редукторов/насосов), FAQ.
 - [x] (2026-12-15) Title 82 / desc 204 → trim.
 

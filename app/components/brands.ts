@@ -41,6 +41,8 @@ export interface BrandConfig {
   description: string;
   footerCompanyLinks: FooterLink[];
   footerServiceLinks: FooterLink[];
+  // Заголовок колонки ссылок в футере (по умолчанию «Услуги»)
+  footerServiceTitle?: string;
 }
 
 export const brands: Record<BrandKey, BrandConfig> = {
@@ -119,7 +121,15 @@ export const brands: Record<BrandKey, BrandConfig> = {
       { title: "Бренды", href: "/technologies/brands" },
       { title: "Контакты", href: "/technologies/contact" },
     ],
-    footerServiceLinks: [],
+    footerServiceTitle: "Оборудование",
+    footerServiceLinks: [
+      { title: "Серверное оборудование", href: "/technologies/products/servers" },
+      { title: "Системы хранения данных", href: "/technologies/products/storage" },
+      { title: "Сетевые решения", href: "/technologies/products/network" },
+      { title: "Рабочие станции и ПК", href: "/technologies/products/workstations" },
+      { title: "ИБП и электротехника", href: "/technologies/products/power" },
+      { title: "Печатная техника", href: "/technologies/products/printing" },
+    ],
   },
 
   maintenance: {
@@ -149,7 +159,14 @@ export const brands: Record<BrandKey, BrandConfig> = {
       { title: "Как работаем", href: "/maintenance/process" },
       { title: "Контакты", href: "/maintenance/contact" },
     ],
-    footerServiceLinks: [],
+    footerServiceLinks: [
+      { title: "Плановое и аварийное обслуживание", href: "/maintenance/services#maintenance-repair" },
+      { title: "Сварочные и слесарные работы", href: "/maintenance/services#welding" },
+      { title: "Электромонтаж", href: "/maintenance/services#electrical" },
+      { title: "Запчасти и материалы", href: "/maintenance/services#spare-parts" },
+      { title: "Вибродиагностика", href: "/maintenance/services#vibration" },
+      { title: "Датчики и КИПиА", href: "/maintenance/services#instruments" },
+    ],
   },
 };
 

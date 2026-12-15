@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 const highlights = [
   { value: 'Своя бригада', label: 'механики, электрики, сварщики' },
   { value: 'SAP', label: 'учёт работ в системе заказчика' },
-  { value: 'ОТ и ПБ', label: 'специалист по КСУ в штате' },
+  { value: 'ОТ и ПБ', label: 'охрана труда и промбезопасность' },
   { value: 'Опыт', label: 'на действующем пищевом производстве' },
 ]
 
@@ -152,7 +152,7 @@ export default function Page() {
           <Reveal>
             <span className="inline-flex items-center gap-2 text-xs font-medium text-blue-900 bg-blue-100 rounded-full px-3 py-1 mb-6">
               <Activity className="w-4 h-4" />
-              Новая услуга
+              Диагностика
             </span>
             <h2 className="text-3xl md:text-4xl font-semibold text-gray-900 mb-6 leading-tight">
               Вибродиагностика: находим неисправность до поломки
@@ -227,8 +227,8 @@ export default function Page() {
         <div className="max-w-[1600px] mx-auto">
           <SectionHeading
             eyebrow="ОТРАСЛИ"
-            title="Где мы работаем"
-            description="Предприятия, на которых есть динамическое оборудование: приводы, редукторы, насосы и конвейеры"
+            title="С чем готовы работать"
+            description="Опыт - на действующем пищевом производстве. Готовы работать на любых предприятиях с приводами, редукторами, насосами и конвейерами"
           />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {industries.map((ind, i) => {

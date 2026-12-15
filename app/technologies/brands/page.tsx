@@ -47,6 +47,7 @@ export default function Page() {
                   className="block h-full bg-gray-50 p-8 rounded-2xl border border-gray-200 hover:shadow-xl transition-all duration-300"
                 >
                   <BrandLogo name={b.name} logo={getBrandLogo(b.slug)} className="h-16 w-[200px] mb-4" />
+                  <h3 className="font-semibold text-gray-900 mb-1">{b.name}</h3>
                   <p className="text-gray-600 leading-relaxed">{b.text}</p>
                 </Link>
               </Reveal>

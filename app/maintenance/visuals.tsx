@@ -104,7 +104,6 @@ export function VibrationPanel({ className = "" }: { className?: string }) {
     <div className={`rounded-2xl bg-gray-900 border border-white/10 p-6 text-blue-200 ${className}`}>
       <div className="flex items-center justify-between mb-4">
         <p className="text-sm font-medium text-white">Вибросигнал</p>
-        <span className="text-xs text-blue-300/80 bg-white/5 rounded-full px-3 py-1">иллюстрация</span>
       </div>
 
       <svg viewBox={`0 0 ${W} 120`} className="w-full h-auto" aria-hidden="true">
