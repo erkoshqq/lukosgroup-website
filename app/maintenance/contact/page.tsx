@@ -4,6 +4,7 @@ import { Phone, Mail, MapPin, Clock } from 'lucide-react'
 import DivisionPageHero from '../../components/DivisionPageHero'
 import ContactForm from '../../components/ContactForm'
 import Reveal from '../../components/Reveal'
+import OfficeMap from '../../components/OfficeMap'
 import { contactInfo, getPhones } from '../../components/contactInfo'
 import { services } from '../data'
 
@@ -124,6 +125,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <OfficeMap subtitle="Офис в Караганде. Выезжаем на предприятия по всему Казахстану" />
     </>
   )
 }
