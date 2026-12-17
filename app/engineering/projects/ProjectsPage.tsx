@@ -7,7 +7,7 @@ import { Calendar, MapPin, ListChecks, FileText, Search, Microscope, Calculator,
 import Image from "next/image";
 import Link from "next/link";
 import KazakhstanMap from "./KazakhstanMap";
-import { projects, SERVICE, type Project } from "./projectsData";
+import { projects, SERVICE, PROJECT_ORDER, type Project } from "./projectsData";
 
 const categories = [
   { id: "all", name: "Все проекты", icon: FileText },
@@ -19,8 +19,12 @@ const categories = [
   { id: "geological", name: SERVICE.geological, icon: Layers },
 ].filter((cat) => cat.id === "all" || projects.some((p) => p.services.includes(cat.name)));
 
-// От новых к старым
-const sortedProjects = [...projects].sort((a, b) => Number(b.year) - Number(a.year));
+// Порядок задан в PROJECT_ORDER; проекты, которых там нет, идут в конце
+const rank = (id: string) => {
+  const i = PROJECT_ORDER.indexOf(id);
+  return i === -1 ? PROJECT_ORDER.length : i;
+};
+const sortedProjects = [...projects].sort((a, b) => rank(a.id) - rank(b.id));
 
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
