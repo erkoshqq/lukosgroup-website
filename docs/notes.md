@@ -109,7 +109,7 @@ Legend: [me] can do without user data · [user] needs answer/material · [law] l
 - [ ] [user] "Работаем напрямую с мировыми брендами" true (or via distributors)?
 - [x] (2026-12-15) [me] About: "сотрудничаем…, поэтому отвечаем за качество" logic; meta "поставляет… поставляет".
 - [ ] [me/user] Category pages (6) ~90 words; brand pages (12) ~80 words same template (duplicate risk; Lenovo=ASUS description) → unique content: lines/models, typical tasks, delivery terms, warranty, FAQ.
-- [x] (2026-12-17) DIGIS removed from brands (it is a distributor they buy from); /technologies/brands/digis → 308 to /technologies/brands.
+- [x] (2026-12-17) DIGIS: user wants it AS A BRAND (products: экраны, панели, кронштейны, стойки, документ-камеры). Removal was my mistake, reverted. Brand pages without a category show `products` chips.
 - [x] (2026-12-15) [me] /brands: brand names only in logo images → add text names.
 - [ ] [user] Cases, photos of deliveries, warranty, lead times, geography.
 - [x] (2026-12-15) [me] Footer: add categories column (like Eng services column).

@@ -5,7 +5,7 @@
 
 lenovo     dell       hp         hpe
 huawei     cisco      synology   apc
-legrand    asus       acer
+legrand    asus       acer       digis
 
 Пример: public/partners/lenovo.svg
 
