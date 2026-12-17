@@ -19,6 +19,7 @@ export interface ServiceSeoContent {
 export const ACCREDITATION = {
   number: "KZ37VWC00275894",
   date: "07.04.2026",
+  validUntil: "07.04.2028",
   levels: "I и II",
 };
 
@@ -41,7 +42,7 @@ export const seoContent: Record<string, ServiceSeoContent> = {
     facts: [
       { label: "Обследование на объекте", value: "от 3 дней", note: "визуально-инструментальное" },
       { label: "Техническое заключение", value: "≈ 5 дней", note: "после завершения обследования" },
-      { label: "Аккредитация", value: "I и II уровни", note: `№ ${ACCREDITATION.number} от ${ACCREDITATION.date}` },
+      { label: "Аккредитация", value: "I и II уровни", note: `№ ${ACCREDITATION.number}, действует до ${ACCREDITATION.validUntil}` },
       { label: "Опыт", value: "3500+ объектов", note: "по всему Казахстану" },
     ],
     intro: [

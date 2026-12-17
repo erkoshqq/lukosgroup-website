@@ -180,3 +180,4 @@ DONE 2026-12-14: block rebuilt as cards from app/components/permitDocuments.ts (
 - SEO rule: client names (КазМунайГаз etc.) not in meta/SEO texts; logos on pages are OK.
 - Office map: shared OfficeMap component (app/components/OfficeMap.tsx) on contact pages of all 3 directions, with address and 2GIS route link (2026-12-17).
 - Engineering contact page now on the same template as Technologies/Maintenance (app/engineering/contact/page.tsx, ContactForm with service/object/city). Social proof block and «Быстрый ответ» removed (response time in hero). CTAConsultation hidden on /engineering/contact (was a duplicate form) (2026-12-17).
+- (2026-12-17) New accreditation scan KZ37VWC00275894 added: public/certificates/accreditation-2026.jpg, valid 07.04.2026-07.04.2028, issuer Комитет по делам строительства и ЖКХ МПС РК.

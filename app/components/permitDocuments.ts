@@ -30,7 +30,9 @@ export const permitDocuments: PermitDocument[] = [
     scope: "Экспертные работы по техническому обследованию надёжности и устойчивости зданий и сооружений, I и II уровни ответственности",
     number: "KZ37VWC00275894",
     issued: "07.04.2026",
-    images: [], // скан будет добавлен: например "/certificates/accreditation-2026.jpg"
+    validUntil: "07.04.2028",
+    issuer: "Комитет по делам строительства и ЖКХ МПС РК",
+    images: ["/certificates/accreditation-2026.jpg"],
   },
   {
     id: "license-survey",
