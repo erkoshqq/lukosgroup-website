@@ -69,6 +69,21 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 ваше ТЗ, поставляем, монтируем и настраиваем на месте.
               </p>
 
+              {cats.length === 0 && brand.products && (
+                <>
+                  <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">
+                    ПРОДУКЦИЯ
+                  </p>
+                  <ul className="flex flex-wrap gap-3">
+                    {brand.products.map((p) => (
+                      <li key={p} className="text-sm text-blue-900 bg-blue-100 rounded-lg px-4 py-2">
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+
               {cats.length > 0 && (
                 <>
                   <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">

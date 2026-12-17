@@ -79,7 +79,8 @@ export const steps = [
   },
 ]
 
-export const brandList = [
+// products - для брендов, у которых нет своей категории на сайте: показываем их продукцию
+export const brandList: { slug: string; name: string; text: string; products?: string[] }[] = [
   { slug: 'lenovo', name: 'Lenovo', text: 'Ноутбуки ThinkPad, ПК и серверы ThinkSystem' },
   { slug: 'dell', name: 'Dell', text: 'Серверы, системы хранения данных и рабочие станции' },
   { slug: 'hp', name: 'HP', text: 'ПК, печатная техника и ИТ-решения для бизнеса' },
@@ -91,6 +92,12 @@ export const brandList = [
   { slug: 'legrand', name: 'Legrand', text: 'Электротехническое оборудование и инфраструктурные решения' },
   { slug: 'asus', name: 'ASUS', text: 'Ноутбуки, ПК, мониторы и серверные платформы' },
   { slug: 'acer', name: 'Acer', text: 'Компьютерная техника и решения для бизнеса' },
+  {
+    slug: 'digis',
+    name: 'DIGIS',
+    text: 'Проекционные экраны, интерактивные панели, кронштейны и стойки',
+    products: ['Проекционные экраны', 'Интерактивные и профессиональные панели', 'Кронштейны и мобильные стойки', 'Документ-камеры'],
+  },
 ]
 
 // Категории, в которых представлен бренд (выводятся из списка категорий).
