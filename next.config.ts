@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
       { source: '/request', destination: '/engineering/contact', permanent: true },
       { source: '/blog', destination: '/engineering', permanent: true },
       { source: '/engineering/request', destination: '/engineering/contact', permanent: true },
+      // DIGIS - дистрибьютор, у которого закупаем технику, а не бренд
+      { source: '/technologies/brands/digis', destination: '/technologies/brands', permanent: true },
     ];
   },
 

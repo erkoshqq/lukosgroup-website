@@ -158,12 +158,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
-      url: 'https://www.lukosgroup.kz/technologies/brands/digis',
-      lastModified: updated('https://www.lukosgroup.kz/technologies/brands/digis'),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
       url: 'https://www.lukosgroup.kz/maintenance',
       lastModified: updated('https://www.lukosgroup.kz/maintenance'),
       changeFrequency: 'monthly',
