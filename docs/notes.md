@@ -178,3 +178,4 @@ DONE 2026-12-14: block rebuilt as cards from app/components/permitDocuments.ts (
 ## Technologies answers (2026-12-17)
 - Lukos Technologies = dealer buying through official distributors (NOT directly from manufacturers). Never write «напрямую с производителями». Wording: «работаем через официальных дистрибьюторов, поставляем оригинальное оборудование». «Официальный дилер» claims stay (approved earlier by user).
 - SEO rule: client names (КазМунайГаз etc.) not in meta/SEO texts; logos on pages are OK.
+- Office map: shared OfficeMap component (app/components/OfficeMap.tsx) on contact pages of all 3 directions, with address and 2GIS route link (2026-12-17).

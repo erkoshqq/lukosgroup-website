@@ -1,5 +1,6 @@
 "use client";
 
+import OfficeMap from "../../components/OfficeMap";
 import Honeypot from "../../components/Honeypot";
 import { motion } from "framer-motion";
 import { useState, useId } from "react";
@@ -368,44 +369,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Map Section */}
-      <section className="w-full bg-gray-50 py-24 px-6">
-        <div className="max-w-[1600px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl md:text-4xl font-semibold text-gray-900 mb-4">
-              Как нас найти
-            </h2>
-            <p className="text-gray-600 text-lg">
-              Офис в Караганде. На объекты выезжаем по всему Казахстану
-            </p>
-          </motion.div>
-
-          {/* Map Placeholder */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative h-96 bg-gray-200 rounded-2xl overflow-hidden shadow-xl"
-          >
-            {/* Replace with actual map embed */}
-            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d161.02953348072043!2d73.09217531992667!3d49.777178147866884!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x42434752f899ce23%3A0xecaf807ba69f371c!2z0YPQuy4g0J7RgNC70L7QstCwIDExMy8yLCDQmtCw0YDQsNCz0LDQvdC00LAgMTAwMDAw!5e0!3m2!1sru!2skz!4v1765017770344!5m2!1sru!2skz" 
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade">
-            </iframe>
-          </motion.div>
-        </div>
-      </section>
+      <OfficeMap subtitle="Офис в Караганде. На объекты выезжаем по всему Казахстану" />
 
       {/* Social Proof */}
       <section className="w-full bg-white py-16 px-6">
