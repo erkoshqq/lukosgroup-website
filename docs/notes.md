@@ -9,7 +9,7 @@ Merged: #1 cleanup, #2 numbers+Strela+map, #3 engineering-fixes. No open PRs.
 - No "procurement assistance" wording that implies collusion; only "участие в закупках в качестве поставщика".
 - Figures (updated 2026-12-14): clients «более 150» everywhere (Eng home + contacts); 14 видов оборудования НК and 26 instruments both correct (user); 70% → replaced by «26 экспертов»; 99.4% and ±1 мм removed (±1 мм → «3D лазерное сканирование»); «Государственная лицензия» → «Аккредитация I и II уровней»; lab «лицензированная/аккредитованная» wording removed (no lab accreditation confirmed); Technologies: official dealer of MANY more brands than the 12 listed (user) - «150+ брендов - официальный дилер» is OK, brands page says list is partial.
 - Figures (older): 3500+ objects, 7 лет (everywhere incl. Maintenance), 26 экспертов, 12,3 млн м² keep, "100%" keep, 150+ довольных клиентов on Eng contacts keep, "9 методик НК / 30 м / 3D" keep.
-- Map regions = 3500 total (W/C bigger, S smaller, N/E ~equal) - illustrative, not real data.
+- Map regions = 3500 total (updated 2026-12-17 per clients): Карагандинская 870 > Астана 520 > Алматы 380 > Шымкент 260 > southern regions (Туркестанская 200, Алматинская 170, Жамбылская 150, Кызылординская 120, Жетысуская 90) > west (Атырау 100, Мангистау 90, Актюбе 80, ЗКО 70) > north (Акмола 70, Костанай 50, Павлодар 50, СКО 30) > east (ВКО 50, Абай 40); Улытау 110. Illustrative.
 - Video and big PNGs in public/images: don't touch (will change).
 - Projects catalog: user will add ~30 real projects later (NDA on rest). Don't touch now.
 - Presentation PDF: none yet, leave the button as is.
