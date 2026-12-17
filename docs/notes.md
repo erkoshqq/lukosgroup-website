@@ -13,7 +13,7 @@ Merged: #1 cleanup, #2 numbers+Strela+map, #3 engineering-fixes. No open PRs.
 - Video and big PNGs in public/images: don't touch (will change).
 - Projects catalog: user will add ~30 real projects later (NDA on rest). Don't touch now.
 - Presentation PDF: none yet, leave the button as is.
-- Strela-P added (ZETLAB); photo public/instrum/strela-p.jpg still missing (img hides on error). Confirm model with user if needed.
+- Strela-P: photo added 2026-12-17 (public/instrum/strela-p.jpg). Manufacturer ООО «ЦИЭКС» (esrc.ru), specs from geo-ndt.ru; NOT ZETLAB: 5 трёхосевых модулей, 0,1-200 Гц, запись до 600 с, кабели до 300 м.
 - Each direction has its own phones; they never overlap.
 
 ## Shared
