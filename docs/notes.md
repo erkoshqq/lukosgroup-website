@@ -109,7 +109,7 @@ Legend: [me] can do without user data · [user] needs answer/material · [law] l
 - [ ] [user] "Работаем напрямую с мировыми брендами" true (or via distributors)?
 - [x] (2026-12-15) [me] About: "сотрудничаем…, поэтому отвечаем за качество" logic; meta "поставляет… поставляет".
 - [ ] [me/user] Category pages (6) ~90 words; brand pages (12) ~80 words same template (duplicate risk; Lenovo=ASUS description) → unique content: lines/models, typical tasks, delivery terms, warranty, FAQ.
-- [ ] [user] DIGIS is a distributor - keep as "официальный дилер"? page has no categories.
+- [x] (2026-12-17) DIGIS removed from brands (it is a distributor they buy from); /technologies/brands/digis → 308 to /technologies/brands.
 - [x] (2026-12-15) [me] /brands: brand names only in logo images → add text names.
 - [ ] [user] Cases, photos of deliveries, warranty, lead times, geography.
 - [x] (2026-12-15) [me] Footer: add categories column (like Eng services column).
@@ -174,3 +174,7 @@ DONE 2026-12-14: block rebuilt as cards from app/components/permitDocuments.ts (
 - Response: «в течение часа в рабочее время».
 - Other 5 services are part of technical inspection, rarely ordered alone: their facts show «Формат: в составе обследования», intro + FAQ timing reference inspection timings (от 3 дней + ~5 дней на заключение).
 - Fixed collapsed client logos grid on /engineering/about (Image fill without relative parent).
+
+## Technologies answers (2026-12-17)
+- Lukos Technologies = dealer buying through official distributors (NOT directly from manufacturers). Never write «напрямую с производителями». Wording: «работаем через официальных дистрибьюторов, поставляем оригинальное оборудование». «Официальный дилер» claims stay (approved earlier by user).
+- SEO rule: client names (КазМунайГаз etc.) not in meta/SEO texts; logos on pages are OK.
