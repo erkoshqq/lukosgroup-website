@@ -4,9 +4,17 @@ import Honeypot from "./Honeypot";
 import { motion } from "framer-motion";
 import { useState, useId } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Phone, Mail, ArrowRight } from "lucide-react";
 
+// На странице «Контакты» своя форма заявки, второй блок с формой там не нужен
 export default function CTAConsultation() {
+  const pathname = usePathname();
+  if (pathname === "/engineering/contact") return null;
+  return <CTAConsultationBlock />;
+}
+
+function CTAConsultationBlock() {
   const uid = useId();
   const [formData, setFormData] = useState({
     name: "",
