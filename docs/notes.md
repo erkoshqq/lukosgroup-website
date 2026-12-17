@@ -165,3 +165,12 @@ DONE 2026-12-14: block rebuilt as cards from app/components/permitDocuments.ts (
 - Open: 2025-11 power plant (works to confirm); ask whether 2025 ФОК photo is AI-processed.
 - (2026-12-15) User: all photos are real (incl. ФОК, 19.png, 17.png → added as second photos). Rule: publish ONLY projects with photo and full works list. Removed no-photo cards (2026 лаборатория, админздания, 2025 детский дом, 2024 бизнес-центр). 24 projects. Power plant 2025-11 stays out until works confirmed.
 - Engineering home showcase (CompletedProjects SHOWCASE): 2024-19 эстакада, 2025-07 незавершённое строительство, 2024-18 АМС, 2025-05 ФОК.
+
+## Engineering answers (2026-12-17)
+- Do NOT name КазМунайГаз / Kazakhmys / КазАтомПром in texts/meta (client logos on /engineering/about stay - user did not ask to remove).
+- Mobile laboratory: ONE (singular). Mentioned on about page and in technical-inspection performer.
+- "Военная база" photo removed (file deleted).
+- Office NOT in city centre: contact page says «Офис в Караганде».
+- Response: «в течение часа в рабочее время».
+- Other 5 services are part of technical inspection, rarely ordered alone: their facts show «Формат: в составе обследования», intro + FAQ timing reference inspection timings (от 3 дней + ~5 дней на заключение).
+- Fixed collapsed client logos grid on /engineering/about (Image fill without relative parent).

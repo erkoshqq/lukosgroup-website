@@ -31,7 +31,6 @@ export default function AboutPageHero() {
     { id: 5, image: "/projects/lep.png", title: "Линия электропередачи" },
     { id: 6, image: "/projects/object.png", title: "Промышленный объект" },
     { id: 7, image: "/projects/prom.png", title: "Промышленный объект" },
-    { id: 8, image: "/projects/voennayabaza.png", title: "Военная база" },
     { id: 9, image: "/projects/dom.png", title: "Гражданское здание" },
   ];
 
@@ -220,8 +219,8 @@ export default function AboutPageHero() {
                   <div>
                     <h3 className="text-xl font-semibold text-gray-900 mb-2">География работы</h3>
                     <p className="text-gray-600 leading-relaxed">
-                      Наша деятельность охватывает все регионы Казахстана. Специалисты готовы выезжать на объекты 
-                      в труднодоступных районах с использованием мобильных лабораторий.
+                      Работаем во всех регионах Казахстана. На объекты в труднодоступных районах
+                      выезжаем с мобильной лабораторией.
                     </p>
                   </div>
                 </div>
@@ -234,10 +233,10 @@ export default function AboutPageHero() {
                     <Building2 className="w-6 h-6 text-blue-900" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">Мобильные лаборатории</h3>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-2">Мобильная лаборатория</h3>
                     <p className="text-gray-600 leading-relaxed">
-                      В нашем арсенале - мобильные лаборатории для проведения исследований непосредственно 
-                      на строительных площадках, что обеспечивает оперативность и точность результатов.
+                      Мобильная лаборатория позволяет проводить испытания прямо на объекте,
+                      поэтому результаты готовы быстрее.
                     </p>
                   </div>
                 </div>
@@ -437,52 +436,58 @@ export default function AboutPageHero() {
             transition={{ duration: 0.8 }}
             className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-1 items-center"
           >
-            <div className="flex items-center justify-center p-6 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
+            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
               <Image 
                 src="/clients/kazmunaygaz.webp" 
                 alt="АО НК КазМунайГаз"
                 fill
-                className="max-w-full h-16 object-contain"
+                sizes="(min-width: 1024px) 16vw, 50vw"
+                className="object-contain p-6"
               />
             </div>
-            <div className="flex items-center justify-center p-6 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
+            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
               <Image 
                 src="/clients/kaztransoil.png" 
                 alt="АО КазТрансОйл"
                 fill
-                className="max-w-full h-16 object-contain"
+                sizes="(min-width: 1024px) 16vw, 50vw"
+                className="object-contain p-6"
               />
             </div>
-            <div className="flex items-center justify-center p-6 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
+            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
               <Image 
                 src="/clients/kazakhmys.png" 
                 alt="Kazakhmys"
                 fill
-                className="max-w-full h-16 object-contain"
+                sizes="(min-width: 1024px) 16vw, 50vw"
+                className="object-contain p-6"
               />
             </div>
-            <div className="flex items-center justify-center p-6 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
+            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
               <Image 
                 src="/clients/kazchrome.jpg" 
                 alt="Kazchrome"
                 fill
-                className="max-w-full h-16 object-contain"
+                sizes="(min-width: 1024px) 16vw, 50vw"
+                className="object-contain p-6"
               />
             </div>
-            <div className="flex items-center justify-center p-6 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
+            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
               <Image 
                 src="/clients/temirzholy.avif" 
                 alt="Қазақстан темір жолы"
                 fill
-                className="max-w-full h-16 object-contain"
+                sizes="(min-width: 1024px) 16vw, 50vw"
+                className="object-contain p-6"
               />
             </div>
-            <div className="flex items-center justify-center p-6 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
+            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
               <Image 
                 src="/clients/bogatyr.webp" 
                 alt="Богатырь комир"
                 fill
-                className="max-w-full h-16 object-contain"
+                sizes="(min-width: 1024px) 16vw, 50vw"
+                className="object-contain p-6"
               />
             </div>
           </motion.div>

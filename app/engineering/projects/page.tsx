@@ -3,7 +3,7 @@ import ProjectsPage from './ProjectsPage';
 
 export const metadata: Metadata = {
   title: 'Проекты и объекты | Lukos Engineering',
-  description: 'Портфолио выполненных проектов: промышленные объекты, жилые комплексы, инфраструктура. Работаем с КазМунайГаз, Kazakhmys, КазАтомПром и др.',
+  description: 'Выполненные проекты технического обследования: промышленные эстакады, резервуары, ЛЭП, школы, административные и производственные здания по всему Казахстану.',
   keywords: 'проекты обследования зданий, кейсы технического обследования, портфолио дефектоскопии, реализованные проекты караганда',
   alternates: { canonical: 'https://www.lukosgroup.kz/engineering/projects' },
   openGraph: {
