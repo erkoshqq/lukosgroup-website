@@ -3,10 +3,11 @@
 import { motion } from "framer-motion";
 import { useCallback, useState } from "react";
 import useScrollLock from "../../components/useScrollLock";
-import { Calendar, MapPin, ListChecks, FileText, Search, Microscope, Calculator, Layers, X, ImageOff } from "lucide-react";
+import { MapPin, ListChecks, FileText, Search, Microscope, Calculator, Layers, X, ImageOff } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import KazakhstanMap from "./KazakhstanMap";
+import DivisionPageHero from "../../components/DivisionPageHero";
 import { projects, SERVICE, PROJECT_ORDER, type Project } from "./projectsData";
 
 const categories = [
@@ -48,52 +49,24 @@ export default function ProjectsPage() {
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative min-h-[60vh] w-full bg-gradient-to-br from-gray-900 via-gray-800 to-blue-900 flex items-center">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
-                             linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-            backgroundSize: '50px 50px'
-          }}></div>
-        </div>
-
-        <div className="relative z-10 max-w-[1600px] mx-auto px-6 py-24 w-full">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight max-w-[1100px]">
-              Реализованные проекты
-            </h1>
-            <p className="text-xl text-gray-300 mb-12 max-w-3xl leading-relaxed">
-              Более 3500 успешно завершённых проектов по всему Казахстану - 
-              от жилых комплексов до крупных промышленных объектов
-            </p>
-
-            {/* Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-[1100px]">
-              <div className="bg-white/10 backdrop-blur-sm rounded-sm p-6 border border-white/20">
-                <p className="text-3xl font-bold text-white mb-2">3500+</p>
-                <p className="text-sm text-gray-300">завершённых проектов</p>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-sm p-6 border border-white/20">
-                <p className="text-3xl font-bold text-white mb-2">12.3М</p>
-                <p className="text-sm text-gray-300">м² обследовано</p>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-sm p-6 border border-white/20">
-                <p className="text-3xl font-bold text-white mb-2">7</p>
-                <p className="text-sm text-gray-300">лет опыта</p>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-sm p-6 border border-white/20">
-                <p className="text-3xl font-bold text-white mb-2">100%</p>
-                <p className="text-sm text-gray-300">выполненных работ</p>
-              </div>
+      <DivisionPageHero
+        title="Проекты"
+        description="Более 3500 обследованных объектов по всему Казахстану. Здесь часть из них: без адресов и названий заказчиков, с перечнем выполненных работ."
+      >
+        <dl className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-[64rem] border-t border-white/20 pt-6">
+          {[
+            ["3500+", "обследованных объектов"],
+            ["12,3 млн м²", "обследованной площади"],
+            ["7 лет", "работаем по всему Казахстану"],
+            ["20", "регионов, где мы работали"],
+          ].map(([v, l]) => (
+            <div key={l} className="flex flex-col-reverse justify-end">
+              <dt className="mt-1 text-white/70 leading-snug">{l}</dt>
+              <dd className="font-cond text-3xl md:text-4xl font-semibold">{v}</dd>
             </div>
-          </motion.div>
-        </div>
-      </section>
+          ))}
+        </dl>
+      </DivisionPageHero>
 
       <KazakhstanMap/>
       {/* Filters and Search */}
@@ -149,71 +122,37 @@ export default function ProjectsPage() {
               <p className="text-graphite text-lg">Проекты не найдены. Попробуйте изменить фильтры.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
               {filteredProjects.map((project) => (
-                <motion.div
+                <button
+                  type="button"
                   key={project.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3 }}
                   onClick={() => {
                     setSelectedProject(project);
                     setActiveImage(project.images[0] ?? null);
                   }}
-                  className="group bg-white rounded-sm overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer"
+                  className="group text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
                 >
-                  {/* Image */}
-                  <div className="relative aspect-[16/10] overflow-hidden">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-concrete">
                     {project.images[0] ? (
                       <Image
                         src={project.images[0]}
                         alt={project.title}
                         fill
                         sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="object-cover"
                       />
                     ) : (
                       <NoPhoto />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                    
-                    {/* Services Tags */}
-                    <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                      {project.services.slice(0, 2).map((service, i) => (
-                        <span key={i} className="bg-navy/90 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">
-                          {service}
-                        </span>
-                      ))}
-                      {project.services.length > 2 && (
-                        <span className="bg-navy/90 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">
-                          +{project.services.length - 2}
-                        </span>
-                      )}
-                    </div>
                   </div>
-
-                  {/* Content */}
-                  <div className="p-6">
-                    <h3 className="text-xl font-semibold text-ink mb-3 group-hover:text-navy transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-graphite text-sm mb-4 line-clamp-2">
-                      {project.description}
-                    </p>
-
-                    {/* Meta Info */}
-                    <div className="flex flex-wrap gap-4 text-sm text-graphite">
-                      <div className="flex items-center gap-1">
-                        <Calendar className="w-4 h-4" />
-                        <span>{project.year}</span>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <ListChecks className="w-4 h-4" />
-                        <span>{worksLabel(project.works.length)}</span>
-                      </div>
-                    </div>
+                  <div className="mt-4 flex items-baseline justify-between gap-4">
+                    <h3 className="text-xl font-semibold text-ink leading-snug group-hover:underline underline-offset-4">{project.title}</h3>
+                    <span className="text-sm text-graphite shrink-0">{project.year}</span>
                   </div>
-                </motion.div>
+                  <p className="mt-2 text-graphite line-clamp-2">{project.description}</p>
+                  <p className="mt-2 text-sm text-graphite">{worksLabel(project.works.length)}</p>
+                </button>
               ))}
             </div>
           )}

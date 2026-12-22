@@ -3,6 +3,16 @@ import Link from "next/link";
 import DivisionPageHero from "../../components/DivisionPageHero";
 import { services } from "./data";
 
+// Своё фото у каждой услуги: в data.ts у всех одна и та же картинка
+const PHOTO: Record<string, string> = {
+  "technical-inspection": "/projects/2025/07.webp",
+  defectoscopy: "/projects/2024/19.webp",
+  "laboratory-tests": "/images/nursipribor.jpg",
+  "geodetic-survey": "/images/random1.jpg",
+  "verification-calculation": "/projects/2024/18.webp",
+  "geological-survey": "/projects/2026/09.webp",
+};
+
 // Список услуг Engineering: каждая услуга - строка с фото, описанием, поводами заказать и ссылкой.
 export default function ServicesPage() {
   return (
@@ -17,7 +27,7 @@ export default function ServicesPage() {
           {services.map((s) => (
             <li key={s.id} className="border-b border-rule py-10 md:py-14 grid lg:grid-cols-12 gap-8">
               <Link href={`/engineering/services/${s.id}`} className="lg:col-span-4 block relative aspect-[4/3] bg-concrete" tabIndex={-1} aria-hidden>
-                {s.image && <Image src={s.image} alt="" fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />}
+                {(PHOTO[s.id] ?? s.image) && <Image src={PHOTO[s.id] ?? s.image!} alt="" fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />}
               </Link>
               <div className="lg:col-span-5">
                 <h2 className="text-3xl md:text-4xl font-semibold leading-tight">

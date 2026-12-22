@@ -34,7 +34,6 @@ export default function KazakhstanMap() {
   const [hoveredRegion, setHoveredRegion] = useState<typeof regions[0] | null>(null);
   const [svgContent, setSvgContent] = useState<string>("");
 
-  const totalProjects = regions.reduce((sum, r) => sum + r.projects, 0);
 
   // Загружаем SVG
   useEffect(() => {
@@ -209,32 +208,6 @@ export default function KazakhstanMap() {
 </div>
 
 
-        {/* Stats Summary */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6"
-        >
-          <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-sm p-6 text-center">
-            <p className="text-4xl font-bold text-navy mb-2">{totalProjects}+</p>
-            <p className="text-sm text-ink">Всего проектов</p>
-          </div>
-          <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-sm p-6 text-center">
-            <p className="text-4xl font-bold text-purple-900 mb-2">{regions.length}</p>
-            <p className="text-sm text-ink">Регионов охвачено</p>
-          </div>
-          <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-sm p-6 text-center">
-            <p className="text-4xl font-bold text-green-900 mb-2">100%</p>
-            <p className="text-sm text-ink">Покрытие РК</p>
-          </div>
-          <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-sm p-6 text-center">
-            <p className="text-4xl font-bold text-orange-900 mb-2">
-              {Math.round(totalProjects / regions.length)}
-            </p>
-            <p className="text-sm text-ink">Среднее на регион</p>
-          </div>
-        </motion.div>
       </div>
 
       <style jsx>{`
