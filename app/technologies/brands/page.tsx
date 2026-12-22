@@ -45,11 +45,11 @@ export default function Page() {
               <Reveal key={b.name} delay={(i % 4) * 0.08}>
                 <Link
                   href={`/technologies/brands/${b.slug}`}
-                  className="block h-full bg-gray-50 p-8 rounded-sm border border-gray-200 hover:shadow-xl transition-all duration-300"
+                  className="block h-full bg-concrete p-8 rounded-sm border border-rule transition-all duration-300"
                 >
                   <BrandLogo name={b.name} logo={getBrandLogo(b.slug)} className="h-16 w-[200px] mb-4" />
-                  <h3 className="font-semibold text-gray-900 mb-1">{b.name}</h3>
-                  <p className="text-gray-600 leading-relaxed">{b.text}</p>
+                  <h3 className="font-semibold text-ink mb-1">{b.name}</h3>
+                  <p className="text-graphite leading-relaxed">{b.text}</p>
                 </Link>
               </Reveal>
             ))}
@@ -57,19 +57,19 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="w-full bg-gray-50 py-24 px-6">
+      <section className="w-full bg-concrete py-24 px-6">
         <div className="max-w-[1100px] mx-auto">
           <Reveal>
-            <div className="bg-blue-900 text-white p-8 md:p-12 rounded-sm text-center">
+            <div className="bg-navy text-white p-8 md:p-12 rounded-sm text-center">
               <p className="text-5xl md:text-6xl font-bold mb-4">150+</p>
               <h3 className="text-2xl font-semibold mb-4">международных брендов</h3>
-              <p className="text-blue-100 leading-relaxed max-w-2xl mx-auto mb-8">
+              <p className="text-white/75 leading-relaxed max-w-2xl mx-auto mb-8">
                 Помимо перечисленных, поставляем оборудование других производителей.
                 Нужного бренда нет в списке - напишите, и мы подберём решение.
               </p>
               <Link
                 href="/technologies/contact"
-                className="inline-flex items-center justify-center px-6 py-3 bg-white text-blue-900 font-semibold rounded-lg hover:bg-blue-50 transition-colors"
+                className="inline-flex items-center justify-center px-6 py-3 bg-white text-navy font-semibold rounded-sm hover:bg-concrete transition-colors"
               >
                 Запросить предложение
               </Link>

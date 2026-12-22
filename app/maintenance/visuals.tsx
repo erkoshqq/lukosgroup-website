@@ -101,7 +101,7 @@ export function VibrationPanel({ className = "" }: { className?: string }) {
   const reduce = useReducedMotion();
 
   return (
-    <div className={`rounded-sm bg-gray-900 border border-white/10 p-6 text-blue-200 ${className}`}>
+    <div className={`rounded-sm bg-gray-900 border border-white/10 p-6 text-white/70 ${className}`}>
       <div className="flex items-center justify-between mb-4">
         <p className="text-sm font-medium text-white">Вибросигнал</p>
       </div>

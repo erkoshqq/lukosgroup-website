@@ -8,11 +8,11 @@ const MAP_SRC =
 
 export default function OfficeMap({ subtitle }: { subtitle: string }) {
   return (
-    <section className="w-full bg-gray-50 py-24 px-6">
+    <section className="w-full bg-concrete py-24 px-6">
       <div className="max-w-[1600px] mx-auto">
         <Reveal className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-semibold text-gray-900 mb-4">Как нас найти</h2>
-          <p className="text-gray-600 text-lg">{subtitle}</p>
+          <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-4">Как нас найти</h2>
+          <p className="text-graphite text-lg">{subtitle}</p>
         </Reveal>
 
         <Reveal delay={0.1}>
@@ -28,16 +28,16 @@ export default function OfficeMap({ subtitle }: { subtitle: string }) {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
-          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 text-gray-700">
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 text-ink">
             <span className="flex items-center gap-2 text-center">
-              <MapPin className="w-5 h-5 text-blue-900 shrink-0" />
+              <MapPin className="w-5 h-5 text-navy shrink-0" />
               {contactInfo.address.label}
             </span>
             <a
               href={contactInfo.address.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-900 font-medium underline underline-offset-4 hover:text-blue-700"
+              className="text-navy font-medium underline underline-offset-4 hover:text-blue-700"
             >
               Маршрут в 2ГИС
             </a>

@@ -48,20 +48,20 @@ export default function Page() {
                 <Reveal key={c.slug} delay={(i % 3) * 0.1}>
                   <article
                     id={c.slug}
-                    className="scroll-mt-28 h-full flex flex-col bg-gray-50 p-8 rounded-sm border border-gray-200 hover:shadow-xl transition-all duration-300"
+                    className="scroll-mt-28 h-full flex flex-col bg-concrete p-8 rounded-sm border border-rule transition-all duration-300"
                   >
-                    <div className="w-20 h-20 bg-blue-100 rounded-sm p-4 text-blue-900 mb-6">
+                    <div className="w-20 h-20 bg-concrete rounded-sm p-4 text-navy mb-6">
                       <TechIcon type={c.slug as TechIconType} className="w-full h-full" />
                     </div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-3">
+                    <h3 className="text-xl font-semibold text-ink mb-3">
                       <Link href={`/technologies/products/${c.slug}`} className="hover:text-blue-700 transition-colors">
                         {c.title}
                       </Link>
                     </h3>
-                    <p className="text-gray-600 leading-relaxed mb-6">{c.text}</p>
+                    <p className="text-graphite leading-relaxed mb-6">{c.text}</p>
 
-                    <div className="mt-auto pt-5 border-t border-gray-200">
-                      <p className="text-xs text-gray-500 mb-3">Бренды</p>
+                    <div className="mt-auto pt-5 border-t border-rule">
+                      <p className="text-xs text-graphite mb-3">Бренды</p>
                       <div className="flex flex-wrap gap-2">
                         {c.brands.map((b) => {
                           const brand = brandByName(b)
@@ -70,14 +70,14 @@ export default function Page() {
                             <Link
                               key={b}
                               href={`/technologies/brands/${brand.slug}`}
-                              className="bg-white border border-gray-200 rounded-lg h-12 w-28 px-3 flex items-center justify-center hover:shadow-md hover:border-blue-300 transition-all"
+                              className="bg-white border border-rule rounded-sm h-12 w-28 px-3 flex items-center justify-center hover:shadow-md hover:border-ink transition-all"
                             >
                               <BrandLogo
                                 name={brand.name}
                                 logo={getBrandLogo(brand.slug)}
                                 align="center"
                                 className="h-8 w-full"
-                                fallbackClassName="text-xs font-bold text-blue-900 text-center leading-tight"
+                                fallbackClassName="text-xs font-bold text-navy text-center leading-tight"
                               />
                             </Link>
                           )
@@ -92,23 +92,23 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="w-full bg-gray-50 py-24 px-6">
+      <section className="w-full bg-concrete py-24 px-6">
         <div className="max-w-[1100px] mx-auto">
           <Reveal>
             <div className="bg-white p-8 md:p-12 rounded-sm shadow-sm flex flex-col md:flex-row md:items-center gap-8">
-              <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center shrink-0">
-                <Search className="w-7 h-7 text-blue-900" />
+              <div className="w-14 h-14 bg-concrete rounded-sm flex items-center justify-center shrink-0">
+                <Search className="w-7 h-7 text-navy" />
               </div>
               <div className="flex-1">
-                <h3 className="text-2xl font-semibold text-gray-900 mb-2">Не нашли нужную позицию?</h3>
-                <p className="text-gray-600 leading-relaxed">
+                <h3 className="text-2xl font-semibold text-ink mb-2">Не нашли нужную позицию?</h3>
+                <p className="text-graphite leading-relaxed">
                   Каталог пока не онлайн, а мы работаем с более чем 150 международными брендами -
                   опишите задачу, и мы подберём оборудование.
                 </p>
               </div>
               <Link
                 href="/technologies/brands"
-                className="shrink-0 inline-flex items-center justify-center px-6 py-3 bg-blue-900 text-white font-semibold rounded-lg hover:bg-blue-800 transition-colors"
+                className="shrink-0 inline-flex items-center justify-center px-6 py-3 bg-navy text-white font-semibold rounded-sm hover:bg-[#1d3866] transition-colors"
               >
                 Все бренды
               </Link>

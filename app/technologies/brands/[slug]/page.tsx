@@ -52,7 +52,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         description={brand.text}
         visual={
           <div className="ml-auto w-80 h-40 bg-white rounded-sm shadow-2xl flex items-center justify-center p-8">
-            <BrandLogo name={brand.name} logo={logo} align="center" className="h-full w-full" fallbackClassName="text-4xl font-bold text-blue-900 text-center" />
+            <BrandLogo name={brand.name} logo={logo} align="center" className="h-full w-full" fallbackClassName="text-4xl font-bold text-navy text-center" />
           </div>
         }
       />
@@ -61,20 +61,20 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <div className="max-w-[1600px] mx-auto">
           <div className="grid grid-cols-1 gap-8 items-start">
             <Reveal delay={0.15}>
-              <h2 className="text-3xl md:text-4xl font-semibold text-gray-900 mb-6">
+              <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-6">
                 Поставка оборудования {brand.name}
               </h2>
-              <p className="text-gray-600 text-lg leading-relaxed mb-8">
+              <p className="text-graphite text-lg leading-relaxed mb-8">
                 Lukos Technologies - официальный дилер {brand.name}. Подбираем оборудование под
                 ваше ТЗ, поставляем, монтируем и настраиваем на месте.
               </p>
 
               {cats.length === 0 && brand.products && (
                 <>
-                  <p className="text-xs md:text-sm text-gray-500 mb-4">Продукция</p>
+                  <p className="text-xs md:text-sm text-graphite mb-4">Продукция</p>
                   <ul className="flex flex-wrap gap-3">
                     {brand.products.map((p) => (
-                      <li key={p} className="text-sm text-blue-900 bg-blue-100 rounded-lg px-4 py-2">
+                      <li key={p} className="text-sm text-navy bg-concrete rounded-sm px-4 py-2">
                         {p}
                       </li>
                     ))}
@@ -84,13 +84,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
               {cats.length > 0 && (
                 <>
-                  <p className="text-xs md:text-sm text-gray-500 mb-4">Категории оборудования</p>
+                  <p className="text-xs md:text-sm text-graphite mb-4">Категории оборудования</p>
                   <div className="flex flex-wrap gap-3">
                     {cats.map((c) => (
                       <Link
                         key={c.slug}
                         href={`/technologies/products/${c.slug}`}
-                        className="text-sm text-blue-900 bg-blue-100 rounded-lg px-4 py-2 hover:bg-blue-200 transition-colors"
+                        className="text-sm text-navy bg-concrete rounded-sm px-4 py-2 hover:bg-blue-200 transition-colors"
                       >
                         {c.title}
                       </Link>
@@ -103,7 +103,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </div>
       </section>
 
-      <section className="w-full bg-gray-50 py-24 md:py-32 px-6">
+      <section className="w-full bg-concrete py-24 md:py-32 px-6">
         <div className="max-w-[1600px] mx-auto">
           <SectionHeading eyebrow="ПАРТНЁРЫ" title="Другие бренды" />
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
@@ -111,7 +111,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               <Link
                 key={b.slug}
                 href={`/technologies/brands/${b.slug}`}
-                className="flex items-center justify-center text-center p-6 bg-white rounded-sm shadow-sm hover:shadow-xl transition-all duration-300 text-lg font-bold text-gray-700"
+                className="flex items-center justify-center text-center p-6 bg-white rounded-sm shadow-sm transition-all duration-300 text-lg font-bold text-ink"
               >
                 {b.name}
               </Link>

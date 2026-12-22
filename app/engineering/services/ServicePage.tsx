@@ -1,332 +1,52 @@
-"use client";
-
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { useCallback, useState } from "react";
-import useScrollLock from "../../components/useScrollLock";
-import { ChevronDown, Check, Search, X } from "lucide-react";
-import { services } from "./data";
 import Link from "next/link";
+import DivisionPageHero from "../../components/DivisionPageHero";
+import { services } from "./data";
 
-
+// Список услуг Engineering: каждая услуга - строка с фото, описанием, поводами заказать и ссылкой.
 export default function ServicesPage() {
-  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
-const [expandedIds, setExpandedIds] = useState<string[]>([]);
-const toggleService = (id: string) => {
-  // Переключает открыто/закрыто
-  setExpandedIds(prev => 
-    prev.includes(id) 
-      ? prev.filter(i => i !== id) 
-      : [...prev, id]
-  );
-};
-
-
-  const openLightbox = (image: string) => {
-    setLightboxImage(image);
-  };
-
-  const closeLightbox = useCallback(() => setLightboxImage(null), []);
-  useScrollLock(Boolean(lightboxImage), closeLightbox);
-
   return (
-    <>
-      {/* Hero Section */}
-      <section className="relative min-h-[70vh] w-full bg-gradient-to-br from-blue-900 via-blue-800 to-gray-900 flex items-center">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
-                             linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-            backgroundSize: '50px 50px'
-          }}></div>
-        </div>
+    <main className="text-ink bg-white">
+      <DivisionPageHero
+        title="Услуги"
+        description="Основная работа - техническое обследование зданий и сооружений. Дефектоскопия, испытания, геодезия и расчёты обычно входят в него, но каждую из них можно заказать отдельно."
+      />
 
-        <div className="relative z-10 max-w-[1600px] mx-auto px-6 py-24 w-full">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight max-w-[1100px]">
-              Комплексные решения для безопасности объектов
-            </h1>
-            <p className="text-xl text-blue-100 mb-12 max-w-3xl leading-relaxed">
-              От технического обследования до геологических изысканий - полный спектр услуг 
-              для оценки состояния зданий и сооружений
-            </p>
-
-            {/* Quick Navigation */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              {services.map((service) => {
-                const Icon = service.icon;
-                return (
-                  <Link
-                    key={service.id}
-                    href={`/engineering/services/${service.id}`}
-                    className="flex flex-col items-center gap-3 p-4 bg-white/10 backdrop-blur-sm rounded-sm hover:bg-white/20 transition-all duration-300 border border-white/20"
-                  >
-                    <div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
-                      <Icon className="w-6 h-6 text-blue-300" />
-                    </div>
-                    <span className="text-white text-sm text-center font-medium leading-tight">
-                      {service.title}
-                    </span>
+      <section className="py-16 md:py-24 px-6">
+        <ol className="max-w-[1400px] mx-auto border-t border-rule">
+          {services.map((s) => (
+            <li key={s.id} className="border-b border-rule py-10 md:py-14 grid lg:grid-cols-12 gap-8">
+              <Link href={`/engineering/services/${s.id}`} className="lg:col-span-4 block relative aspect-[4/3] bg-concrete" tabIndex={-1} aria-hidden>
+                {s.image && <Image src={s.image} alt="" fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />}
+              </Link>
+              <div className="lg:col-span-5">
+                <h2 className="text-3xl md:text-4xl font-semibold leading-tight">
+                  <Link href={`/engineering/services/${s.id}`} className="hover:underline underline-offset-4">
+                    {s.title}
                   </Link>
-                );
-              })}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Services List */}
-      <section className="w-full bg-gray-50 py-24 px-6">
-        <div className="max-w-[1280px] mx-auto space-y-6">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            const isExpanded = expandedIds.includes(service.id);
-
-            return (
-              <motion.div
-                key={service.id}
-                id={service.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-white rounded-sm shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200"
-              >
-                {/* Header - Always Visible */}
-                <div
-                  onClick={() => toggleService(service.id)} 
-                  className="p-8 cursor-pointer"
+                </h2>
+                <p className="mt-4 text-lg text-graphite leading-relaxed">{s.fullDesc ?? s.shortDesc}</p>
+                <Link
+                  href={`/engineering/services/${s.id}`}
+                  className="inline-block mt-6 font-medium underline underline-offset-[6px] decoration-1 hover:decoration-2"
                 >
-                  <div className="flex items-start gap-6">
-                    <div className="w-16 h-16 bg-blue-100 rounded-sm flex items-center justify-center flex-shrink-0">
-                      <Icon className="w-8 h-8 text-blue-900" />
-                    </div>
-                    
-                    <div className="flex-1">
-                      <h2 className="text-2xl md:text-3xl font-semibold text-gray-900 mb-3">
-                        <Link
-                          href={`/engineering/services/${service.id}`}
-                          className="hover:text-blue-900 transition-colors"
-                          onClick={(e) => e.stopPropagation()} // чтобы не срабатывал аккордеон
-                        >
-                          {service.title}
-                        </Link>
-                      </h2>
-                      <p className="text-gray-600 text-lg leading-relaxed">
-                        {service.shortDesc}
-                      </p>
-                    </div>
-
-                    <motion.div
-                      animate={{ rotate: isExpanded ? 180 : 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="flex-shrink-0"
-                    >
-                      <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
-                        <ChevronDown className="w-6 h-6 text-gray-600" />
-                      </div>
-                    </motion.div>
-                  </div>
+                  Подробнее об услуге
+                </Link>
+              </div>
+              {s.cases?.length ? (
+                <div className="lg:col-span-3">
+                  <p className="text-sm text-graphite">Когда нужна</p>
+                  <ul className="mt-3 space-y-2">
+                    {s.cases.slice(0, 5).map((c) => (
+                      <li key={c} className="leading-snug">{c}</li>
+                    ))}
+                  </ul>
                 </div>
-
-                {/* Expanded Content */}
-                <AnimatePresence>
-                  {isExpanded && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.4, ease: "easeInOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-8 pb-8 pt-4 border-t border-gray-100">
-                        {/* Image Gallery */}
-                        {service.image && (
-                          <div className="mb-8">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                              {/* Main Image */}
-                              <div 
-                                className="relative aspect-[4/3] rounded-sm overflow-hidden cursor-pointer group"
-                                onClick={() => openLightbox(service.image)}
-                              >
-                                <Image
-                                  fill
-                                  sizes="(min-width: 768px) 40vw, 100vw"
-                                  src={service.image} 
-                                  alt={service.title}
-                                  className="object-cover transition-transform duration-300 group-hover:scale-110"
-                                />
-                                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
-                                  <Search className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                                </div>
-                              </div>
-
-                              {/* Gallery Grid */}
-                              {service.galleryImages && service.galleryImages.length > 0 && (
-                                <div className="grid grid-cols-2 gap-4">
-                                  {service.galleryImages.slice(0, 3).map((img, idx) => (
-                                    <div 
-                                      key={idx}
-                                      className="relative aspect-[4/3] rounded-sm overflow-hidden cursor-pointer group"
-                                      onClick={() => openLightbox(img)}
-                                    >
-                                      <Image
-                                        fill
-                                        sizes="(min-width: 768px) 40vw, 100vw"
-                                        src={img} 
-                                        alt={`${service.title} ${idx + 1}`}
-                                        className="object-cover transition-transform duration-300 group-hover:scale-110"
-                                      />
-                                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
-                                        <Search className="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                                      </div>
-                                    </div>
-                                  ))}
-                                  {service.galleryImages.length > 3 && (
-                                    <div 
-                                      className="relative aspect-[4/3] rounded-sm overflow-hidden cursor-pointer group bg-blue-900/90 flex items-center justify-center"
-                                      onClick={() => openLightbox(service.galleryImages[3])}
-                                    >
-                                      <span className="text-white text-2xl font-semibold">
-                                        +{service.galleryImages.length - 3}
-                                      </span>
-                                    </div>
-                                  )}
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                        )}
-
-                        {/* Full Description */}
-                        <p className="text-gray-700 text-lg leading-relaxed mb-8">
-                          {service.fullDesc}
-                        </p>
-
-                        {/* Cases (if exists) */}
-                        {service.cases.length > 0 && (
-                          <div className="mb-8">
-                            <h3 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                              <Check className="w-5 h-5 text-blue-900" />
-                              В каких случаях необходимо
-                            </h3>
-                            <div className="grid md:grid-cols-2 gap-3">
-                              {service.cases.map((case_item, i) => (
-                                <div key={i} className="flex items-start gap-3 p-4 bg-blue-50 rounded-lg">
-                                  <div className="w-2 h-2 bg-blue-900 rounded-full mt-2 flex-shrink-0"></div>
-                                  <p className="text-gray-700">{case_item}</p>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-
-                        {/* Stages */}
-                        {service.stages.length > 0 && (
-                          <div className="mb-8">
-                            <h3 className="text-xl font-semibold text-gray-900 mb-6">
-                              Этапы работы
-                            </h3>
-                            <div className="space-y-6">
-                              {service.stages.map((stage, i) => (
-                                <div key={i} className="relative pl-8 border-l-2 border-blue-900">
-                                  <div className="absolute -left-[9px] top-0 w-4 h-4 bg-blue-900 rounded-full"></div>
-                                  <h4 className="font-semibold text-gray-900 mb-3 text-lg">
-                                    {stage.title}
-                                  </h4>
-                                  <ul className="space-y-2">
-                                    {stage.items.map((item, j) => (
-                                      <li key={j} className="flex items-start gap-3 text-gray-600">
-                                        <span className="text-blue-900 mt-1">•</span>
-                                        <span>{item}</span>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-
-                        {/* Conclusion */}
-                        {service.conclusion && (
-                          <div className="p-6 bg-blue-50 rounded-sm border-l-4 border-blue-900">
-                            <p className="text-gray-700 font-medium leading-relaxed">
-                              {service.conclusion}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            );
-          })}
-        </div>
+              ) : null}
+            </li>
+          ))}
+        </ol>
       </section>
-
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {lightboxImage && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4"
-            onClick={closeLightbox}
-            role="dialog"
-            aria-modal="true"
-          >
-            <button
-              onClick={closeLightbox}
-              aria-label="Закрыть"
-              className="absolute top-4 right-4 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"
-            >
-              <X className="w-6 h-6 text-white" />
-            </button>
-            <motion.img
-              initial={{ scale: 0.9 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.9 }}
-              src={lightboxImage}
-              alt="Enlarged view"
-              className="max-w-full max-h-[90vh] object-contain rounded-lg"
-              onClick={(e) => e.stopPropagation()}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* CTA Section */}
-      <section className="w-full bg-white py-24 px-6">
-        <div className="max-w-[1100px] mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-3xl md:text-4xl font-semibold text-gray-900 mb-6">
-              Не нашли нужную услугу?
-            </h2>
-            <p className="text-gray-600 text-lg mb-8">
-              Свяжитесь с нами для консультации - мы подберём оптимальное решение для вашего объекта
-            </p>
-            <a
-              href="/engineering/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-blue-900 text-white font-semibold rounded-lg hover:bg-blue-800 transition-all duration-300 shadow-lg hover:shadow-xl"
-            >
-              Получить консультацию
-              <span className="text-lg">→</span>
-            </a>
-          </motion.div>
-        </div>
-      </section>
-    </>
+    </main>
   );
 }

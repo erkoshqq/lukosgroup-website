@@ -31,8 +31,8 @@ const extraFields = [
   { name: 'site', label: 'Город / объект', placeholder: 'Где находится оборудование' },
 ]
 
-const iconBox = 'w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center shrink-0'
-const row = 'flex items-start gap-4 p-6 bg-gray-50 rounded-sm hover:bg-gray-100 transition-colors'
+const iconBox = 'w-12 h-12 bg-concrete rounded-sm flex items-center justify-center shrink-0'
+const row = 'flex items-start gap-4 p-6 bg-concrete rounded-sm hover:bg-gray-100 transition-colors'
 
 export default function Page() {
   return (
@@ -47,17 +47,17 @@ export default function Page() {
         <div className="max-w-[1600px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             <Reveal>
-              <h2 className="text-3xl md:text-4xl font-semibold text-gray-900 mb-8">Наши контакты</h2>
+              <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-8">Наши контакты</h2>
 
               <div className="space-y-6 mb-12">
                 <div className={row}>
                   <div className={iconBox}>
-                    <Phone className="w-6 h-6 text-blue-900" />
+                    <Phone className="w-6 h-6 text-navy" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-2">Телефон</h3>
+                    <h3 className="font-semibold text-ink mb-2">Телефон</h3>
                     {getPhones('maintenance').map((p) => (
-                      <a key={p.href} href={p.href} className="text-gray-600 hover:text-blue-900 transition-colors block">
+                      <a key={p.href} href={p.href} className="text-graphite hover:text-navy transition-colors block">
                         {p.label}
                       </a>
                     ))}
@@ -66,11 +66,11 @@ export default function Page() {
 
                 <div className={row}>
                   <div className={iconBox}>
-                    <Mail className="w-6 h-6 text-blue-900" />
+                    <Mail className="w-6 h-6 text-navy" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-2">Email</h3>
-                    <a href={contactInfo.email.href} className="text-gray-600 hover:text-blue-900 transition-colors">
+                    <h3 className="font-semibold text-ink mb-2">Email</h3>
+                    <a href={contactInfo.email.href} className="text-graphite hover:text-navy transition-colors">
                       {contactInfo.email.label}
                     </a>
                   </div>
@@ -78,11 +78,11 @@ export default function Page() {
 
                 <div className={row}>
                   <div className={iconBox}>
-                    <MapPin className="w-6 h-6 text-blue-900" />
+                    <MapPin className="w-6 h-6 text-navy" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-2">Адрес</h3>
-                    <a href={contactInfo.address.href} className="text-gray-600 hover:text-blue-900 transition-colors">
+                    <h3 className="font-semibold text-ink mb-2">Адрес</h3>
+                    <a href={contactInfo.address.href} className="text-graphite hover:text-navy transition-colors">
                       Республика Казахстан<br />
                       {contactInfo.address.label}
                     </a>
@@ -91,11 +91,11 @@ export default function Page() {
 
                 <div className={row}>
                   <div className={iconBox}>
-                    <Clock className="w-6 h-6 text-blue-900" />
+                    <Clock className="w-6 h-6 text-navy" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-2">Режим работы</h3>
-                    <p className="text-gray-600">
+                    <h3 className="font-semibold text-ink mb-2">Режим работы</h3>
+                    <p className="text-graphite">
                       {contactInfo.hours[0]}<br />
                       {contactInfo.hours[1]}
                     </p>
@@ -113,8 +113,8 @@ export default function Page() {
             </Reveal>
 
             <Reveal delay={0.2}>
-              <div className="bg-gray-50 rounded-sm p-8 shadow-sm">
-                <h2 className="text-2xl font-semibold text-gray-900 mb-6">Отправить заявку</h2>
+              <div className="bg-concrete rounded-sm p-8 shadow-sm">
+                <h2 className="text-2xl font-semibold text-ink mb-6">Отправить заявку</h2>
                 <ContactForm
                   division="Lukos Maintenance"
                   placeholder="Какое оборудование, что нужно сделать..."

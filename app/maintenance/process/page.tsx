@@ -39,21 +39,21 @@ export default function Page() {
             description="Четыре понятных шага"
           />
           <div className="relative">
-            <div className="absolute left-7 top-0 bottom-0 w-px bg-blue-100 hidden md:block" />
+            <div className="absolute left-7 top-0 bottom-0 w-px bg-concrete hidden md:block" />
             <div className="space-y-6">
               {steps.map((s, i) => {
                 const Icon = s.icon
                 return (
                   <Reveal key={s.title} delay={i * 0.1}>
-                    <div className="relative flex gap-6 bg-gray-50 p-8 rounded-sm border border-gray-200">
-                      <div className="relative z-10 w-14 h-14 bg-blue-900 rounded-sm flex items-center justify-center shrink-0">
+                    <div className="relative flex gap-6 bg-concrete p-8 rounded-sm border border-rule">
+                      <div className="relative z-10 w-14 h-14 bg-navy rounded-sm flex items-center justify-center shrink-0">
                         <Icon className="w-7 h-7 text-white" />
                       </div>
                       <div>
-                        <p className="text-xs text-gray-500 mb-2">Шаг {i + 1}</p>
-                        <h3 className="text-xl font-semibold text-gray-900 mb-2">{s.title}</h3>
-                        <p className="text-gray-900 leading-relaxed mb-2">{s.text}</p>
-                        <p className="text-gray-600 leading-relaxed">{s.details}</p>
+                        <p className="text-xs text-graphite mb-2">Шаг {i + 1}</p>
+                        <h3 className="text-xl font-semibold text-ink mb-2">{s.title}</h3>
+                        <p className="text-ink leading-relaxed mb-2">{s.text}</p>
+                        <p className="text-graphite leading-relaxed">{s.details}</p>
                       </div>
                     </div>
                   </Reveal>
@@ -65,7 +65,7 @@ export default function Page() {
       </section>
 
       {/* Принципы */}
-      <section className="w-full bg-gray-50 py-24 md:py-32 px-6">
+      <section className="w-full bg-concrete py-24 md:py-32 px-6">
         <div className="max-w-[1600px] mx-auto">
           <SectionHeading
             eyebrow="НА ОБЪЕКТЕ"
@@ -77,12 +77,12 @@ export default function Page() {
               const Icon = p.icon
               return (
                 <Reveal key={p.title} delay={i * 0.1}>
-                  <div className="h-full bg-white p-8 rounded-sm shadow-sm hover:shadow-xl transition-all duration-300">
-                    <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6">
-                      <Icon className="w-7 h-7 text-blue-900" />
+                  <div className="h-full bg-white p-8 rounded-sm shadow-sm transition-all duration-300">
+                    <div className="w-14 h-14 bg-concrete rounded-sm flex items-center justify-center mb-6">
+                      <Icon className="w-7 h-7 text-navy" />
                     </div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-3">{p.title}</h3>
-                    <p className="text-gray-600 leading-relaxed">{p.text}</p>
+                    <h3 className="text-xl font-semibold text-ink mb-3">{p.title}</h3>
+                    <p className="text-graphite leading-relaxed">{p.text}</p>
                   </div>
                 </Reveal>
               )
@@ -102,7 +102,7 @@ export default function Page() {
           <Reveal>
             <div className="flex flex-wrap justify-center gap-3">
               {team.map((t) => (
-                <span key={t} className="text-base text-blue-900 bg-blue-100 rounded-lg px-5 py-3">
+                <span key={t} className="text-base text-navy bg-concrete rounded-sm px-5 py-3">
                   {t}
                 </span>
               ))}

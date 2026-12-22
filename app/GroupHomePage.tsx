@@ -120,7 +120,7 @@ export default function GroupHomePage() {
                     <div className={`w-10 h-10 rounded-sm flex items-center justify-center ${d.accent.iconBg}`}>
                       <Icon className={`w-5 h-5 ${d.accent.text}`} />
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-gray-600 group-hover:text-gray-300 transition-colors" />
+                    <ArrowUpRight className="w-4 h-4 text-graphite group-hover:text-gray-300 transition-colors" />
                   </div>
 
                   <h2 className="text-lg font-semibold mb-1">
@@ -131,7 +131,7 @@ export default function GroupHomePage() {
 
                   <ul className="mt-auto space-y-1.5 pt-3 border-t border-white/10">
                     {d.facts.map((fact) => (
-                      <li key={fact} className="flex items-center gap-2 text-xs text-gray-500">
+                      <li key={fact} className="flex items-center gap-2 text-xs text-graphite">
                         <span className={`w-1 h-1 rounded-full ${d.accent.dot}`} />
                         {fact}
                       </li>

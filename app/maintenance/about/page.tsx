@@ -52,10 +52,10 @@ export default function Page() {
         <div className="max-w-[1600px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <Reveal>
-              <h2 className="text-3xl md:text-5xl font-semibold text-gray-900 mb-8 leading-tight">
+              <h2 className="text-3xl md:text-5xl font-semibold text-ink mb-8 leading-tight">
                 Бригада на вашем объекте
               </h2>
-              <div className="space-y-6 text-gray-600 leading-relaxed">
+              <div className="space-y-6 text-graphite leading-relaxed">
                 <p className="text-lg">
                   Мы обслуживаем и ремонтируем динамическое оборудование на производственных
                   предприятиях: приводы, редукторы, насосы, конвейеры, линии упаковки.
@@ -73,24 +73,24 @@ export default function Page() {
             </Reveal>
 
             <Reveal delay={0.2} className="space-y-8">
-              <div className="bg-blue-900 text-white p-8 rounded-sm">
-                <p className="text-blue-300 text-sm mb-3">Опыт</p>
+              <div className="bg-navy text-white p-8 rounded-sm">
+                <p className="text-white/60 text-sm mb-3">Опыт</p>
                 <h3 className="text-2xl font-semibold mb-4">Действующее производство</h3>
-                <p className="text-blue-100 leading-relaxed">
+                <p className="text-white/75 leading-relaxed">
                   Есть опыт обслуживания действующего пищевого производства, где жёсткие
                   требования к безопасности и учёту работ. Работаем по заявкам, учитываем
                   работы в SAP заказчика и соблюдаем правила охраны труда и промышленной безопасности.
                 </p>
               </div>
 
-              <div className="bg-gray-50 p-8 rounded-sm border border-gray-200">
+              <div className="bg-concrete p-8 rounded-sm border border-rule">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-sm flex items-center justify-center shrink-0">
-                    <Building2 className="w-6 h-6 text-blue-900" />
+                  <div className="w-12 h-12 bg-concrete rounded-sm flex items-center justify-center shrink-0">
+                    <Building2 className="w-6 h-6 text-navy" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">Группа компаний LUKOS</h3>
-                    <p className="text-gray-600 leading-relaxed">
+                    <h3 className="text-xl font-semibold text-ink mb-2">Группа компаний LUKOS</h3>
+                    <p className="text-graphite leading-relaxed">
                       Опираемся на ресурсы и опыт группы: техническое обследование и
                       дефектоскопия с 7-летней историей, инжиниринг и поставки оборудования.
                     </p>
@@ -103,7 +103,7 @@ export default function Page() {
       </section>
 
       {/* Отрасли */}
-      <section className="w-full bg-gray-50 py-24 md:py-32 px-6">
+      <section className="w-full bg-concrete py-24 md:py-32 px-6">
         <div className="max-w-[1600px] mx-auto">
           <SectionHeading
             eyebrow="ОТРАСЛИ"
@@ -120,11 +120,11 @@ export default function Page() {
                       ind.highlight ? 'bg-white shadow-sm border-l-4 border-l-blue-900' : 'bg-white shadow-sm'
                     }`}
                   >
-                    <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6">
-                      <Icon className="w-7 h-7 text-blue-900" />
+                    <div className="w-14 h-14 bg-concrete rounded-sm flex items-center justify-center mb-6">
+                      <Icon className="w-7 h-7 text-navy" />
                     </div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-3">{ind.title}</h3>
-                    <p className="text-gray-600 leading-relaxed">{ind.text}</p>
+                    <h3 className="text-xl font-semibold text-ink mb-3">{ind.title}</h3>
+                    <p className="text-graphite leading-relaxed">{ind.text}</p>
                   </div>
                 </Reveal>
               )
@@ -148,13 +148,13 @@ export default function Page() {
                 <Reveal key={g.title} delay={i * 0.1}>
                   <Link
                     href={g.href}
-                    className="block h-full bg-gray-50 p-8 rounded-sm border border-gray-200 hover:shadow-xl transition-all duration-300"
+                    className="block h-full bg-concrete p-8 rounded-sm border border-rule transition-all duration-300"
                   >
-                    <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6">
-                      <Icon className="w-7 h-7 text-blue-900" />
+                    <div className="w-14 h-14 bg-concrete rounded-sm flex items-center justify-center mb-6">
+                      <Icon className="w-7 h-7 text-navy" />
                     </div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-3">{g.title}</h3>
-                    <p className="text-gray-600 leading-relaxed">{g.text}</p>
+                    <h3 className="text-xl font-semibold text-ink mb-3">{g.title}</h3>
+                    <p className="text-graphite leading-relaxed">{g.text}</p>
                   </Link>
                 </Reveal>
               )

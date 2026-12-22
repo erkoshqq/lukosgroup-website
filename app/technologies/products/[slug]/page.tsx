@@ -68,10 +68,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <Reveal key={name} delay={(i % 3) * 0.1}>
                   <Link
                     href={`/technologies/brands/${brand.slug}`}
-                    className="block h-full bg-gray-50 p-8 rounded-sm border border-gray-200 hover:shadow-xl transition-all duration-300"
+                    className="block h-full bg-concrete p-8 rounded-sm border border-rule transition-all duration-300"
                   >
                     <BrandLogo name={brand.name} logo={logo} className="h-16 w-[200px] mb-4" />
-                    <p className="text-gray-600 leading-relaxed">{brand.text}</p>
+                    <p className="text-graphite leading-relaxed">{brand.text}</p>
                   </Link>
                 </Reveal>
               )
@@ -80,7 +80,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </div>
       </section>
 
-      <section className="w-full bg-gray-50 py-24 md:py-32 px-6">
+      <section className="w-full bg-concrete py-24 md:py-32 px-6">
         <div className="max-w-[1600px] mx-auto">
           <SectionHeading eyebrow="ЕЩЁ ПОСТАВЛЯЕМ" title="Другое оборудование" />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
@@ -89,12 +89,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <Reveal key={c.slug} delay={i * 0.08}>
                   <Link
                     href={`/technologies/products/${c.slug}`}
-                    className="block h-full bg-white p-6 rounded-sm shadow-sm hover:shadow-xl transition-all duration-300"
+                    className="block h-full bg-white p-6 rounded-sm shadow-sm transition-all duration-300"
                   >
-                    <div className="w-16 h-16 bg-blue-100 rounded-sm p-3 text-blue-900 mb-4">
+                    <div className="w-16 h-16 bg-concrete rounded-sm p-3 text-navy mb-4">
                       <TechIcon type={c.slug as TechIconType} className="w-full h-full" />
                     </div>
-                    <h3 className="text-lg font-semibold text-gray-900">{c.title}</h3>
+                    <h3 className="text-lg font-semibold text-ink">{c.title}</h3>
                   </Link>
                 </Reveal>
               )
@@ -107,7 +107,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <div className="max-w-[1100px] mx-auto text-center">
           <Link
             href={`/technologies/contact?category=${category.slug}`}
-            className="inline-flex items-center justify-center px-6 py-3 bg-blue-900 text-white font-semibold rounded-lg hover:bg-blue-800 transition-colors"
+            className="inline-flex items-center justify-center px-6 py-3 bg-navy text-white font-semibold rounded-sm hover:bg-[#1d3866] transition-colors"
           >
             Запросить предложение: {category.title.toLowerCase()}
           </Link>

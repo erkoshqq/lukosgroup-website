@@ -86,7 +86,7 @@ export default function KazakhstanMap() {
   };
 
   return (
-    <section className="w-full bg-white py-16 px-6 border-b border-gray-200">
+    <section className="w-full bg-white py-16 px-6 border-b border-rule">
       <div className="max-w-[1600px] mx-auto">
         {/* Header */}
         <motion.div
@@ -95,17 +95,17 @@ export default function KazakhstanMap() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-semibold text-gray-900 mb-4">
+          <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-4">
             Проекты по регионам Казахстана
           </h2>
-          <p className="text-gray-600 text-lg">
+          <p className="text-graphite text-lg">
             Наведите или нажмите на регион, чтобы увидеть количество проектов
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-12 items-start">
   {/* Interactive SVG Map */}
-  <div className="lg:col-span-2 bg-gradient-to-br from-blue-50 to-gray-50 rounded-sm p-4 lg:p-8 border border-gray-200">
+  <div className="lg:col-span-2 bg-gradient-to-br from-blue-50 to-gray-50 rounded-sm p-4 lg:p-8 border border-rule">
     <div className="relative w-full bg-white rounded-sm shadow-lg p-4 lg:p-6">
       {/* Tooltip */}
       {hoveredRegion && (
@@ -115,13 +115,13 @@ export default function KazakhstanMap() {
           className="pointer-events-none absolute top-2 lg:top-4 left-2 lg:left-4 bg-white shadow-xl rounded-sm p-2 lg:p-4 z-10 border-2"
           style={{ borderColor: shade(hoveredRegion.projects) }}
         >
-          <p className="font-semibold text-gray-900 text-sm lg:text-lg mb-1">
+          <p className="font-semibold text-ink text-sm lg:text-lg mb-1">
             {hoveredRegion.name}
           </p>
-          <p className="text-xl lg:text-3xl font-bold mb-1 text-blue-900">
+          <p className="text-xl lg:text-3xl font-bold mb-1 text-navy">
             {hoveredRegion.projects}
           </p>
-          <p className="text-xs lg:text-sm text-gray-500">проектов выполнено</p>
+          <p className="text-xs lg:text-sm text-graphite">проектов выполнено</p>
         </motion.div>
       )}
 
@@ -145,7 +145,7 @@ export default function KazakhstanMap() {
       )}
 
       {/* Легенда */}
-      <div className="mt-4 flex items-center gap-3 text-xs text-gray-500">
+      <div className="mt-4 flex items-center gap-3 text-xs text-graphite">
         <span>меньше проектов</span>
         <span className="h-2 flex-1 max-w-48 rounded-full" style={{ background: `linear-gradient(to right, ${shade(0)}, ${shade(maxProjects)})` }} />
         <span>больше</span>
@@ -154,8 +154,8 @@ export default function KazakhstanMap() {
   </div>
 
   {/* Regions List */}
-  <div className="bg-gray-50 rounded-sm p-4 lg:p-6 max-h-[400px] sm:max-h-[500px] lg:max-h-[600px] overflow-y-auto">
-    <h3 className="text-base lg:text-lg font-semibold text-gray-900 mb-4 bg-gray-50 pb-2">
+  <div className="bg-concrete rounded-sm p-4 lg:p-6 max-h-[400px] sm:max-h-[500px] lg:max-h-[600px] overflow-y-auto">
+    <h3 className="text-base lg:text-lg font-semibold text-ink mb-4 bg-concrete pb-2">
       Все регионы ({regions.length})
     </h3>
     
@@ -173,7 +173,7 @@ export default function KazakhstanMap() {
             onClick={() => setHoveredRegion(region)}
             className={`p-3 lg:p-4 rounded-sm cursor-pointer transition-all ${
               hoveredRegion?.id === region.id
-                ? 'bg-blue-100 shadow-md scale-105'
+                ? 'bg-concrete shadow-md scale-105'
                 : 'bg-white hover:bg-gray-100'
             }`}
           >
@@ -183,11 +183,11 @@ export default function KazakhstanMap() {
                   className="w-2.5 h-2.5 lg:w-3 lg:h-3 rounded-full"
                   style={{ backgroundColor: shade(region.projects) }}
                 />
-                <p className="font-medium text-gray-900 text-xs sm:text-sm">
+                <p className="font-medium text-ink text-xs sm:text-sm">
                   {region.name}
                 </p>
               </div>
-              <p className="text-xl lg:text-2xl font-bold text-blue-900">
+              <p className="text-xl lg:text-2xl font-bold text-navy">
                 {region.projects}
               </p>
             </div>
@@ -217,22 +217,22 @@ export default function KazakhstanMap() {
           className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6"
         >
           <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-sm p-6 text-center">
-            <p className="text-4xl font-bold text-blue-900 mb-2">{totalProjects}+</p>
-            <p className="text-sm text-gray-700">Всего проектов</p>
+            <p className="text-4xl font-bold text-navy mb-2">{totalProjects}+</p>
+            <p className="text-sm text-ink">Всего проектов</p>
           </div>
           <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-sm p-6 text-center">
             <p className="text-4xl font-bold text-purple-900 mb-2">{regions.length}</p>
-            <p className="text-sm text-gray-700">Регионов охвачено</p>
+            <p className="text-sm text-ink">Регионов охвачено</p>
           </div>
           <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-sm p-6 text-center">
             <p className="text-4xl font-bold text-green-900 mb-2">100%</p>
-            <p className="text-sm text-gray-700">Покрытие РК</p>
+            <p className="text-sm text-ink">Покрытие РК</p>
           </div>
           <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-sm p-6 text-center">
             <p className="text-4xl font-bold text-orange-900 mb-2">
               {Math.round(totalProjects / regions.length)}
             </p>
-            <p className="text-sm text-gray-700">Среднее на регион</p>
+            <p className="text-sm text-ink">Среднее на регион</p>
           </div>
         </motion.div>
       </div>

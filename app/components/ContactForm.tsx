@@ -66,8 +66,8 @@ export default function ContactForm({
   };
 
   const input =
-    "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 placeholder-gray-400 bg-white";
-  const label = "block text-sm font-medium text-gray-700 mb-2";
+    "w-full px-4 py-3 border border-rule rounded-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-ink placeholder-gray-400 bg-white";
+  const label = "block text-sm font-medium text-ink mb-2";
 
   return (
     <form onSubmit={handleSubmit} className="relative space-y-4">
@@ -111,7 +111,7 @@ export default function ContactForm({
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full bg-blue-900 text-white py-4 px-6 rounded-lg font-semibold hover:bg-blue-800 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl disabled:opacity-60"
+        className="w-full bg-navy text-white py-4 px-6 rounded-sm font-semibold hover:bg-[#1d3866] transition-all duration-300 flex items-center justify-center gap-2 shadow-lg disabled:opacity-60"
       >
         {status === "sending" ? "Отправляем..." : submitLabel}
         <ArrowRight className="w-5 h-5" />
@@ -123,9 +123,9 @@ export default function ContactForm({
       {status === "error" && (
         <p className="text-sm text-red-600 text-center">Не удалось отправить заявку. Попробуйте позже или позвоните нам.</p>
       )}
-      <p className="text-xs text-gray-500 text-center">
+      <p className="text-xs text-graphite text-center">
         Нажимая кнопку, вы соглашаетесь с{" "}
-        <Link href="/privacy" className="underline hover:text-gray-700">политикой конфиденциальности</Link>
+        <Link href="/privacy" className="underline hover:text-ink">политикой конфиденциальности</Link>
       </p>
     </form>
   );

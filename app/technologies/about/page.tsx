@@ -53,10 +53,10 @@ export default function Page() {
         <div className="max-w-[1600px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <Reveal>
-              <h2 className="text-3xl md:text-5xl font-semibold text-gray-900 mb-8 leading-tight">
+              <h2 className="text-3xl md:text-5xl font-semibold text-ink mb-8 leading-tight">
                 Не просто поставка - готовое решение
               </h2>
-              <div className="space-y-6 text-gray-600 leading-relaxed">
+              <div className="space-y-6 text-graphite leading-relaxed">
                 <p className="text-lg">
                   Lukos Technologies специализируется на комплексных поставках ИТ-инфраструктуры,
                   включая серверное оборудование, системы хранения данных (СХД) и сетевые решения,
@@ -75,22 +75,22 @@ export default function Page() {
             </Reveal>
 
             <Reveal delay={0.2} className="space-y-8">
-              <div className="bg-blue-900 text-white p-8 rounded-sm">
+              <div className="bg-navy text-white p-8 rounded-sm">
                 <h3 className="text-2xl font-semibold mb-4">Наш подход</h3>
-                <p className="text-blue-100 leading-relaxed">
+                <p className="text-white/75 leading-relaxed">
                   Подобрать именно то оборудование, которое подходит под ТЗ заказчика,
                   и довести проект до рабочего состояния - с поставкой, монтажом и настройкой.
                 </p>
               </div>
 
-              <div className="bg-gray-50 p-8 rounded-sm border border-gray-200">
+              <div className="bg-concrete p-8 rounded-sm border border-rule">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-sm flex items-center justify-center shrink-0">
-                    <Building2 className="w-6 h-6 text-blue-900" />
+                  <div className="w-12 h-12 bg-concrete rounded-sm flex items-center justify-center shrink-0">
+                    <Building2 className="w-6 h-6 text-navy" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">Бизнес</h3>
-                    <p className="text-gray-600 leading-relaxed">
+                    <h3 className="text-xl font-semibold text-ink mb-2">Бизнес</h3>
+                    <p className="text-graphite leading-relaxed">
                       Коммерческие компании, которым нужна инфраструктура под конкретную задачу:
                       серверы, хранение данных, сеть, рабочие места.
                     </p>
@@ -98,14 +98,14 @@ export default function Page() {
                 </div>
               </div>
 
-              <div className="bg-gray-50 p-8 rounded-sm border border-gray-200">
+              <div className="bg-concrete p-8 rounded-sm border border-rule">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-sm flex items-center justify-center shrink-0">
-                    <Landmark className="w-6 h-6 text-blue-900" />
+                  <div className="w-12 h-12 bg-concrete rounded-sm flex items-center justify-center shrink-0">
+                    <Landmark className="w-6 h-6 text-navy" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">Государственный сектор</h3>
-                    <p className="text-gray-600 leading-relaxed">
+                    <h3 className="text-xl font-semibold text-ink mb-2">Государственный сектор</h3>
+                    <p className="text-graphite leading-relaxed">
                       Участвуем в объявленных закупках и поставляем оборудование по заключённым договорам.
                       Есть реализованные проекты и в госсекторе, и в бизнесе.
                     </p>
@@ -118,7 +118,7 @@ export default function Page() {
       </section>
 
       {/* Принципы */}
-      <section className="w-full bg-gray-50 py-24 md:py-32 px-6">
+      <section className="w-full bg-concrete py-24 md:py-32 px-6">
         <div className="max-w-[1600px] mx-auto">
           <SectionHeading
             eyebrow="ПРИНЦИПЫ РАБОТЫ"
@@ -130,12 +130,12 @@ export default function Page() {
               const Icon = p.icon
               return (
                 <Reveal key={p.title} delay={i * 0.1}>
-                  <div className="h-full bg-white p-8 rounded-sm shadow-sm hover:shadow-xl transition-all duration-300">
-                    <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6">
-                      <Icon className="w-7 h-7 text-blue-900" />
+                  <div className="h-full bg-white p-8 rounded-sm shadow-sm transition-all duration-300">
+                    <div className="w-14 h-14 bg-concrete rounded-sm flex items-center justify-center mb-6">
+                      <Icon className="w-7 h-7 text-navy" />
                     </div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-4">{p.title}</h3>
-                    <p className="text-gray-600 leading-relaxed">{p.text}</p>
+                    <h3 className="text-xl font-semibold text-ink mb-4">{p.title}</h3>
+                    <p className="text-graphite leading-relaxed">{p.text}</p>
                   </div>
                 </Reveal>
               )

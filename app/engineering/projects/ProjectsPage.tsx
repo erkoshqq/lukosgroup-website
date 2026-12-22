@@ -97,7 +97,7 @@ export default function ProjectsPage() {
 
       <KazakhstanMap/>
       {/* Filters and Search */}
-      <section className="w-full bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+      <section className="w-full bg-white border-b border-rule sticky top-0 z-40 shadow-sm">
         <div className="max-w-[1600px] mx-auto px-6 py-6">
           {/* Search Bar */}
           <div className="mb-6">
@@ -107,7 +107,7 @@ export default function ProjectsPage() {
                 placeholder="Поиск по проектам..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-gray-900 placeholder-gray-400"
+                className="w-full px-4 py-3 pl-12 border border-rule rounded-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-ink placeholder-gray-400"
               />
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
             </div>
@@ -121,10 +121,10 @@ export default function ProjectsPage() {
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm whitespace-nowrap transition-all ${
+                  className={`flex items-center gap-2 px-4 py-2 rounded-sm font-medium text-sm whitespace-nowrap transition-all ${
                     selectedCategory === cat.id
-                      ? 'bg-blue-900 text-white shadow-md'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                      ? 'bg-navy text-white shadow-md'
+                      : 'bg-gray-100 text-ink hover:bg-gray-200'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -135,18 +135,18 @@ export default function ProjectsPage() {
           </div>
 
           {/* Results Count */}
-          <p className="text-sm text-gray-500 mt-4">
-            Найдено проектов: <span className="font-semibold text-gray-900">{filteredProjects.length}</span>
+          <p className="text-sm text-graphite mt-4">
+            Найдено проектов: <span className="font-semibold text-ink">{filteredProjects.length}</span>
           </p>
         </div>
       </section>
 
       {/* Projects Grid */}
-      <section className="w-full bg-gray-50 py-16 px-6">
+      <section className="w-full bg-concrete py-16 px-6">
         <div className="max-w-[1600px] mx-auto">
           {filteredProjects.length === 0 ? (
             <div className="text-center py-20">
-              <p className="text-gray-500 text-lg">Проекты не найдены. Попробуйте изменить фильтры.</p>
+              <p className="text-graphite text-lg">Проекты не найдены. Попробуйте изменить фильтры.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -180,12 +180,12 @@ export default function ProjectsPage() {
                     {/* Services Tags */}
                     <div className="absolute top-4 left-4 flex flex-wrap gap-2">
                       {project.services.slice(0, 2).map((service, i) => (
-                        <span key={i} className="bg-blue-900/90 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">
+                        <span key={i} className="bg-navy/90 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">
                           {service}
                         </span>
                       ))}
                       {project.services.length > 2 && (
-                        <span className="bg-blue-900/90 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">
+                        <span className="bg-navy/90 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">
                           +{project.services.length - 2}
                         </span>
                       )}
@@ -194,15 +194,15 @@ export default function ProjectsPage() {
 
                   {/* Content */}
                   <div className="p-6">
-                    <h3 className="text-xl font-semibold text-gray-900 mb-3 group-hover:text-blue-900 transition-colors">
+                    <h3 className="text-xl font-semibold text-ink mb-3 group-hover:text-navy transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                    <p className="text-graphite text-sm mb-4 line-clamp-2">
                       {project.description}
                     </p>
 
                     {/* Meta Info */}
-                    <div className="flex flex-wrap gap-4 text-sm text-gray-500">
+                    <div className="flex flex-wrap gap-4 text-sm text-graphite">
                       <div className="flex items-center gap-1">
                         <Calendar className="w-4 h-4" />
                         <span>{project.year}</span>
@@ -241,7 +241,7 @@ export default function ProjectsPage() {
               aria-label="Закрыть"
               className="absolute top-3 right-3 w-10 h-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center hover:bg-white transition-colors shadow-lg z-20"
             >
-              <X className="w-5 h-5 text-gray-700" />
+              <X className="w-5 h-5 text-ink" />
             </button>
 
             {/* Фото: без обрезки по высоте - пропорции фото 4:3 сохраняются. Нет фото - блок не показываем */}
@@ -281,23 +281,23 @@ export default function ProjectsPage() {
             <div className="p-6 md:p-8 flex flex-col">
               <div className="flex flex-wrap gap-2 mb-4 pr-10">
                 {selectedProject.services.map((service) => (
-                  <span key={service} className="bg-blue-50 text-blue-900 px-3 py-1 rounded-full text-xs font-medium">
+                  <span key={service} className="bg-concrete text-navy px-3 py-1 rounded-full text-xs font-medium">
                     {service}
                   </span>
                 ))}
               </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 leading-tight">
+              <h2 className="text-2xl md:text-3xl font-bold text-ink mb-4 leading-tight">
                 {selectedProject.title}
               </h2>
-              <p className="text-gray-600 leading-relaxed mb-6">{selectedProject.description}</p>
+              <p className="text-graphite leading-relaxed mb-6">{selectedProject.description}</p>
 
-              <h3 className="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                <ListChecks className="w-4 h-4 text-blue-900" />
+              <h3 className="text-sm font-semibold text-ink mb-3 flex items-center gap-2">
+                <ListChecks className="w-4 h-4 text-navy" />
                 Выполненные работы · {selectedProject.year}
               </h3>
               <ul className="space-y-2 mb-8">
                 {selectedProject.works.map((work) => (
-                  <li key={work} className="flex gap-2 text-sm text-gray-700 leading-relaxed">
+                  <li key={work} className="flex gap-2 text-sm text-ink leading-relaxed">
                     <span className="mt-2 w-1.5 h-1.5 rounded-full bg-blue-700 shrink-0" />
                     {work}
                   </li>
@@ -306,7 +306,7 @@ export default function ProjectsPage() {
 
               <Link
                 href="/engineering/contact"
-                className="mt-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-900 text-white rounded-lg hover:bg-blue-800 transition-colors font-medium"
+                className="mt-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-navy text-white rounded-sm hover:bg-[#1d3866] transition-colors font-medium"
               >
                 Обсудить похожий объект
               </Link>
@@ -331,7 +331,7 @@ export default function ProjectsPage() {
 // Заглушка, пока у проекта нет фото
 function NoPhoto() {
   return (
-    <div className="absolute inset-0 bg-[#14284B] flex flex-col items-center justify-center text-blue-200/70 gap-2">
+    <div className="absolute inset-0 bg-navy flex flex-col items-center justify-center text-white/70/70 gap-2">
       <ImageOff className="w-8 h-8" />
       <span className="text-sm">Фото готовится</span>
     </div>

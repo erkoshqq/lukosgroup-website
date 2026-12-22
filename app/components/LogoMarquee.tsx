@@ -61,7 +61,7 @@ export default function LogoMarquee({
                     />
                   </div>
                 ) : (
-                  <span className="text-2xl font-bold text-gray-700 text-center leading-tight">
+                  <span className="text-2xl font-bold text-ink text-center leading-tight">
                     {item.name}
                   </span>
                 )}
