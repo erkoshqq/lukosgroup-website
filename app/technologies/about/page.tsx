@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
-import { Layers, FileCheck, Handshake, Building2, Landmark } from 'lucide-react'
 import DivisionPageHero from '../../components/DivisionPageHero'
 import SectionHeading from '../../components/SectionHeading'
-import Reveal from '../../components/Reveal'
+import RuledList from '../../components/RuledList'
 import TechCTA from '../TechCTA'
 
 export const metadata: Metadata = {
@@ -23,17 +22,14 @@ export const metadata: Metadata = {
 
 const principles = [
   {
-    icon: Layers,
     title: 'Без привязки к производителю',
     text: 'Подбираем оборудование строго по техническим требованиям заказчика и, когда это выгодно, предлагаем альтернативные решения от ведущих мировых брендов.',
   },
   {
-    icon: FileCheck,
     title: 'Участие в закупках',
     text: 'Участвуем в государственных и коммерческих закупках в качестве поставщика: готовим заявку строго по опубликованным требованиям заказчика.',
   },
   {
-    icon: Handshake,
     title: 'Оригинальное оборудование',
     text: 'Закупаем технику у официальных дистрибьюторов производителей: поставляем оригинальное оборудование с гарантией производителя и сопровождаем проект до ввода в эксплуатацию.',
   },
@@ -43,104 +39,53 @@ export default function Page() {
   return (
     <>
       <DivisionPageHero
-        eyebrow="О НАПРАВЛЕНИИ"
         title="Поставляем ИТ-инфраструктуру под задачу заказчика"
-        description="Lukos Technologies - направление группы компаний LUKOS по комплексным поставкам серверного оборудования, систем хранения данных и сетевых решений"
+        description="Lukos Technologies - направление группы компаний LUKOS по комплексным поставкам серверного оборудования, систем хранения данных и сетевых решений."
       />
 
-      {/* История и подход */}
-      <section className="w-full bg-white py-24 md:py-32 px-6">
-        <div className="max-w-[1600px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-            <Reveal>
-              <h2 className="text-3xl md:text-5xl font-semibold text-ink mb-8 leading-tight">
-                Не просто поставка - готовое решение
-              </h2>
-              <div className="space-y-6 text-graphite leading-relaxed">
-                <p className="text-lg">
-                  Lukos Technologies специализируется на комплексных поставках ИТ-инфраструктуры,
-                  включая серверное оборудование, системы хранения данных (СХД) и сетевые решения,
-                  в том числе по итогам государственных и коммерческих закупок.
-                </p>
-                <p className="text-lg">
-                  Мы подбираем и поставляем оборудование в строгом соответствии с техническими
-                  требованиями заказчика, без привязки к конкретным производителям, и можем
-                  предложить альтернативные решения от ведущих мировых брендов.
-                </p>
-                <p className="text-lg">
-                  После поставки монтируем и настраиваем оборудование на месте и вводим его
-                  в эксплуатацию - заказчику не нужно искать отдельных исполнителей.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.2} className="space-y-8">
-              <div className="bg-navy text-white p-8 rounded-sm">
-                <h3 className="text-2xl font-semibold mb-4">Наш подход</h3>
-                <p className="text-white/75 leading-relaxed">
-                  Подобрать именно то оборудование, которое подходит под ТЗ заказчика,
-                  и довести проект до рабочего состояния - с поставкой, монтажом и настройкой.
-                </p>
-              </div>
-
-              <div className="bg-concrete p-8 rounded-sm border border-rule">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-concrete rounded-sm flex items-center justify-center shrink-0">
-                    <Building2 className="w-6 h-6 text-navy" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-ink mb-2">Бизнес</h3>
-                    <p className="text-graphite leading-relaxed">
-                      Коммерческие компании, которым нужна инфраструктура под конкретную задачу:
-                      серверы, хранение данных, сеть, рабочие места.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-concrete p-8 rounded-sm border border-rule">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-concrete rounded-sm flex items-center justify-center shrink-0">
-                    <Landmark className="w-6 h-6 text-navy" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-ink mb-2">Государственный сектор</h3>
-                    <p className="text-graphite leading-relaxed">
-                      Участвуем в объявленных закупках и поставляем оборудование по заключённым договорам.
-                      Есть реализованные проекты и в госсекторе, и в бизнесе.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
+      <section className="w-full bg-white text-ink py-20 md:py-28 px-6">
+        <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-6">
+            <h2 className="text-4xl md:text-5xl font-semibold leading-[1.05]">Поставка, монтаж и настройка у одного исполнителя</h2>
+            <div className="mt-8 space-y-5 text-lg text-graphite leading-relaxed max-w-[40rem]">
+              <p>
+                Поставляем серверы, системы хранения данных и сетевое оборудование, в том числе по итогам
+                государственных и коммерческих закупок.
+              </p>
+              <p>
+                Подбираем технику строго по техническим требованиям заказчика, без привязки к одному
+                производителю. Если аналог другого бренда подходит по ТЗ и выгоднее, предлагаем его заранее.
+              </p>
+              <p>
+                После поставки монтируем и настраиваем оборудование на месте и вводим его в эксплуатацию:
+                отдельных исполнителей искать не нужно.
+              </p>
+            </div>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <h2 className="text-3xl font-semibold">С кем работаем</h2>
+            <div className="mt-6">
+              <RuledList
+                items={[
+                  {
+                    title: 'Бизнес',
+                    text: 'Компании, которым нужна инфраструктура под конкретную задачу: серверы, хранение данных, сеть, рабочие места.',
+                  },
+                  {
+                    title: 'Государственный сектор',
+                    text: 'Участвуем в объявленных закупках как поставщик и поставляем оборудование по заключённым договорам.',
+                  },
+                ]}
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Принципы */}
-      <section className="w-full bg-concrete py-24 md:py-32 px-6">
-        <div className="max-w-[1600px] mx-auto">
-          <SectionHeading
-            eyebrow="ПРИНЦИПЫ РАБОТЫ"
-            title="Как мы строим работу с заказчиком"
-            description="Три принципа, на которых держатся наши поставки"
-          />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {principles.map((p, i) => {
-              const Icon = p.icon
-              return (
-                <Reveal key={p.title} delay={i * 0.1}>
-                  <div className="h-full bg-white p-8 rounded-sm shadow-sm transition-all duration-300">
-                    <div className="w-14 h-14 bg-concrete rounded-sm flex items-center justify-center mb-6">
-                      <Icon className="w-7 h-7 text-navy" />
-                    </div>
-                    <h3 className="text-xl font-semibold text-ink mb-4">{p.title}</h3>
-                    <p className="text-graphite leading-relaxed">{p.text}</p>
-                  </div>
-                </Reveal>
-              )
-            })}
-          </div>
+      <section className="w-full bg-concrete text-ink py-20 md:py-28 px-6">
+        <div className="max-w-[1400px] mx-auto">
+          <SectionHeading title="Как мы строим работу с заказчиком" />
+          <RuledList items={principles} />
         </div>
       </section>
 
