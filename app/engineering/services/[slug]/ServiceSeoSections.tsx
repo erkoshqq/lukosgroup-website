@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FileCheck, ChevronDown, ArrowRight, Scale } from "lucide-react";
+import { ChevronDown, Scale } from "lucide-react";
 import type { ServiceSeoContent } from "../seoContent";
 import { services } from "../data";
 
@@ -52,16 +52,11 @@ export function ServiceMandatory({ content }: { content: ServiceSeoContent }) {
   return (
     <div>
       <H2>{m.title}</H2>
-      <ol className="grid md:grid-cols-2 gap-3">
-        {m.items.map((item, i) => (
-          <li key={item} className="flex items-start gap-4 p-4 bg-white rounded-sm border border-rule">
-            <span className="w-7 h-7 shrink-0 rounded-full bg-navy text-white text-sm font-semibold flex items-center justify-center">
-              {i + 1}
-            </span>
-            <span className="text-ink leading-relaxed">{item}</span>
-          </li>
+      <ul className="grid md:grid-cols-2 gap-x-10 border-t border-rule">
+        {m.items.map((item) => (
+          <li key={item} className="py-4 border-b border-rule leading-relaxed">{item}</li>
         ))}
-      </ol>
+      </ul>
       <p className="text-sm text-graphite mt-4 flex items-start gap-2">
         <Scale className="w-4 h-4 mt-0.5 shrink-0" />
         <span>
@@ -84,14 +79,11 @@ export function ServiceDeliverables({ content }: { content: ServiceSeoContent })
         <Bullets items={content.deliverables.items} />
       </div>
       {content.accepters && (
-      <div className="p-6 md:p-8 bg-navy text-white rounded-sm self-start">
-        <h2 className="text-2xl font-semibold mb-6">Кто принимает наше заключение</h2>
-        <ul className="space-y-3">
+      <div>
+        <H2>Кто принимает наше заключение</H2>
+        <ul className="border-t border-rule">
           {content.accepters.map((a) => (
-            <li key={a} className="flex items-start gap-3">
-              <FileCheck className="w-5 h-5 text-white/60 mt-0.5 shrink-0" />
-              <span className="text-blue-50">{a}</span>
-            </li>
+            <li key={a} className="py-3 border-b border-rule">{a}</li>
           ))}
         </ul>
       </div>
@@ -105,23 +97,22 @@ export function ServicePricing({ content }: { content: ServiceSeoContent }) {
     <div>
       <H2>Из чего складывается стоимость</H2>
       <div className="grid md:grid-cols-2 gap-6">
-        <div className="p-6 bg-white rounded-sm border border-rule">
+        <div className="border-t-2 border-ink pt-5">
           <h3 className="font-semibold text-ink mb-4 text-lg">Что влияет на цену</h3>
           <Bullets items={content.pricing.factors} />
         </div>
-        <div className="p-6 bg-white rounded-sm border border-rule">
+        <div className="border-t-2 border-ink pt-5">
           <h3 className="font-semibold text-ink mb-4 text-lg">Что подготовить для расчёта</h3>
           <Bullets items={content.pricing.prepare} />
         </div>
       </div>
-      <div className="mt-6 p-6 bg-concrete rounded-sm border-l-4 border-navy flex flex-col md:flex-row md:items-center gap-4 justify-between">
+      <div className="mt-8 p-6 md:p-8 bg-concrete flex flex-col md:flex-row md:items-center gap-4 justify-between">
         <p className="text-ink leading-relaxed">{content.pricing.note}</p>
         <Link
           href="/engineering/contact"
           className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-navy text-white rounded-sm hover:bg-[#1d3866] transition-colors whitespace-nowrap"
         >
           Рассчитать стоимость
-          <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
     </div>
@@ -142,9 +133,8 @@ export function ServicePerformer({ content }: { content: ServiceSeoContent }) {
       <div>
         <H2>Где работаем</H2>
         <p className="text-ink leading-relaxed">{content.geography}</p>
-        <Link href="/engineering/projects" className="inline-flex items-center gap-2 mt-4 text-navy font-medium hover:underline">
+        <Link href="/engineering/projects" className="inline-block mt-4 font-medium underline underline-offset-[6px] decoration-1 hover:decoration-2">
           Карта объектов и проекты
-          <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
     </div>
@@ -155,14 +145,14 @@ export function ServiceFaq({ content }: { content: ServiceSeoContent }) {
   return (
     <div>
       <H2>Частые вопросы</H2>
-      <div className="space-y-3">
+      <div>
         {content.faq.map((item) => (
-          <details key={item.q} className="group bg-white rounded-sm border border-rule open:shadow-sm">
-            <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 font-medium text-ink">
+          <details key={item.q} className="group border-b border-rule first:border-t">
+            <summary className="flex items-center justify-between gap-4 cursor-pointer list-none py-5 font-medium text-ink">
               <h3 className="text-lg">{item.q}</h3>
               <ChevronDown className="w-5 h-5 text-graphite shrink-0 transition-transform group-open:rotate-180" />
             </summary>
-            <p className="px-5 pb-5 -mt-1 text-ink leading-relaxed">{item.a}</p>
+            <p className="pb-5 -mt-1 text-graphite leading-relaxed max-w-[44rem]">{item.a}</p>
           </details>
         ))}
       </div>
@@ -178,22 +168,16 @@ export function ServiceRelated({ content }: { content: ServiceSeoContent }) {
   return (
     <div>
       <H2>Связанные услуги</H2>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {items.map((s) => {
-          const Icon = s.icon;
-          return (
-            <Link
-              key={s.id}
-              href={`/engineering/services/${s.id}`}
-              className="group p-5 bg-white rounded-sm border border-rule hover:border-navy transition-colors"
-            >
-              <Icon className="w-6 h-6 text-navy mb-3" />
-              <p className="font-semibold text-ink mb-1">{s.title}</p>
-              <p className="text-sm text-graphite line-clamp-2">{s.shortDesc}</p>
+      <ul className="border-t border-rule">
+        {items.map((s) => (
+          <li key={s.id} className="border-b border-rule">
+            <Link href={`/engineering/services/${s.id}`} className="group grid sm:grid-cols-[minmax(0,16rem)_1fr] gap-x-10 gap-y-1 py-4">
+              <span className="font-semibold group-hover:underline underline-offset-4">{s.title}</span>
+              <span className="text-graphite">{s.shortDesc}</span>
             </Link>
-          );
-        })}
-      </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
