@@ -182,3 +182,9 @@ DONE 2026-12-14: block rebuilt as cards from app/components/permitDocuments.ts (
 - Engineering contact page now on the same template as Technologies/Maintenance (app/engineering/contact/page.tsx, ContactForm with service/object/city). Social proof block and «Быстрый ответ» removed (response time in hero). CTAConsultation hidden on /engineering/contact (was a duplicate form) (2026-12-17).
 - (2026-12-17) New accreditation scan KZ37VWC00275894 added: public/certificates/accreditation-2026.jpg, valid 07.04.2026-07.04.2028, issuer Комитет по делам строительства и ЖКХ МПС РК.
 - (2026-12-17) Projects page order = PROJECT_ORDER in projectsData.ts (first 6 set by user: незавершённое, искусственные сооружения, производственное здание 2024, эстакада 2024, АМС, здание общественного назначения; rest by photo quality). New projects must be added there.
+
+## Redesign (branch eng-home-redesign, NOT on prod until user decides) - 2026-12-23
+- Tokens in app/globals.css @theme: concrete #ECEEEC, ink #15191D, graphite #5A636B, rule #CDD2D4, navy #14284B; fonts Fira Sans + Fira Sans Condensed (h1/h2) via @fontsource in app/layout.tsx.
+- Removed: caps eyebrows, icon-card grids, gradients/grid overlays, scroll fade-ins (MotionSettings reducedMotion + stripped whileInView), 3D instruments carousel, marquees, line-art hero visuals, fake vibration chart, Configurator on Tech home, «Наши принципы».
+- Shared: DivisionPageHero (solid navy), DivisionCTA (concrete, used by Engineering CTAConsultation too), SectionHeading (left, no eyebrow), RuledList, ProcessTimeline (numbered steps), LogoGrid, InstrumentsGrid, instrumentsData.ts.
+- Engineering home centre piece: scale of 4 technical-condition categories (wording to be confirmed by engineers).

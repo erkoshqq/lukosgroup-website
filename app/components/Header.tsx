@@ -148,7 +148,7 @@ export default function Header({ brand }: { brand: BrandKey }) {
                 <div key={item.href}>
                   <button
                     onClick={() => setOpenMobileDropdown((v) => (v === item.href ? null : item.href))}
-                    className="flex items-center justify-between w-full text-blue-300 text-sm uppercase tracking-widest mb-2"
+                    className="flex items-center justify-between w-full text-blue-300 text-sm mb-2"
                   >
                     {item.title}
                     <ChevronDown
@@ -179,7 +179,7 @@ export default function Header({ brand }: { brand: BrandKey }) {
             )}
 
             <div className="mt-6 pt-6 border-t border-white/10">
-              <p className="text-blue-300 text-sm uppercase tracking-widest mb-2">Позвонить</p>
+              <p className="text-blue-300 text-sm mb-2">Позвонить</p>
               <div className="-mx-3">
                 <PhoneList brand={brand} onPick={() => setMenuOpen(false)} />
               </div>

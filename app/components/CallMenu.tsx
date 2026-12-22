@@ -96,7 +96,7 @@ export default function CallMenu({ brand, compact = false }: { brand: BrandKey |
           {brand === "group" ? (
             GROUP_SECTIONS.map((sec) => (
               <div key={sec.brand} className="not-first:mt-2 not-first:pt-2 not-first:border-t not-first:border-white/10">
-                <p className="px-3 pt-1 pb-1 text-xs uppercase tracking-widest text-blue-300">{sec.title}</p>
+                <p className="px-3 pt-1 pb-1 text-xs text-blue-300">{sec.title}</p>
                 <PhoneList brand={sec.brand} onPick={() => setOpen(false)} />
               </div>
             ))

@@ -63,7 +63,7 @@ export default function CertificatesSlider() {
 
                     {/* Реквизиты */}
                     <div className="min-w-0 flex flex-col">
-                      <span className="self-start text-[11px] uppercase tracking-wider font-semibold text-navy bg-concrete rounded px-2 py-0.5 mb-2">
+                      <span className="self-start text-sm text-graphite mb-1">
                         {doc.kind}
                       </span>
                       <h3 className="font-semibold text-ink leading-snug mb-1">{doc.title}</h3>
