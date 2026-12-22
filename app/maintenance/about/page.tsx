@@ -1,9 +1,6 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { Building2, Search, Cpu } from 'lucide-react'
 import DivisionPageHero from '../../components/DivisionPageHero'
-import SectionHeading from '../../components/SectionHeading'
-import Reveal from '../../components/Reveal'
+import RuledList from '../../components/RuledList'
 import MaintCTA from '../MaintCTA'
 import { industries } from '../data'
 
@@ -25,13 +22,11 @@ export const metadata: Metadata = {
 
 const groupLinks = [
   {
-    icon: Search,
     title: 'Lukos Engineering',
     text: 'Техническое обследование зданий и дефектоскопия: более 7 лет опыта в инженерной диагностике.',
     href: '/engineering',
   },
   {
-    icon: Cpu,
     title: 'Lukos Technologies',
     text: 'Поставка серверного и ИТ-оборудования для бизнеса и государственного сектора.',
     href: '/technologies',
@@ -42,123 +37,56 @@ export default function Page() {
   return (
     <>
       <DivisionPageHero
-        eyebrow="О НАПРАВЛЕНИИ"
-        title="Сервис, на который можно опереться"
-        description="Lukos Maintenance - направление группы компаний LUKOS по обслуживанию и ремонту динамического оборудования на производстве"
+        title="Бригада на вашем производстве"
+        description="Lukos Maintenance - направление группы компаний LUKOS по обслуживанию и ремонту динамического оборудования на действующих предприятиях."
       />
 
-      {/* О направлении */}
-      <section className="w-full bg-white py-24 md:py-32 px-6">
-        <div className="max-w-[1600px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-            <Reveal>
-              <h2 className="text-3xl md:text-5xl font-semibold text-ink mb-8 leading-tight">
-                Бригада на вашем объекте
-              </h2>
-              <div className="space-y-6 text-graphite leading-relaxed">
-                <p className="text-lg">
-                  Мы обслуживаем и ремонтируем динамическое оборудование на производственных
-                  предприятиях: приводы, редукторы, насосы, конвейеры, линии упаковки.
-                  Собственная бригада работает на объекте заказчика по заявкам.
-                </p>
-                <p className="text-lg">
-                  Работаем в системах учёта заказчика и по его стандартам безопасности:
-                  без лишней бюрократии и без необходимости перестраивать ваши процессы.
-                </p>
-                <p className="text-lg">
-                  Механика, электрика, сварка, запчасти и диагностика выполняются одной командой:
-                  не нужно координировать нескольких подрядчиков.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.2} className="space-y-8">
-              <div className="bg-navy text-white p-8 rounded-sm">
-                <p className="text-white/60 text-sm mb-3">Опыт</p>
-                <h3 className="text-2xl font-semibold mb-4">Действующее производство</h3>
-                <p className="text-white/75 leading-relaxed">
-                  Есть опыт обслуживания действующего пищевого производства, где жёсткие
-                  требования к безопасности и учёту работ. Работаем по заявкам, учитываем
-                  работы в SAP заказчика и соблюдаем правила охраны труда и промышленной безопасности.
-                </p>
-              </div>
-
-              <div className="bg-concrete p-8 rounded-sm border border-rule">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-concrete rounded-sm flex items-center justify-center shrink-0">
-                    <Building2 className="w-6 h-6 text-navy" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-ink mb-2">Группа компаний LUKOS</h3>
-                    <p className="text-graphite leading-relaxed">
-                      Опираемся на ресурсы и опыт группы: техническое обследование и
-                      дефектоскопия с 7-летней историей, инжиниринг и поставки оборудования.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
+      <section className="w-full bg-white text-ink py-20 md:py-28 px-6">
+        <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-6">
+            <h2 className="text-4xl md:text-5xl font-semibold leading-[1.05]">Одна команда вместо нескольких подрядчиков</h2>
+            <div className="mt-8 space-y-5 text-lg text-graphite leading-relaxed max-w-[40rem]">
+              <p>
+                Обслуживаем и ремонтируем приводы, редукторы, насосы, конвейеры и линии упаковки. Собственная
+                бригада работает на объекте заказчика по заявкам.
+              </p>
+              <p>
+                Работаем в системах учёта заказчика и по его стандартам безопасности, поэтому вам не нужно
+                перестраивать свои процессы.
+              </p>
+              <p>Механику, электрику, сварку, запчасти и диагностику делает одна команда.</p>
+            </div>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <h2 className="text-3xl font-semibold">Опыт</h2>
+            <p className="mt-5 text-lg leading-relaxed">
+              Обслуживаем действующее пищевое производство с жёсткими требованиями к безопасности и учёту
+              работ: работаем по заявкам, ведём учёт в SAP заказчика, соблюдаем правила охраны труда и
+              промышленной безопасности.
+            </p>
+            <p className="mt-5 text-graphite leading-relaxed">
+              Опираемся на ресурсы группы LUKOS: техническое обследование и дефектоскопию с 7-летней историей
+              и поставки оборудования.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Отрасли */}
-      <section className="w-full bg-concrete py-24 md:py-32 px-6">
-        <div className="max-w-[1600px] mx-auto">
-          <SectionHeading
-            eyebrow="ОТРАСЛИ"
-            title="С чем готовы работать"
-            description="Предприятия, на которых есть динамическое оборудование: приводы, редукторы, насосы и конвейеры"
-          />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {industries.map((ind, i) => {
-              const Icon = ind.icon
-              return (
-                <Reveal key={ind.title} delay={i * 0.1}>
-                  <div
-                    className={`h-full p-8 rounded-sm ${
-                      ind.highlight ? 'bg-white shadow-sm border-l-4 border-l-blue-900' : 'bg-white shadow-sm'
-                    }`}
-                  >
-                    <div className="w-14 h-14 bg-concrete rounded-sm flex items-center justify-center mb-6">
-                      <Icon className="w-7 h-7 text-navy" />
-                    </div>
-                    <h3 className="text-xl font-semibold text-ink mb-3">{ind.title}</h3>
-                    <p className="text-graphite leading-relaxed">{ind.text}</p>
-                  </div>
-                </Reveal>
-              )
-            })}
+      <section className="w-full bg-concrete text-ink py-20 md:py-28 px-6">
+        <div className="max-w-[1400px] mx-auto grid lg:grid-cols-2 gap-16">
+          <div>
+            <h2 className="text-4xl font-semibold leading-[1.05]">Отрасли</h2>
+            <p className="mt-4 text-graphite">Предприятия с приводами, редукторами, насосами и конвейерами.</p>
+            <div className="mt-8">
+              <RuledList items={industries.map((i) => ({ title: i.title, text: i.text }))} />
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Группа */}
-      <section className="w-full bg-white py-24 md:py-32 px-6">
-        <div className="max-w-[1600px] mx-auto">
-          <SectionHeading
-            eyebrow="ГРУППА LUKOS"
-            title="Другие направления группы"
-            description="Одна команда: инжиниринг, технологии и промышленный сервис"
-          />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[1100px] mx-auto">
-            {groupLinks.map((g, i) => {
-              const Icon = g.icon
-              return (
-                <Reveal key={g.title} delay={i * 0.1}>
-                  <Link
-                    href={g.href}
-                    className="block h-full bg-concrete p-8 rounded-sm border border-rule transition-all duration-300"
-                  >
-                    <div className="w-14 h-14 bg-concrete rounded-sm flex items-center justify-center mb-6">
-                      <Icon className="w-7 h-7 text-navy" />
-                    </div>
-                    <h3 className="text-xl font-semibold text-ink mb-3">{g.title}</h3>
-                    <p className="text-graphite leading-relaxed">{g.text}</p>
-                  </Link>
-                </Reveal>
-              )
-            })}
+          <div>
+            <h2 className="text-4xl font-semibold leading-[1.05]">Другие направления группы</h2>
+            <p className="mt-4 text-graphite">Инжиниринг, технологии и промышленный сервис.</p>
+            <div className="mt-8">
+              <RuledList items={groupLinks} />
+            </div>
           </div>
         </div>
       </section>
