@@ -24,9 +24,6 @@ export default function CertificatesSlider() {
             transition={{ duration: 0.6 }}
             className="mb-10"
           >
-            <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">
-              Разрешительная документация
-            </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-900 mb-3">
               Лицензии и аккредитации
             </h2>
