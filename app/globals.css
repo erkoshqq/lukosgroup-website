@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+/* Дизайн-токены сайта. Палитра: бетон, графит, тёмно-синий бренда.
+   Шрифты: Fira Sans (текст) и Fira Sans Condensed (заголовки, цифры). */
+@theme {
+  --font-sans: "Fira Sans", system-ui, sans-serif;
+  --font-cond: "Fira Sans Condensed", "Fira Sans", sans-serif;
+  --color-concrete: #ECEEEC;
+  --color-ink: #15191D;
+  --color-graphite: #5A636B;
+  --color-rule: #CDD2D4;
+  --color-navy: #14284B;
+}
+
+/* Заголовки страниц и секций - узкое начертание */
+h1, h2 {
+  font-family: var(--font-cond);
+  letter-spacing: -0.005em;
+}
+
 /* Временно */
 body {
   background: #ffffff;

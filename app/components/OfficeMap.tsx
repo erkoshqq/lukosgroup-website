@@ -16,7 +16,7 @@ export default function OfficeMap({ subtitle }: { subtitle: string }) {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="relative h-96 bg-gray-200 rounded-2xl overflow-hidden shadow-xl">
+          <div className="relative h-96 bg-gray-200 rounded-sm overflow-hidden shadow-xl">
             <iframe
               src={MAP_SRC}
               title={`Карта: ${contactInfo.address.label}`}

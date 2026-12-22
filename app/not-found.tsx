@@ -40,9 +40,9 @@ export default function NotFound() {
               <Link
                 key={d.href}
                 href={d.href}
-                className="block bg-gray-50 p-8 rounded-2xl border border-gray-200 hover:shadow-xl transition-all duration-300"
+                className="block bg-gray-50 p-8 rounded-sm border border-gray-200 hover:shadow-xl transition-all duration-300"
               >
-                <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+                <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6">
                   <Icon className="w-7 h-7 text-blue-900" />
                 </div>
                 <h2 className="text-xl font-semibold text-gray-900 mb-2">{d.name}</h2>

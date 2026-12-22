@@ -44,7 +44,7 @@ export default function CertificatesSlider() {
                 >
                   <Card
                     {...(hasScan ? { onClick: () => setOpen({ doc, page: 0 }), type: "button" as const } : {})}
-                    className={`group w-full h-full text-left flex gap-4 p-4 rounded-xl border border-gray-200 bg-gray-50 transition-all ${hasScan ? "hover:border-blue-900 hover:shadow-lg cursor-pointer" : ""}`}
+                    className={`group w-full h-full text-left flex gap-4 p-4 rounded-sm border border-gray-200 bg-gray-50 transition-all ${hasScan ? "hover:border-blue-900 hover:shadow-lg cursor-pointer" : ""}`}
                   >
                     {/* Превью скана */}
                     <div className="relative w-24 sm:w-28 shrink-0 aspect-[1/1.414] rounded-md overflow-hidden bg-white border border-gray-200">

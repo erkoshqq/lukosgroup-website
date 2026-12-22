@@ -51,7 +51,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         title={brand.name}
         description={brand.text}
         visual={
-          <div className="ml-auto w-80 h-40 bg-white rounded-2xl shadow-2xl flex items-center justify-center p-8">
+          <div className="ml-auto w-80 h-40 bg-white rounded-sm shadow-2xl flex items-center justify-center p-8">
             <BrandLogo name={brand.name} logo={logo} align="center" className="h-full w-full" fallbackClassName="text-4xl font-bold text-blue-900 text-center" />
           </div>
         }
@@ -71,9 +71,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
               {cats.length === 0 && brand.products && (
                 <>
-                  <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">
-                    ПРОДУКЦИЯ
-                  </p>
+                  <p className="text-xs md:text-sm text-gray-500 mb-4">Продукция</p>
                   <ul className="flex flex-wrap gap-3">
                     {brand.products.map((p) => (
                       <li key={p} className="text-sm text-blue-900 bg-blue-100 rounded-lg px-4 py-2">
@@ -86,9 +84,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
               {cats.length > 0 && (
                 <>
-                  <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">
-                    КАТЕГОРИИ ОБОРУДОВАНИЯ
-                  </p>
+                  <p className="text-xs md:text-sm text-gray-500 mb-4">Категории оборудования</p>
                   <div className="flex flex-wrap gap-3">
                     {cats.map((c) => (
                       <Link
@@ -115,7 +111,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               <Link
                 key={b.slug}
                 href={`/technologies/brands/${b.slug}`}
-                className="flex items-center justify-center text-center p-6 bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 text-lg font-bold text-gray-700"
+                className="flex items-center justify-center text-center p-6 bg-white rounded-sm shadow-sm hover:shadow-xl transition-all duration-300 text-lg font-bold text-gray-700"
               >
                 {b.name}
               </Link>

@@ -32,7 +32,7 @@ const extraFields = [
 ]
 
 const iconBox = 'w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center shrink-0'
-const row = 'flex items-start gap-4 p-6 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors'
+const row = 'flex items-start gap-4 p-6 bg-gray-50 rounded-sm hover:bg-gray-100 transition-colors'
 
 export default function Page() {
   return (
@@ -103,7 +103,7 @@ export default function Page() {
                 </div>
               </div>
 
-              <div className="relative h-64 rounded-2xl overflow-hidden shadow-xl">
+              <div className="relative h-64 rounded-sm overflow-hidden shadow-xl">
                 <Image src="/images/office.png" alt="Офис LUKOS GROUP в Караганде" fill className="object-cover" />
                 <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
                 <div className="absolute bottom-6 left-6 text-white">
@@ -113,7 +113,7 @@ export default function Page() {
             </Reveal>
 
             <Reveal delay={0.2}>
-              <div className="bg-gray-50 rounded-2xl p-8 shadow-sm">
+              <div className="bg-gray-50 rounded-sm p-8 shadow-sm">
                 <h2 className="text-2xl font-semibold text-gray-900 mb-6">Отправить заявку</h2>
                 <ContactForm
                   division="Lukos Maintenance"

@@ -12,7 +12,7 @@ export function ServiceFacts({ content }: { content: ServiceSeoContent }) {
       {content.facts.map((f, i) => {
         const Icon = factIcons[i % factIcons.length];
         return (
-          <div key={f.label} className="rounded-xl p-4 md:p-5 border border-white/20 bg-white/5 backdrop-blur-sm">
+          <div key={f.label} className="rounded-sm p-4 md:p-5 border border-white/20 bg-white/5 backdrop-blur-sm">
             <Icon className="w-5 h-5 text-blue-300 mb-3" />
             <p className="text-xs uppercase tracking-wider text-blue-200 mb-1">{f.label}</p>
             <p className="text-lg sm:text-xl md:text-2xl font-bold text-white break-words">{f.value}</p>
@@ -89,7 +89,7 @@ export function ServiceDeliverables({ content }: { content: ServiceSeoContent })
         <Bullets items={content.deliverables.items} />
       </div>
       {content.accepters && (
-      <div className="p-6 md:p-8 bg-blue-900 text-white rounded-2xl self-start">
+      <div className="p-6 md:p-8 bg-blue-900 text-white rounded-sm self-start">
         <h2 className="text-2xl font-semibold mb-6">Кто принимает наше заключение</h2>
         <ul className="space-y-3">
           {content.accepters.map((a) => (
@@ -110,16 +110,16 @@ export function ServicePricing({ content }: { content: ServiceSeoContent }) {
     <div>
       <H2>Из чего складывается стоимость</H2>
       <div className="grid md:grid-cols-2 gap-6">
-        <div className="p-6 bg-white rounded-xl border border-gray-200">
+        <div className="p-6 bg-white rounded-sm border border-gray-200">
           <h3 className="font-semibold text-gray-900 mb-4 text-lg">Что влияет на цену</h3>
           <Bullets items={content.pricing.factors} />
         </div>
-        <div className="p-6 bg-white rounded-xl border border-gray-200">
+        <div className="p-6 bg-white rounded-sm border border-gray-200">
           <h3 className="font-semibold text-gray-900 mb-4 text-lg">Что подготовить для расчёта</h3>
           <Bullets items={content.pricing.prepare} />
         </div>
       </div>
-      <div className="mt-6 p-6 bg-blue-50 rounded-xl border-l-4 border-blue-900 flex flex-col md:flex-row md:items-center gap-4 justify-between">
+      <div className="mt-6 p-6 bg-blue-50 rounded-sm border-l-4 border-blue-900 flex flex-col md:flex-row md:items-center gap-4 justify-between">
         <p className="text-gray-700 leading-relaxed">{content.pricing.note}</p>
         <Link
           href="/engineering/contact"
@@ -162,7 +162,7 @@ export function ServiceFaq({ content }: { content: ServiceSeoContent }) {
       <H2>Частые вопросы</H2>
       <div className="space-y-3">
         {content.faq.map((item) => (
-          <details key={item.q} className="group bg-white rounded-xl border border-gray-200 open:shadow-sm">
+          <details key={item.q} className="group bg-white rounded-sm border border-gray-200 open:shadow-sm">
             <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 font-medium text-gray-900">
               <h3 className="text-lg">{item.q}</h3>
               <ChevronDown className="w-5 h-5 text-gray-500 shrink-0 transition-transform group-open:rotate-180" />
@@ -190,7 +190,7 @@ export function ServiceRelated({ content }: { content: ServiceSeoContent }) {
             <Link
               key={s.id}
               href={`/engineering/services/${s.id}`}
-              className="group p-5 bg-white rounded-xl border border-gray-200 hover:border-blue-900 transition-colors"
+              className="group p-5 bg-white rounded-sm border border-gray-200 hover:border-blue-900 transition-colors"
             >
               <Icon className="w-6 h-6 text-blue-900 mb-3" />
               <p className="font-semibold text-gray-900 mb-1">{s.title}</p>

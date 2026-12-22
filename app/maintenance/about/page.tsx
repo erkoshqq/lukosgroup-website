@@ -52,7 +52,6 @@ export default function Page() {
         <div className="max-w-[1600px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <Reveal>
-              <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-6">ЧЕМ МЫ ЗАНИМАЕМСЯ</p>
               <h2 className="text-3xl md:text-5xl font-semibold text-gray-900 mb-8 leading-tight">
                 Бригада на вашем объекте
               </h2>
@@ -74,8 +73,8 @@ export default function Page() {
             </Reveal>
 
             <Reveal delay={0.2} className="space-y-8">
-              <div className="bg-blue-900 text-white p-8 rounded-2xl">
-                <p className="text-blue-300 text-sm tracking-[0.2em] uppercase mb-3">ОПЫТ</p>
+              <div className="bg-blue-900 text-white p-8 rounded-sm">
+                <p className="text-blue-300 text-sm mb-3">Опыт</p>
                 <h3 className="text-2xl font-semibold mb-4">Действующее производство</h3>
                 <p className="text-blue-100 leading-relaxed">
                   Есть опыт обслуживания действующего пищевого производства, где жёсткие
@@ -84,9 +83,9 @@ export default function Page() {
                 </p>
               </div>
 
-              <div className="bg-gray-50 p-8 rounded-2xl border border-gray-200">
+              <div className="bg-gray-50 p-8 rounded-sm border border-gray-200">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 bg-blue-100 rounded-sm flex items-center justify-center shrink-0">
                     <Building2 className="w-6 h-6 text-blue-900" />
                   </div>
                   <div>
@@ -117,11 +116,11 @@ export default function Page() {
               return (
                 <Reveal key={ind.title} delay={i * 0.1}>
                   <div
-                    className={`h-full p-8 rounded-2xl ${
+                    className={`h-full p-8 rounded-sm ${
                       ind.highlight ? 'bg-white shadow-sm border-l-4 border-l-blue-900' : 'bg-white shadow-sm'
                     }`}
                   >
-                    <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+                    <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6">
                       <Icon className="w-7 h-7 text-blue-900" />
                     </div>
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">{ind.title}</h3>
@@ -149,9 +148,9 @@ export default function Page() {
                 <Reveal key={g.title} delay={i * 0.1}>
                   <Link
                     href={g.href}
-                    className="block h-full bg-gray-50 p-8 rounded-2xl border border-gray-200 hover:shadow-xl transition-all duration-300"
+                    className="block h-full bg-gray-50 p-8 rounded-sm border border-gray-200 hover:shadow-xl transition-all duration-300"
                   >
-                    <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+                    <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6">
                       <Icon className="w-7 h-7 text-blue-900" />
                     </div>
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">{g.title}</h3>

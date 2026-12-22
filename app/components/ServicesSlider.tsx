@@ -69,9 +69,6 @@ export default function ServicesGrid() {
           transition={{ duration: 0.6 }}
           className="mb-20 text-center"
         >
-          <p className="text-sm text-blue-400 tracking-[0.3em] uppercase mb-4">
-            НАШИ УСЛУГИ
-          </p>
           <h2 className="text-4xl md:text-6xl font-bold text-white mb-6">
             Полный цикл <br />технических решений
           </h2>
@@ -94,7 +91,7 @@ export default function ServicesGrid() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 whileHover={{ y: -8, transition: { duration: 0.2 } }}
-                className="group relative bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 overflow-hidden border border-gray-700 hover:border-blue-500 transition-all duration-300"
+                className="group relative bg-gradient-to-br from-gray-800 to-gray-900 rounded-sm p-8 overflow-hidden border border-gray-700 hover:border-blue-500 transition-all duration-300"
               >
                 {/* Gradient Overlay on Hover */}
                 <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
@@ -105,7 +102,7 @@ export default function ServicesGrid() {
                 </div>
 
                 {/* Icon */}
-                <div className={`relative w-14 h-14 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                <div className={`relative w-14 h-14 rounded-sm bg-gradient-to-br ${service.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
                   <Icon className="w-7 h-7 text-white" />
                 </div>
 

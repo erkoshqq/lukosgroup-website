@@ -64,9 +64,6 @@ export default function ProjectsPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <p className="text-blue-300 text-sm tracking-[0.2em] uppercase mb-6">
-              НАШИ ПРОЕКТЫ
-            </p>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight max-w-[1100px]">
               Реализованные проекты
             </h1>
@@ -77,19 +74,19 @@ export default function ProjectsPage() {
 
             {/* Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-[1100px]">
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+              <div className="bg-white/10 backdrop-blur-sm rounded-sm p-6 border border-white/20">
                 <p className="text-3xl font-bold text-white mb-2">3500+</p>
                 <p className="text-sm text-gray-300">завершённых проектов</p>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+              <div className="bg-white/10 backdrop-blur-sm rounded-sm p-6 border border-white/20">
                 <p className="text-3xl font-bold text-white mb-2">12.3М</p>
                 <p className="text-sm text-gray-300">м² обследовано</p>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+              <div className="bg-white/10 backdrop-blur-sm rounded-sm p-6 border border-white/20">
                 <p className="text-3xl font-bold text-white mb-2">7</p>
                 <p className="text-sm text-gray-300">лет опыта</p>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+              <div className="bg-white/10 backdrop-blur-sm rounded-sm p-6 border border-white/20">
                 <p className="text-3xl font-bold text-white mb-2">100%</p>
                 <p className="text-sm text-gray-300">выполненных работ</p>
               </div>
@@ -163,7 +160,7 @@ export default function ProjectsPage() {
                     setSelectedProject(project);
                     setActiveImage(project.images[0] ?? null);
                   }}
-                  className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer"
+                  className="group bg-white rounded-sm overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer"
                 >
                   {/* Image */}
                   <div className="relative aspect-[16/10] overflow-hidden">
@@ -237,7 +234,7 @@ export default function ProjectsPage() {
             animate={{ opacity: 1, scale: 1 }}
             onClick={(e) => e.stopPropagation()}
             data-lenis-prevent
-            className={`relative bg-white rounded-2xl w-full max-h-[92vh] overflow-y-auto overscroll-contain grid ${gallery.length ? "max-w-[1200px] lg:grid-cols-[1.15fr_1fr]" : "max-w-[640px]"}`}
+            className={`relative bg-white rounded-sm w-full max-h-[92vh] overflow-y-auto overscroll-contain grid ${gallery.length ? "max-w-[1200px] lg:grid-cols-[1.15fr_1fr]" : "max-w-[640px]"}`}
           >
             <button
               onClick={closeProject}
@@ -334,7 +331,7 @@ export default function ProjectsPage() {
 // Заглушка, пока у проекта нет фото
 function NoPhoto() {
   return (
-    <div className="absolute inset-0 bg-linear-to-br from-blue-900 via-blue-800 to-gray-900 flex flex-col items-center justify-center text-blue-200/70 gap-2">
+    <div className="absolute inset-0 bg-[#14284B] flex flex-col items-center justify-center text-blue-200/70 gap-2">
       <ImageOff className="w-8 h-8" />
       <span className="text-sm">Фото готовится</span>
     </div>

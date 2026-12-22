@@ -48,14 +48,6 @@ export default function AboutPageHero() {
         {/* Content */}
         <div className="relative z-20 max-w-[1600px] mx-auto px-6 py-32">
           <div className="max-w-[1100px]">
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-blue-400 text-sm tracking-[0.2em] uppercase mb-6"
-            >
-              О КОМПАНИИ
-            </motion.p>
 
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
@@ -83,7 +75,7 @@ export default function AboutPageHero() {
               transition={{ duration: 0.6, delay: 0.6 }}
               className="grid grid-cols-2 md:grid-cols-4 gap-6"
             >
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+              <div className="bg-white/10 backdrop-blur-sm rounded-sm p-6 border border-white/20">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
                     <TrendingUp className="w-5 h-5 text-blue-400" />
@@ -93,7 +85,7 @@ export default function AboutPageHero() {
                 <p className="text-sm text-gray-400">опыта работы</p>
               </div>
 
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+              <div className="bg-white/10 backdrop-blur-sm rounded-sm p-6 border border-white/20">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
                     <Building2 className="w-5 h-5 text-blue-400" />
@@ -103,7 +95,7 @@ export default function AboutPageHero() {
                 <p className="text-sm text-gray-400">обследованных объектов</p>
               </div>
 
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+              <div className="bg-white/10 backdrop-blur-sm rounded-sm p-6 border border-white/20">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
                     <Users className="w-5 h-5 text-blue-400" />
@@ -113,7 +105,7 @@ export default function AboutPageHero() {
                 <p className="text-sm text-gray-400">экспертов в команде</p>
               </div>
 
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+              <div className="bg-white/10 backdrop-blur-sm rounded-sm p-6 border border-white/20">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
                     <MapPin className="w-5 h-5 text-blue-400" />
@@ -155,9 +147,6 @@ export default function AboutPageHero() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-6">
-                НАША ИСТОРИЯ
-              </p>
               <h2 className="text-3xl md:text-5xl font-semibold text-gray-900 mb-8 leading-tight">
                 За годы работы мы заработали безупречную репутацию
               </h2>
@@ -179,7 +168,7 @@ export default function AboutPageHero() {
               </div>
 
               {/* Image Placeholder - Team Photo */}
-              <div className="mt-8 relative h-80 rounded-2xl overflow-hidden shadow-xl">
+              <div className="mt-8 relative h-80 rounded-sm overflow-hidden shadow-xl">
                 <Image 
                   src="/images/spina.jpg" 
                   alt="Команда Lukos Engineering на объекте"
@@ -202,7 +191,7 @@ export default function AboutPageHero() {
               className="space-y-8"
             >
               {/* Mission Card */}
-              <div className="bg-blue-900 text-white p-8 rounded-2xl">
+              <div className="bg-blue-900 text-white p-8 rounded-sm">
                 <h3 className="text-2xl font-semibold mb-4">Наша миссия</h3>
                 <p className="text-blue-100 leading-relaxed">
                   Обеспечение безопасности и надёжности зданий и сооружений через комплексную техническую 
@@ -211,9 +200,9 @@ export default function AboutPageHero() {
               </div>
 
               {/* Geography */}
-              <div className="bg-gray-50 p-8 rounded-2xl border border-gray-200">
+              <div className="bg-gray-50 p-8 rounded-sm border border-gray-200">
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 bg-blue-100 rounded-sm flex items-center justify-center shrink-0">
                     <MapPin className="w-6 h-6 text-blue-900" />
                   </div>
                   <div>
@@ -227,9 +216,9 @@ export default function AboutPageHero() {
               </div>
 
               {/* Mobile Labs */}
-              <div className="bg-gray-50 p-8 rounded-2xl border border-gray-200">
+              <div className="bg-gray-50 p-8 rounded-sm border border-gray-200">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 bg-blue-100 rounded-sm flex items-center justify-center shrink-0">
                     <Building2 className="w-6 h-6 text-blue-900" />
                   </div>
                   <div>
@@ -243,7 +232,7 @@ export default function AboutPageHero() {
               </div>
 
               {/* Image Placeholder - Equipment */}
-              <div className="relative h-64 rounded-2xl overflow-hidden shadow-xl">
+              <div className="relative h-64 rounded-sm overflow-hidden shadow-xl">
                 <Image 
                   src="/images/random1.jpg" 
                   alt="Лаборатория и оборудование"
@@ -270,9 +259,6 @@ export default function AboutPageHero() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">
-              КЛЮЧЕВЫЕ НАПРАВЛЕНИЯ
-            </p>
             <h2 className="text-3xl md:text-5xl font-semibold text-gray-900 mb-6">
               Комплексный подход к безопасности объектов
             </h2>
@@ -288,9 +274,9 @@ export default function AboutPageHero() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300"
+              className="bg-white p-8 rounded-sm shadow-sm hover:shadow-xl transition-all duration-300"
             >
-              <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+              <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6">
                 <Shield className="w-7 h-7 text-blue-900" />
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-4">
@@ -306,9 +292,9 @@ export default function AboutPageHero() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300"
+              className="bg-white p-8 rounded-sm shadow-sm hover:shadow-xl transition-all duration-300"
             >
-              <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+              <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6">
                 <Search className="w-7 h-7 text-blue-900" />
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-4">
@@ -324,9 +310,9 @@ export default function AboutPageHero() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300"
+              className="bg-white p-8 rounded-sm shadow-sm hover:shadow-xl transition-all duration-300"
             >
-              <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+              <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6">
                 <Microscope className="w-7 h-7 text-blue-900" />
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-4">
@@ -342,9 +328,9 @@ export default function AboutPageHero() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300"
+              className="bg-white p-8 rounded-sm shadow-sm hover:shadow-xl transition-all duration-300"
             >
-              <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+              <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6">
                 <FileCheck className="w-7 h-7 text-blue-900" />
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-4">
@@ -364,7 +350,7 @@ export default function AboutPageHero() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6"
           >
-            <div className="relative h-72 rounded-2xl overflow-hidden shadow-lg">
+            <div className="relative h-72 rounded-sm overflow-hidden shadow-lg">
               <Image 
                 src="/images/spinairuletka.jpg" 
                 alt="Процесс обследования"
@@ -377,7 +363,7 @@ export default function AboutPageHero() {
               </div>
             </div>
 
-            <div className="relative h-72 rounded-2xl overflow-hidden shadow-lg">
+            <div className="relative h-72 rounded-sm overflow-hidden shadow-lg">
               <Image 
                 src="/images/nursipribor.jpg" 
                 alt="Лабораторные испытания"
@@ -390,7 +376,7 @@ export default function AboutPageHero() {
               </div>
             </div>
 
-            <div className="relative h-72 rounded-2xl overflow-hidden shadow-lg">
+            <div className="relative h-72 rounded-sm overflow-hidden shadow-lg">
               <Image 
                 src="/images/spinaipribor.jpg" 
                 alt="Работа на объекте"
@@ -416,9 +402,6 @@ export default function AboutPageHero() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">
-              НАШИ КЛИЕНТЫ
-            </p>
             <h2 className="text-3xl md:text-5xl font-semibold text-gray-900 mb-6">
               Сотрудничаем с крупнейшими компаниями
             </h2>
@@ -436,7 +419,7 @@ export default function AboutPageHero() {
             transition={{ duration: 0.8 }}
             className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-1 items-center"
           >
-            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
+            <div className="relative h-28 bg-gray-50 rounded-sm hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
               <Image 
                 src="/clients/kazmunaygaz.webp" 
                 alt="АО НК КазМунайГаз"
@@ -445,7 +428,7 @@ export default function AboutPageHero() {
                 className="object-contain p-6"
               />
             </div>
-            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
+            <div className="relative h-28 bg-gray-50 rounded-sm hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
               <Image 
                 src="/clients/kaztransoil.png" 
                 alt="АО КазТрансОйл"
@@ -454,7 +437,7 @@ export default function AboutPageHero() {
                 className="object-contain p-6"
               />
             </div>
-            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
+            <div className="relative h-28 bg-gray-50 rounded-sm hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
               <Image 
                 src="/clients/kazakhmys.png" 
                 alt="Kazakhmys"
@@ -463,7 +446,7 @@ export default function AboutPageHero() {
                 className="object-contain p-6"
               />
             </div>
-            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
+            <div className="relative h-28 bg-gray-50 rounded-sm hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
               <Image 
                 src="/clients/kazchrome.jpg" 
                 alt="Kazchrome"
@@ -472,7 +455,7 @@ export default function AboutPageHero() {
                 className="object-contain p-6"
               />
             </div>
-            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
+            <div className="relative h-28 bg-gray-50 rounded-sm hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
               <Image 
                 src="/clients/temirzholy.avif" 
                 alt="Қазақстан темір жолы"
@@ -481,7 +464,7 @@ export default function AboutPageHero() {
                 className="object-contain p-6"
               />
             </div>
-            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
+            <div className="relative h-28 bg-gray-50 rounded-sm hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
               <Image 
                 src="/clients/bogatyr.webp" 
                 alt="Богатырь комир"
@@ -518,9 +501,6 @@ export default function AboutPageHero() {
             transition={{ duration: 0.6 }}
             className="mb-12"
           >
-            <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">
-              НАШИ ОБЪЕКТЫ
-            </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-900 mb-4">
               Фотографии с реальных объектов
             </h2>
@@ -569,7 +549,7 @@ export default function AboutPageHero() {
                   className="shrink-0 w-80 md:w-96 group/card cursor-pointer"
                   onClick={() => setSelectedImage(photo.image)}
                 >
-                  <div className="relative h-80 bg-white rounded-xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group-hover/card:scale-[1.02]">
+                  <div className="relative h-80 bg-white rounded-sm overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group-hover/card:scale-[1.02]">
                     <Image
                       src={photo.image}
                       alt={photo.title}

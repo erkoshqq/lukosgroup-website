@@ -92,7 +92,7 @@ export default function CallMenu({ brand, compact = false }: { brand: BrandKey |
         )}
       </button>
       {open && (
-        <div className="absolute right-0 top-full mt-3 w-72 bg-blue-950/95 backdrop-blur-md rounded-xl shadow-2xl border border-white/10 p-2 text-white z-50">
+        <div className="absolute right-0 top-full mt-3 w-72 bg-blue-950/95 backdrop-blur-md rounded-sm shadow-2xl border border-white/10 p-2 text-white z-50">
           {brand === "group" ? (
             GROUP_SECTIONS.map((sec) => (
               <div key={sec.brand} className="not-first:mt-2 not-first:pt-2 not-first:border-t not-first:border-white/10">

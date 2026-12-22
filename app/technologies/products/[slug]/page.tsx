@@ -68,7 +68,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <Reveal key={name} delay={(i % 3) * 0.1}>
                   <Link
                     href={`/technologies/brands/${brand.slug}`}
-                    className="block h-full bg-gray-50 p-8 rounded-2xl border border-gray-200 hover:shadow-xl transition-all duration-300"
+                    className="block h-full bg-gray-50 p-8 rounded-sm border border-gray-200 hover:shadow-xl transition-all duration-300"
                   >
                     <BrandLogo name={brand.name} logo={logo} className="h-16 w-[200px] mb-4" />
                     <p className="text-gray-600 leading-relaxed">{brand.text}</p>
@@ -89,9 +89,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <Reveal key={c.slug} delay={i * 0.08}>
                   <Link
                     href={`/technologies/products/${c.slug}`}
-                    className="block h-full bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300"
+                    className="block h-full bg-white p-6 rounded-sm shadow-sm hover:shadow-xl transition-all duration-300"
                   >
-                    <div className="w-16 h-16 bg-blue-100 rounded-xl p-3 text-blue-900 mb-4">
+                    <div className="w-16 h-16 bg-blue-100 rounded-sm p-3 text-blue-900 mb-4">
                       <TechIcon type={c.slug as TechIconType} className="w-full h-full" />
                     </div>
                     <h3 className="text-lg font-semibold text-gray-900">{c.title}</h3>

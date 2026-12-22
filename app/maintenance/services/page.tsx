@@ -49,12 +49,12 @@ export default function Page() {
                   <Reveal key={s.slug} className="md:col-span-2">
                     <article
                       id={s.slug}
-                      className="scroll-mt-28 rounded-2xl bg-linear-to-br from-blue-900 via-blue-800 to-gray-900 p-8 md:p-12 text-white"
+                      className="scroll-mt-28 rounded-sm bg-[#14284B] p-8 md:p-12 text-white"
                     >
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
                         <div>
                           <div className="flex flex-wrap items-center gap-3 mb-5">
-                            <div className="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center">
+                            <div className="w-14 h-14 bg-white/10 rounded-sm flex items-center justify-center">
                               <Icon className="w-7 h-7 text-blue-100" />
                             </div>
                           </div>
@@ -84,10 +84,10 @@ export default function Page() {
                 <Reveal key={s.slug} delay={(i % 2) * 0.1}>
                   <article
                     id={s.slug}
-                    className="scroll-mt-28 h-full bg-gray-50 p-8 rounded-2xl border border-gray-200 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                    className="scroll-mt-28 h-full bg-gray-50 p-8 rounded-sm border border-gray-200 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                   >
                     <div className="flex items-start gap-5">
-                      <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center shrink-0">
+                      <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center shrink-0">
                         <Icon className="w-7 h-7 text-blue-900" />
                       </div>
                       <div>
@@ -114,7 +114,7 @@ export default function Page() {
       <section className="w-full bg-gray-50 py-24 px-6">
         <div className="max-w-[1100px] mx-auto">
           <Reveal>
-            <div className="bg-white p-8 md:p-12 rounded-2xl shadow-sm flex flex-col md:flex-row md:items-center gap-8">
+            <div className="bg-white p-8 md:p-12 rounded-sm shadow-sm flex flex-col md:flex-row md:items-center gap-8">
               <div className="flex-1">
                 <h3 className="text-2xl font-semibold text-gray-900 mb-2">Не нашли нужную работу?</h3>
                 <p className="text-gray-600 leading-relaxed">

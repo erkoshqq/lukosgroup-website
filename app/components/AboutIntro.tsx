@@ -16,7 +16,7 @@ export default function AboutIntro() {
       <div className="max-w-[1600px] mx-auto">
         {/* TOP LABEL */}
         <div className="mb-8 md:mb-10">
-          <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase">О компании</p>
+          <p className="text-xs md:text-sm text-gray-500">О компании</p>
         </div>
 
         {/* MAIN GRID */}
@@ -162,9 +162,6 @@ export default function AboutIntro() {
         >
           {/* Header */}
           <div className="text-center mb-16">
-            <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">
-              ПОЧЕМУ МЫ
-            </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-900 mb-6">
               Наши принципы
             </h2>
@@ -184,8 +181,8 @@ export default function AboutIntro() {
               transition={{ duration: 0.6 }}
               className="group"
             >
-              <div className="p-8 bg-gray-50 rounded-2xl hover:bg-blue-50 transition-all duration-300 h-full">
-                <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-200 transition-colors">
+              <div className="p-8 bg-gray-50 rounded-sm hover:bg-blue-50 transition-all duration-300 h-full">
+                <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6 group-hover:bg-blue-200 transition-colors">
                   <Shield className="w-7 h-7 text-blue-900" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">
@@ -205,8 +202,8 @@ export default function AboutIntro() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="group"
             >
-              <div className="p-8 bg-gray-50 rounded-2xl hover:bg-blue-50 transition-all duration-300 h-full">
-                <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-200 transition-colors">
+              <div className="p-8 bg-gray-50 rounded-sm hover:bg-blue-50 transition-all duration-300 h-full">
+                <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6 group-hover:bg-blue-200 transition-colors">
                   <Award className="w-7 h-7 text-blue-900" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">
@@ -226,8 +223,8 @@ export default function AboutIntro() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="group"
             >
-              <div className="p-8 bg-gray-50 rounded-2xl hover:bg-blue-50 transition-all duration-300 h-full">
-                <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-200 transition-colors">
+              <div className="p-8 bg-gray-50 rounded-sm hover:bg-blue-50 transition-all duration-300 h-full">
+                <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6 group-hover:bg-blue-200 transition-colors">
                   <Users className="w-7 h-7 text-blue-900" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">
@@ -247,8 +244,8 @@ export default function AboutIntro() {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="group"
             >
-              <div className="p-8 bg-gray-50 rounded-2xl hover:bg-blue-50 transition-all duration-300 h-full">
-                <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-200 transition-colors">
+              <div className="p-8 bg-gray-50 rounded-sm hover:bg-blue-50 transition-all duration-300 h-full">
+                <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6 group-hover:bg-blue-200 transition-colors">
                   <Lightbulb className="w-7 h-7 text-blue-900" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">
@@ -268,8 +265,8 @@ export default function AboutIntro() {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="group"
             >
-              <div className="p-8 bg-gray-50 rounded-2xl hover:bg-blue-50 transition-all duration-300 h-full">
-                <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-200 transition-colors">
+              <div className="p-8 bg-gray-50 rounded-sm hover:bg-blue-50 transition-all duration-300 h-full">
+                <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6 group-hover:bg-blue-200 transition-colors">
                   <Heart className="w-7 h-7 text-blue-900" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">
@@ -289,8 +286,8 @@ export default function AboutIntro() {
               transition={{ duration: 0.6, delay: 0.5 }}
               className="group md:col-span-2 lg:col-span-1"
             >
-              <div className="p-8 bg-gradient-to-br from-blue-900 to-blue-800 rounded-2xl hover:shadow-2xl transition-all duration-300 h-full">
-                <div className="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mb-6 group-hover:bg-white/30 transition-colors">
+              <div className="p-8 bg-gradient-to-br from-blue-900 to-blue-800 rounded-sm hover:shadow-2xl transition-all duration-300 h-full">
+                <div className="w-14 h-14 bg-white/20 rounded-sm flex items-center justify-center mb-6 group-hover:bg-white/30 transition-colors">
                   <TrendingUp className="w-7 h-7 text-white" />
                 </div>
                 <h3 className="text-xl font-semibold text-white mb-4">

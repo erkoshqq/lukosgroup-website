@@ -1,14 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-// Шрифты из npm (@fontsource): Google Fonts недоступен при локальной сборке, а так файлы лежат в проекте.
-import "@fontsource/fira-sans/400.css";
-import "@fontsource/fira-sans/500.css";
-import "@fontsource/fira-sans/600.css";
-import "@fontsource/fira-sans-condensed/500.css";
-import "@fontsource/fira-sans-condensed/600.css";
 import CertificatesSlider from "../components/CertificatesSlider";
 import ClientsMarquee from "../components/ClientsMarquee";
-import Instruments3 from "../components/Instruments3";
+import InstrumentsGrid from "../components/InstrumentsGrid";
 import { contactInfo } from "../components/contactInfo";
 import { LICENSE_SURVEY } from "../components/permitDocuments";
 import { services } from "./services/data";
@@ -20,10 +14,6 @@ import { projects } from "./projects/projectsData";
 // шкала категорий технического состояния: это то, что заказчик получает на руки.
 // Палитра: бетон, графит, тёмно-синий бренда; цвет только у категорий состояния.
 
-// Fira Sans для текста, Fira Sans Condensed для заголовков и цифр: одна семья, узкое начертание
-// экономит место в длинных русских заголовках и напоминает шрифты в чертежах.
-const body = { className: "font-['Fira_Sans',system-ui,sans-serif]" };
-const cond = { className: "font-['Fira_Sans_Condensed','Fira_Sans',sans-serif]" };
 
 const C = {
   concrete: "#ECEEEC",
@@ -93,12 +83,12 @@ const phone = contactInfo.phones[0];
 
 export default function HomePage() {
   return (
-    <main className={`${body.className} text-[#15191D] bg-white`}>
+    <main className={"text-ink bg-white"}>
       {/* Первый экран */}
       <section style={{ background: C.concrete }} className="pt-28 md:pt-36 pb-16 md:pb-24 px-6">
         <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-10 lg:gap-14 items-end">
           <div className="lg:col-span-7">
-            <h1 className={`${cond.className} font-semibold tracking-[-0.01em] leading-[1.02] text-[2.75rem] sm:text-6xl xl:text-[5.25rem]`}>
+            <h1 className={`font-cond font-semibold tracking-[-0.01em] leading-[1.02] text-[2.75rem] sm:text-6xl xl:text-[5.25rem]`}>
               Техническое обследование зданий и&nbsp;сооружений
             </h1>
             <p className="mt-6 max-w-[38rem] text-lg md:text-xl leading-relaxed" style={{ color: C.graphite }}>
@@ -152,7 +142,7 @@ export default function HomePage() {
       <section className="py-20 md:py-28 px-6">
         <div className="max-w-[1400px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-10">
-            <h2 className={`${cond.className} lg:col-span-5 font-semibold text-4xl md:text-5xl leading-[1.05]`}>
+            <h2 className={`font-cond lg:col-span-5 font-semibold text-4xl md:text-5xl leading-[1.05]`}>
               Главный вывод заключения - категория технического состояния
             </h2>
             <p className="lg:col-span-6 lg:col-start-7 text-lg leading-relaxed self-end" style={{ color: C.graphite }}>
@@ -168,7 +158,7 @@ export default function HomePage() {
                 <div className="absolute md:static left-0 top-0 bottom-0 w-1.5 md:w-auto md:h-4" style={{ background: c.color }} />
                 <div className="md:pt-6 md:pr-8">
                   <p className="text-sm" style={{ color: C.graphite }}>Категория {i + 1}</p>
-                  <h3 className={`${cond.className} mt-1 text-2xl font-semibold leading-tight`}>{c.name}</h3>
+                  <h3 className={`font-cond mt-1 text-2xl font-semibold leading-tight`}>{c.name}</h3>
                   <p className="mt-3 leading-relaxed">{c.meaning}</p>
                   <p className="mt-3 text-sm font-medium" style={{ color: c.color }}>{c.action}</p>
                 </div>
@@ -177,7 +167,7 @@ export default function HomePage() {
           </ol>
 
           <div className="mt-20 grid lg:grid-cols-12 gap-10 border-t pt-10" style={{ borderColor: C.rule }}>
-            <h3 className={`${cond.className} lg:col-span-4 text-2xl font-semibold`}>Что ещё есть в заключении</h3>
+            <h3 className={`font-cond lg:col-span-4 text-2xl font-semibold`}>Что ещё есть в заключении</h3>
             <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-x-10 gap-y-5">
               {inspection.deliverables.items
                 .filter((d) => !d.startsWith("Категорию"))
@@ -196,7 +186,7 @@ export default function HomePage() {
       <section style={{ background: C.concrete }} className="py-20 md:py-24 px-6">
         <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
-            <h2 className={`${cond.className} font-semibold text-4xl leading-[1.05]`}>Куда подают наше заключение</h2>
+            <h2 className={`font-cond font-semibold text-4xl leading-[1.05]`}>Куда подают наше заключение</h2>
             <p className="mt-5 leading-relaxed" style={{ color: C.graphite }}>
               Заключение подписывают аттестованные эксперты, оно выдано по аккредитации I и II уровня
               ответственности.
@@ -215,13 +205,13 @@ export default function HomePage() {
       {/* Порядок работ: это последовательность, поэтому нумерация */}
       <section className="py-20 md:py-28 px-6">
         <div className="max-w-[1400px] mx-auto">
-          <h2 className={`${cond.className} font-semibold text-4xl md:text-5xl leading-[1.05] max-w-[30rem]`}>
+          <h2 className={`font-cond font-semibold text-4xl md:text-5xl leading-[1.05] max-w-[30rem]`}>
             Как проходит обследование
           </h2>
           <ol className="mt-12 grid md:grid-cols-2 xl:grid-cols-4 gap-x-10 gap-y-10">
             {STEPS.map((s, i) => (
               <li key={s.title} className="border-t-2 pt-5" style={{ borderColor: C.ink }}>
-                <span className={`${cond.className} text-5xl font-medium`} style={{ color: C.rule }}>{i + 1}</span>
+                <span className={`font-cond text-5xl font-medium`} style={{ color: C.rule }}>{i + 1}</span>
                 <h3 className="mt-3 text-xl font-semibold">{s.title}</h3>
                 <p className="mt-2 leading-relaxed" style={{ color: C.graphite }}>{s.text}</p>
               </li>
@@ -234,7 +224,7 @@ export default function HomePage() {
       <section className="pb-20 md:pb-28 px-6">
         <div className="max-w-[1400px] mx-auto">
           <div className="flex flex-wrap items-end justify-between gap-6 border-t pt-10" style={{ borderColor: C.rule }}>
-            <h2 className={`${cond.className} font-semibold text-4xl md:text-5xl leading-[1.05]`}>Недавние объекты</h2>
+            <h2 className={`font-cond font-semibold text-4xl md:text-5xl leading-[1.05]`}>Недавние объекты</h2>
             <Link href="/engineering/projects" className="font-medium underline underline-offset-[6px] decoration-1 hover:decoration-2">
               Все {projects.length} проектов
             </Link>
@@ -270,7 +260,7 @@ export default function HomePage() {
       <section style={{ background: C.navy }} className="py-20 md:py-24 px-6 text-white">
         <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
-            <h2 className={`${cond.className} font-semibold text-4xl leading-[1.05]`}>Услуги</h2>
+            <h2 className={`font-cond font-semibold text-4xl leading-[1.05]`}>Услуги</h2>
             <p className="mt-5 leading-relaxed text-white/70">
               Дефектоскопия, испытания, геодезия и расчёты обычно входят в техническое обследование. Каждую из
               них можно заказать отдельно.
@@ -298,14 +288,14 @@ export default function HomePage() {
           {FACTS.map((f) => (
             <div key={f.label} className="flex flex-col-reverse justify-end pr-6 border-l pl-6 first:border-l-0 first:pl-0 [&:nth-child(3)]:border-l-0 [&:nth-child(3)]:pl-0 lg:[&:nth-child(3)]:border-l lg:[&:nth-child(3)]:pl-6" style={{ borderColor: C.rule }}>
               <dt className="mt-2 leading-snug" style={{ color: C.graphite }}>{f.label}</dt>
-              <dd className={`${cond.className} text-5xl md:text-6xl font-semibold`}>{f.value}</dd>
+              <dd className={`font-cond text-5xl md:text-6xl font-semibold`}>{f.value}</dd>
             </div>
           ))}
         </dl>
       </section>
 
       <CertificatesSlider />
-      <Instruments3 />
+      <InstrumentsGrid />
       <ClientsMarquee />
     </main>
   );

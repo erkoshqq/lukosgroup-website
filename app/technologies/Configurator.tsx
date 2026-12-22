@@ -34,7 +34,7 @@ export default function Configurator({ categories }: { categories: ConfiguratorC
               role="tab"
               aria-selected={selected}
               onClick={() => setActive(c.slug)}
-              className={`flex items-center gap-4 shrink-0 text-left rounded-xl px-5 py-4 border transition-colors ${
+              className={`flex items-center gap-4 shrink-0 text-left rounded-sm px-5 py-4 border transition-colors ${
                 selected
                   ? "bg-white text-blue-900 border-white shadow-lg"
                   : "bg-white/5 text-blue-100 border-white/15 hover:bg-white/10"
@@ -50,7 +50,7 @@ export default function Configurator({ categories }: { categories: ConfiguratorC
       {/* Содержимое */}
       <div
         role="tabpanel"
-        className="lg:col-span-8 bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-8 md:p-10"
+        className="lg:col-span-8 bg-white/10 backdrop-blur-sm border border-white/20 rounded-sm p-8 md:p-10"
       >
         <div className="flex items-start gap-6 mb-8">
           <TechIcon type={current.slug as TechIconType} className="w-16 h-16 text-blue-200 shrink-0" />
@@ -60,13 +60,13 @@ export default function Configurator({ categories }: { categories: ConfiguratorC
           </div>
         </div>
 
-        <p className="text-xs text-blue-300 tracking-[0.2em] uppercase mb-4">Доступные бренды</p>
+        <p className="text-xs text-blue-300 mb-4">Доступные бренды</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-10">
           {current.brands.map((b) => (
             <Link
               key={b.slug}
               href={`/technologies/brands/${b.slug}`}
-              className="bg-white rounded-xl h-20 px-4 flex items-center justify-center hover:shadow-lg transition-shadow"
+              className="bg-white rounded-sm h-20 px-4 flex items-center justify-center hover:shadow-lg transition-shadow"
             >
               <BrandLogo
                 name={b.name}

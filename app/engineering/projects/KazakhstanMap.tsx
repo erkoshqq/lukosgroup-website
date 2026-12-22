@@ -95,9 +95,6 @@ export default function KazakhstanMap() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">
-            ГЕОГРАФИЯ РАБОТ
-          </p>
           <h2 className="text-3xl md:text-4xl font-semibold text-gray-900 mb-4">
             Проекты по регионам Казахстана
           </h2>
@@ -108,14 +105,14 @@ export default function KazakhstanMap() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-12 items-start">
   {/* Interactive SVG Map */}
-  <div className="lg:col-span-2 bg-gradient-to-br from-blue-50 to-gray-50 rounded-2xl p-4 lg:p-8 border border-gray-200">
-    <div className="relative w-full bg-white rounded-xl shadow-lg p-4 lg:p-6">
+  <div className="lg:col-span-2 bg-gradient-to-br from-blue-50 to-gray-50 rounded-sm p-4 lg:p-8 border border-gray-200">
+    <div className="relative w-full bg-white rounded-sm shadow-lg p-4 lg:p-6">
       {/* Tooltip */}
       {hoveredRegion && (
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="pointer-events-none absolute top-2 lg:top-4 left-2 lg:left-4 bg-white shadow-xl rounded-xl p-2 lg:p-4 z-10 border-2"
+          className="pointer-events-none absolute top-2 lg:top-4 left-2 lg:left-4 bg-white shadow-xl rounded-sm p-2 lg:p-4 z-10 border-2"
           style={{ borderColor: shade(hoveredRegion.projects) }}
         >
           <p className="font-semibold text-gray-900 text-sm lg:text-lg mb-1">
@@ -157,7 +154,7 @@ export default function KazakhstanMap() {
   </div>
 
   {/* Regions List */}
-  <div className="bg-gray-50 rounded-2xl p-4 lg:p-6 max-h-[400px] sm:max-h-[500px] lg:max-h-[600px] overflow-y-auto">
+  <div className="bg-gray-50 rounded-sm p-4 lg:p-6 max-h-[400px] sm:max-h-[500px] lg:max-h-[600px] overflow-y-auto">
     <h3 className="text-base lg:text-lg font-semibold text-gray-900 mb-4 bg-gray-50 pb-2">
       Все регионы ({regions.length})
     </h3>
@@ -174,7 +171,7 @@ export default function KazakhstanMap() {
             onMouseEnter={() => setHoveredRegion(region)}
             onMouseLeave={() => setHoveredRegion(null)}
             onClick={() => setHoveredRegion(region)}
-            className={`p-3 lg:p-4 rounded-xl cursor-pointer transition-all ${
+            className={`p-3 lg:p-4 rounded-sm cursor-pointer transition-all ${
               hoveredRegion?.id === region.id
                 ? 'bg-blue-100 shadow-md scale-105'
                 : 'bg-white hover:bg-gray-100'
@@ -219,19 +216,19 @@ export default function KazakhstanMap() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6"
         >
-          <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 text-center">
+          <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-sm p-6 text-center">
             <p className="text-4xl font-bold text-blue-900 mb-2">{totalProjects}+</p>
             <p className="text-sm text-gray-700">Всего проектов</p>
           </div>
-          <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 text-center">
+          <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-sm p-6 text-center">
             <p className="text-4xl font-bold text-purple-900 mb-2">{regions.length}</p>
             <p className="text-sm text-gray-700">Регионов охвачено</p>
           </div>
-          <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 text-center">
+          <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-sm p-6 text-center">
             <p className="text-4xl font-bold text-green-900 mb-2">100%</p>
             <p className="text-sm text-gray-700">Покрытие РК</p>
           </div>
-          <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-6 text-center">
+          <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-sm p-6 text-center">
             <p className="text-4xl font-bold text-orange-900 mb-2">
               {Math.round(totalProjects / regions.length)}
             </p>

@@ -47,9 +47,6 @@ const toggleService = (id: string) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <p className="text-blue-300 text-sm tracking-[0.2em] uppercase mb-6">
-              НАШИ УСЛУГИ
-            </p>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight max-w-[1100px]">
               Комплексные решения для безопасности объектов
             </h1>
@@ -66,7 +63,7 @@ const toggleService = (id: string) => {
                   <Link
                     key={service.id}
                     href={`/engineering/services/${service.id}`}
-                    className="flex flex-col items-center gap-3 p-4 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/20 transition-all duration-300 border border-white/20"
+                    className="flex flex-col items-center gap-3 p-4 bg-white/10 backdrop-blur-sm rounded-sm hover:bg-white/20 transition-all duration-300 border border-white/20"
                   >
                     <div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
                       <Icon className="w-6 h-6 text-blue-300" />
@@ -97,7 +94,7 @@ const toggleService = (id: string) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200"
+                className="bg-white rounded-sm shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200"
               >
                 {/* Header - Always Visible */}
                 <div
@@ -105,7 +102,7 @@ const toggleService = (id: string) => {
                   className="p-8 cursor-pointer"
                 >
                   <div className="flex items-start gap-6">
-                    <div className="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <div className="w-16 h-16 bg-blue-100 rounded-sm flex items-center justify-center flex-shrink-0">
                       <Icon className="w-8 h-8 text-blue-900" />
                     </div>
                     
@@ -153,7 +150,7 @@ const toggleService = (id: string) => {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                               {/* Main Image */}
                               <div 
-                                className="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer group"
+                                className="relative aspect-[4/3] rounded-sm overflow-hidden cursor-pointer group"
                                 onClick={() => openLightbox(service.image)}
                               >
                                 <Image
@@ -174,7 +171,7 @@ const toggleService = (id: string) => {
                                   {service.galleryImages.slice(0, 3).map((img, idx) => (
                                     <div 
                                       key={idx}
-                                      className="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer group"
+                                      className="relative aspect-[4/3] rounded-sm overflow-hidden cursor-pointer group"
                                       onClick={() => openLightbox(img)}
                                     >
                                       <Image
@@ -191,7 +188,7 @@ const toggleService = (id: string) => {
                                   ))}
                                   {service.galleryImages.length > 3 && (
                                     <div 
-                                      className="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer group bg-blue-900/90 flex items-center justify-center"
+                                      className="relative aspect-[4/3] rounded-sm overflow-hidden cursor-pointer group bg-blue-900/90 flex items-center justify-center"
                                       onClick={() => openLightbox(service.galleryImages[3])}
                                     >
                                       <span className="text-white text-2xl font-semibold">
@@ -257,7 +254,7 @@ const toggleService = (id: string) => {
 
                         {/* Conclusion */}
                         {service.conclusion && (
-                          <div className="p-6 bg-blue-50 rounded-xl border-l-4 border-blue-900">
+                          <div className="p-6 bg-blue-50 rounded-sm border-l-4 border-blue-900">
                             <p className="text-gray-700 font-medium leading-relaxed">
                               {service.conclusion}
                             </p>

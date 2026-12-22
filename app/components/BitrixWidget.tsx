@@ -37,7 +37,7 @@ export default function BitrixWidget({ brand }: { brand: BrandKey }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.25 }}
-            className="mb-3 w-72 bg-gray-900 text-white rounded-2xl shadow-2xl border border-white/10 p-3"
+            className="mb-3 w-72 bg-gray-900 text-white rounded-sm shadow-2xl border border-white/10 p-3"
           >
             <p className="px-3 pt-1 pb-2 text-xs uppercase tracking-widest text-gray-400">
               Позвонить или написать

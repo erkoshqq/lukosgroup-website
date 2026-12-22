@@ -53,7 +53,6 @@ export default function Page() {
         <div className="max-w-[1600px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <Reveal>
-              <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-6">ЧЕМ МЫ ЗАНИМАЕМСЯ</p>
               <h2 className="text-3xl md:text-5xl font-semibold text-gray-900 mb-8 leading-tight">
                 Не просто поставка - готовое решение
               </h2>
@@ -76,7 +75,7 @@ export default function Page() {
             </Reveal>
 
             <Reveal delay={0.2} className="space-y-8">
-              <div className="bg-blue-900 text-white p-8 rounded-2xl">
+              <div className="bg-blue-900 text-white p-8 rounded-sm">
                 <h3 className="text-2xl font-semibold mb-4">Наш подход</h3>
                 <p className="text-blue-100 leading-relaxed">
                   Подобрать именно то оборудование, которое подходит под ТЗ заказчика,
@@ -84,9 +83,9 @@ export default function Page() {
                 </p>
               </div>
 
-              <div className="bg-gray-50 p-8 rounded-2xl border border-gray-200">
+              <div className="bg-gray-50 p-8 rounded-sm border border-gray-200">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 bg-blue-100 rounded-sm flex items-center justify-center shrink-0">
                     <Building2 className="w-6 h-6 text-blue-900" />
                   </div>
                   <div>
@@ -99,9 +98,9 @@ export default function Page() {
                 </div>
               </div>
 
-              <div className="bg-gray-50 p-8 rounded-2xl border border-gray-200">
+              <div className="bg-gray-50 p-8 rounded-sm border border-gray-200">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 bg-blue-100 rounded-sm flex items-center justify-center shrink-0">
                     <Landmark className="w-6 h-6 text-blue-900" />
                   </div>
                   <div>
@@ -131,8 +130,8 @@ export default function Page() {
               const Icon = p.icon
               return (
                 <Reveal key={p.title} delay={i * 0.1}>
-                  <div className="h-full bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300">
-                    <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+                  <div className="h-full bg-white p-8 rounded-sm shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center mb-6">
                       <Icon className="w-7 h-7 text-blue-900" />
                     </div>
                     <h3 className="text-xl font-semibold text-gray-900 mb-4">{p.title}</h3>

@@ -68,11 +68,10 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
             transition={{ duration: 0.8 }}
             className="flex flex-col sm:flex-row items-start gap-6"
           >
-            <div className="w-14 h-14 sm:w-20 sm:h-20 bg-blue-500/20 rounded-2xl flex items-center justify-center flex-shrink-0">
+            <div className="w-14 h-14 sm:w-20 sm:h-20 bg-blue-500/20 rounded-sm flex items-center justify-center flex-shrink-0">
               <Icon className="w-7 h-7 sm:w-10 sm:h-10 text-blue-300" />
             </div>
             <div className="min-w-0">
-              <p className="text-blue-300 text-sm tracking-[0.2em] uppercase mb-3">Услуги</p>
               <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-4 break-words">{service.title}</h1>
               <p className="text-lg sm:text-xl text-blue-100 max-w-3xl">{service.shortDesc}</p>
             </div>
@@ -154,7 +153,7 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="p-6 bg-blue-50 rounded-xl border-l-4 border-blue-900"
+              className="p-6 bg-blue-50 rounded-sm border-l-4 border-blue-900"
             >
               <p className="text-gray-700 font-medium leading-relaxed text-lg">{service.conclusion}</p>
             </motion.div>

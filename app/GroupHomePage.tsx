@@ -114,10 +114,10 @@ export default function GroupHomePage() {
                 <Link
                   key={d.key}
                   href={d.href}
-                  className={`group relative flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 md:p-6 transition-colors ${d.accent.border}`}
+                  className={`group relative flex flex-col rounded-sm border border-white/10 bg-white/[0.03] p-5 md:p-6 transition-colors ${d.accent.border}`}
                 >
                   <div className="flex items-start justify-between mb-4">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${d.accent.iconBg}`}>
+                    <div className={`w-10 h-10 rounded-sm flex items-center justify-center ${d.accent.iconBg}`}>
                       <Icon className={`w-5 h-5 ${d.accent.text}`} />
                     </div>
                     <ArrowUpRight className="w-4 h-4 text-gray-600 group-hover:text-gray-300 transition-colors" />

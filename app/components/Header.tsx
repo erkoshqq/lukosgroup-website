@@ -76,7 +76,7 @@ export default function Header({ brand }: { brand: BrandKey }) {
                     </button>
 
                     {openDropdown === item.href && (
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-72 bg-blue-950/95 backdrop-blur-md rounded-xl shadow-2xl border border-white/10 overflow-hidden">
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-72 bg-blue-950/95 backdrop-blur-md rounded-sm shadow-2xl border border-white/10 overflow-hidden">
                         <div className="p-2">
                           {item.dropdown.map((sub) => (
                             <Link

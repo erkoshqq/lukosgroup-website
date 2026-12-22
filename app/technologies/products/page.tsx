@@ -48,9 +48,9 @@ export default function Page() {
                 <Reveal key={c.slug} delay={(i % 3) * 0.1}>
                   <article
                     id={c.slug}
-                    className="scroll-mt-28 h-full flex flex-col bg-gray-50 p-8 rounded-2xl border border-gray-200 hover:shadow-xl transition-all duration-300"
+                    className="scroll-mt-28 h-full flex flex-col bg-gray-50 p-8 rounded-sm border border-gray-200 hover:shadow-xl transition-all duration-300"
                   >
-                    <div className="w-20 h-20 bg-blue-100 rounded-2xl p-4 text-blue-900 mb-6">
+                    <div className="w-20 h-20 bg-blue-100 rounded-sm p-4 text-blue-900 mb-6">
                       <TechIcon type={c.slug as TechIconType} className="w-full h-full" />
                     </div>
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">
@@ -61,7 +61,7 @@ export default function Page() {
                     <p className="text-gray-600 leading-relaxed mb-6">{c.text}</p>
 
                     <div className="mt-auto pt-5 border-t border-gray-200">
-                      <p className="text-xs text-gray-500 tracking-[0.2em] uppercase mb-3">Бренды</p>
+                      <p className="text-xs text-gray-500 mb-3">Бренды</p>
                       <div className="flex flex-wrap gap-2">
                         {c.brands.map((b) => {
                           const brand = brandByName(b)
@@ -95,8 +95,8 @@ export default function Page() {
       <section className="w-full bg-gray-50 py-24 px-6">
         <div className="max-w-[1100px] mx-auto">
           <Reveal>
-            <div className="bg-white p-8 md:p-12 rounded-2xl shadow-sm flex flex-col md:flex-row md:items-center gap-8">
-              <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center shrink-0">
+            <div className="bg-white p-8 md:p-12 rounded-sm shadow-sm flex flex-col md:flex-row md:items-center gap-8">
+              <div className="w-14 h-14 bg-blue-100 rounded-sm flex items-center justify-center shrink-0">
                 <Search className="w-7 h-7 text-blue-900" />
               </div>
               <div className="flex-1">

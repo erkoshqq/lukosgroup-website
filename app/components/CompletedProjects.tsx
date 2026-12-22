@@ -25,9 +25,7 @@ export default function ProjectsSection() {
 
         {/* Header */}
         <div className="mb-16">
-          <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-6">
-            РЕАЛИЗОВАННЫЕ ПРОЕКТЫ
-          </p>
+          <p className="text-xs md:text-sm text-gray-500 mb-6">Реализованные проекты</p>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end">
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -60,7 +58,7 @@ export default function ProjectsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300"
+              className="group bg-white rounded-sm overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300"
             >
               {/* Image */}
               <div className="relative h-64 overflow-hidden">
