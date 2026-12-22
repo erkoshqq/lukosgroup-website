@@ -86,7 +86,7 @@ export default function KazakhstanMap() {
 
   return (
     <section className="w-full bg-white py-16 px-6 border-b border-rule">
-      <div className="max-w-[1600px] mx-auto">
+      <div className="max-w-[1400px] mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

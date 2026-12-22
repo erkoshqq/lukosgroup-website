@@ -9,7 +9,7 @@ const MAP_SRC =
 export default function OfficeMap({ subtitle }: { subtitle: string }) {
   return (
     <section className="w-full bg-concrete py-24 px-6">
-      <div className="max-w-[1600px] mx-auto">
+      <div className="max-w-[1400px] mx-auto">
         <Reveal className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-4">Как нас найти</h2>
           <p className="text-graphite text-lg">{subtitle}</p>

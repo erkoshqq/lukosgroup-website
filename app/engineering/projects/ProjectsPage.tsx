@@ -71,7 +71,7 @@ export default function ProjectsPage() {
       <KazakhstanMap/>
       {/* Filters and Search */}
       <section className="w-full bg-white border-b border-rule sticky top-0 z-40 shadow-sm">
-        <div className="max-w-[1600px] mx-auto px-6 py-6">
+        <div className="max-w-[1400px] mx-auto px-6 py-6">
           {/* Search Bar */}
           <div className="mb-6">
             <div className="relative max-w-md">
@@ -116,7 +116,7 @@ export default function ProjectsPage() {
 
       {/* Projects Grid */}
       <section className="w-full bg-concrete py-16 px-6">
-        <div className="max-w-[1600px] mx-auto">
+        <div className="max-w-[1400px] mx-auto">
           {filteredProjects.length === 0 ? (
             <div className="text-center py-20">
               <p className="text-graphite text-lg">Проекты не найдены. Попробуйте изменить фильтры.</p>

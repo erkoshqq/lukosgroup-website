@@ -16,7 +16,7 @@ export default function CertificatesSlider() {
   return (
     <>
       <section className="w-full bg-white py-20 px-6 border-t border-rule">
-        <div className="max-w-[1600px] mx-auto">
+        <div className="max-w-[1400px] mx-auto">
           <motion.div
             className="mb-10"
           >
