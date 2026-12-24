@@ -245,8 +245,8 @@ export default function AboutPageHero() {
               {/* Image Placeholder - Equipment */}
               <div className="relative h-64 rounded-2xl overflow-hidden shadow-xl">
                 <Image 
-                  src="/images/random1.jpg" 
-                  alt="Лаборатория и оборудование"
+                  src="/images/team/tolshchinometriya-balka.webp"
+                  alt="Инженер Lukos измеряет толщину стальной балки ультразвуковым толщиномером"
                   fill
                   className="w-full h-full object-cover"
                 />
