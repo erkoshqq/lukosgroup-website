@@ -42,9 +42,9 @@ const SCOPE = [
 ];
 
 const WORK_PHOTOS = [
-  { src: "/images/spinairuletka.jpg", caption: "Инструментальное обследование" },
-  { src: "/images/nursipribor.jpg", caption: "Лабораторные испытания" },
-  { src: "/images/spinaipribor.jpg", caption: "Работа на объекте" },
+  { src: "/images/spinairuletka.jpg", caption: "Обмерные работы" },
+  { src: "/images/nursipribor.jpg", caption: "Геодезическая съёмка тахеометром" },
+  { src: "/images/spinaipribor.jpg", caption: "Замеры на металлоконструкции" },
 ];
 
 const OBJECT_PHOTOS = [

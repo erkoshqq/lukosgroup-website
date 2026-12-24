@@ -5,7 +5,7 @@ import DivisionPageHero from '../components/DivisionPageHero'
 import SectionHeading from '../components/SectionHeading'
 import ProcessTimeline from '../components/ProcessTimeline'
 import RuledList from '../components/RuledList'
-import LogoGrid from '../components/LogoGrid'
+import LogoMarquee from '../components/LogoMarquee'
 import TechCTA from './TechCTA'
 import { categories, steps } from './data'
 import { getPartnerItems } from './partnerLogos'
@@ -99,22 +99,20 @@ export default function Page() {
       </section>
 
       {/* Бренды */}
-      <section className="w-full bg-white text-ink py-20 md:py-28 px-6">
-        <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4">
-            <h2 className="text-4xl md:text-5xl font-semibold leading-[1.05]">Официальный дилер ведущих производителей</h2>
-            <p className="mt-5 text-lg text-graphite leading-relaxed">
+      <section className="w-full bg-white text-ink py-20 md:py-28">
+        <div className="max-w-[1400px] mx-auto px-6 grid lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10">
+          <h2 className="lg:col-span-6 text-4xl md:text-5xl font-semibold leading-[1.05]">Официальный дилер ведущих производителей</h2>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <p className="text-lg text-graphite leading-relaxed">
               Работаем через официальных дистрибьюторов и поставляем оригинальное оборудование более 150
               международных производителей.
             </p>
-            <Link href="/technologies/brands" className="inline-block mt-6 font-medium underline underline-offset-[6px] decoration-1 hover:decoration-2">
+            <Link href="/technologies/brands" className="inline-block mt-4 font-medium underline underline-offset-[6px] decoration-1 hover:decoration-2">
               Все бренды
             </Link>
           </div>
-          <div className="lg:col-span-8">
-            <LogoGrid items={partners} />
-          </div>
         </div>
+        <LogoMarquee items={partners} />
       </section>
 
       <TechCTA />

@@ -3,7 +3,7 @@
 import Honeypot from "./Honeypot";
 import { useState, useId } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+
 
 // Форма заявки в стиле Engineering (светлая). Лид уходит в Bitrix24 через /api/bitrix
 // с пометкой направления.
@@ -111,10 +111,9 @@ export default function ContactForm({
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full bg-navy text-white py-4 px-6 rounded-sm font-semibold hover:bg-[#1d3866] transition-all duration-300 flex items-center justify-center gap-2 shadow-lg disabled:opacity-60"
+        className="w-full bg-navy text-white py-4 px-6 rounded-sm font-semibold hover:bg-[#1d3866] transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
       >
         {status === "sending" ? "Отправляем..." : submitLabel}
-        <ArrowRight className="w-5 h-5" />
       </button>
 
       {status === "success" && (

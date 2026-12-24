@@ -1,6 +1,6 @@
-import LogoGrid from "./LogoGrid";
+import LogoMarquee from "./LogoMarquee";
 
-// Заказчики: статичная сетка логотипов вместо бегущей строки.
+// Заказчики: бесконечная лента логотипов.
 const clients = [
   { name: "АлЭС", logo: "/clients/AlES.png" },
   { name: "Богатырь Комир", logo: "/clients/bogatyr.webp" },
@@ -15,18 +15,14 @@ const clients = [
 
 export default function ClientsMarquee() {
   return (
-    <section className="w-full bg-white text-ink py-20 md:py-24 px-6 border-t border-rule">
-      <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-4">
-          <h2 className="text-4xl md:text-5xl font-semibold leading-[1.05]">Заказчики</h2>
-          <p className="mt-5 text-lg text-graphite leading-relaxed">
-            Более 150 компаний доверили нам обследование своих объектов.
-          </p>
-        </div>
-        <div className="lg:col-span-8">
-          <LogoGrid items={clients} />
-        </div>
+    <section className="w-full bg-white text-ink py-20 md:py-24 border-t border-rule">
+      <div className="max-w-[1400px] mx-auto px-6 grid lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10">
+        <h2 className="lg:col-span-6 text-4xl md:text-5xl font-semibold leading-[1.05]">Заказчики</h2>
+        <p className="lg:col-span-5 lg:col-start-8 text-lg text-graphite leading-relaxed">
+          Более 150 компаний доверили нам обследование своих объектов.
+        </p>
       </div>
+      <LogoMarquee items={clients} />
     </section>
   );
 }

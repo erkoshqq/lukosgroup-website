@@ -182,6 +182,30 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Люди на объектах: настоящие фото наших инженеров */}
+      <section className="px-6 pb-20 md:pb-28">
+        <div className="max-w-[1400px] mx-auto grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-6">
+          <figure className="col-span-2 md:col-span-6">
+            <div className="relative aspect-[4/3]">
+              <Image src="/images/spina2.jpg" alt="Инженер Lukos в производственном цехе" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            </div>
+          </figure>
+          <figure className="md:col-span-3">
+            <div className="relative aspect-[3/4] md:aspect-auto md:h-full">
+              <Image src="/images/soinaipribor2.jpg" alt="Определение прочности стены прибором" fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
+            </div>
+          </figure>
+          <figure className="md:col-span-3">
+            <div className="relative aspect-[3/4] md:aspect-auto md:h-full">
+              <Image src="/images/nursipribor.jpg" alt="Геодезическая съёмка тахеометром" fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
+            </div>
+          </figure>
+          <p className="col-span-2 md:col-span-12 text-sm text-graphite">
+            Наши инженеры на объектах: осмотр цеха, замер прочности стены, геодезическая съёмка.
+          </p>
+        </div>
+      </section>
+
       {/* Кто принимает заключение */}
       <section style={{ background: C.concrete }} className="py-20 md:py-24 px-6">
         <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-10">
@@ -191,6 +215,9 @@ export default function HomePage() {
               Заключение подписывают аттестованные эксперты, оно выдано по аккредитации I и II уровня
               ответственности.
             </p>
+            <div className="relative aspect-[4/3] mt-8 hidden lg:block">
+              <Image src="/images/nuray2.jpg" alt="Инженер Lukos на производственном объекте" fill sizes="30vw" className="object-cover" />
+            </div>
           </div>
           <ul className="lg:col-span-7 lg:col-start-6 grid sm:grid-cols-2 border-t" style={{ borderColor: C.rule }}>
             {(inspection.accepters ?? []).map((a) => (
@@ -205,9 +232,14 @@ export default function HomePage() {
       {/* Порядок работ: это последовательность, поэтому нумерация */}
       <section className="py-20 md:py-28 px-6">
         <div className="max-w-[1400px] mx-auto">
-          <h2 className={`font-cond font-semibold text-4xl md:text-5xl leading-[1.05] max-w-[30rem]`}>
-            Как проходит обследование
-          </h2>
+          <div className="grid lg:grid-cols-12 gap-8 items-end">
+            <h2 className="lg:col-span-5 font-cond font-semibold text-4xl md:text-5xl leading-[1.05]">
+              Как проходит обследование
+            </h2>
+            <div className="lg:col-span-7 relative aspect-[21/9]">
+              <Image src="/images/random1.jpg" alt="Инженеры Lukos готовят лазерный сканер к съёмке" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+            </div>
+          </div>
           <ol className="mt-12 grid md:grid-cols-2 xl:grid-cols-4 gap-x-10 gap-y-10">
             {STEPS.map((s, i) => (
               <li key={s.title} className="border-t-2 pt-5" style={{ borderColor: C.ink }}>

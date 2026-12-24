@@ -1,9 +1,11 @@
 "use client";
+import Image from "next/image";
 
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { services } from "../data";
+import { SERVICE_PHOTO } from "../photos";
 import { contactInfo } from "../../../components/contactInfo";
 import { seoContent } from "../seoContent";
 import {
@@ -59,8 +61,24 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
             <span>/</span>
             <span className="text-white">{service.title}</span>
           </nav>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.02] break-words max-w-[16em]">{service.title}</h1>
-          <p className="mt-5 text-lg sm:text-xl text-white/75 max-w-[40rem] leading-relaxed">{service.shortDesc}</p>
+          <div className="grid lg:grid-cols-12 gap-10 items-end">
+            <div className="lg:col-span-7">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.02] break-words">{service.title}</h1>
+              <p className="mt-5 text-lg sm:text-xl text-white/75 max-w-[40rem] leading-relaxed">{service.shortDesc}</p>
+            </div>
+            {SERVICE_PHOTO[service.id] && (
+              <div className="lg:col-span-5 relative aspect-[4/3]">
+                <Image
+                  src={SERVICE_PHOTO[service.id].src}
+                  alt={SERVICE_PHOTO[service.id].alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
+          </div>
           {extra && <ServiceFacts content={extra} />}
         </div>
       </section>

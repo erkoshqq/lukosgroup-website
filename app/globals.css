@@ -76,6 +76,9 @@ html {
   .marquee-track {
     animation: none;
   }
+  .marquee-toggle {
+    display: none;
+  }
 }
 
 /* Смена фото в карусели приборов */
