@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import CertificatesSlider from "../components/CertificatesSlider";
 import ClientsMarquee from "../components/ClientsMarquee";
-import InstrumentsGrid from "../components/InstrumentsGrid";
+import InstrumentsCarousel from "../components/InstrumentsCarousel";
 import { contactInfo } from "../components/contactInfo";
 import { LICENSE_SURVEY } from "../components/permitDocuments";
 import { services } from "./services/data";
@@ -295,7 +295,7 @@ export default function HomePage() {
       </section>
 
       <CertificatesSlider />
-      <InstrumentsGrid />
+      <InstrumentsCarousel />
       <ClientsMarquee />
     </main>
   );

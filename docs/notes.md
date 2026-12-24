@@ -186,5 +186,5 @@ DONE 2026-12-14: block rebuilt as cards from app/components/permitDocuments.ts (
 ## Redesign (branch eng-home-redesign, NOT on prod until user decides) - 2026-12-23
 - Tokens in app/globals.css @theme: concrete #ECEEEC, ink #15191D, graphite #5A636B, rule #CDD2D4, navy #14284B; fonts Fira Sans + Fira Sans Condensed (h1/h2) via @fontsource in app/layout.tsx.
 - Removed: caps eyebrows, icon-card grids, gradients/grid overlays, scroll fade-ins (MotionSettings reducedMotion + stripped whileInView), 3D instruments carousel, marquees, line-art hero visuals, fake vibration chart, Configurator on Tech home, «Наши принципы».
-- Shared: DivisionPageHero (solid navy), DivisionCTA (concrete, used by Engineering CTAConsultation too), SectionHeading (left, no eyebrow), RuledList, ProcessTimeline (numbered steps), LogoGrid, InstrumentsGrid, instrumentsData.ts.
+- Shared: DivisionPageHero (solid navy), DivisionCTA (concrete, used by Engineering CTAConsultation too), SectionHeading (left, no eyebrow), RuledList, ProcessTimeline (numbered steps), LogoGrid, InstrumentsCarousel (big photo + card + thumbnail strip; arrows, keys, swipe), instrumentsData.ts.
 - Engineering home centre piece: scale of 4 technical-condition categories (wording to be confirmed by engineers).
