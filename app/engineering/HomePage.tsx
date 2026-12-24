@@ -237,7 +237,7 @@ export default function HomePage() {
               Как проходит обследование
             </h2>
             <div className="lg:col-span-7 relative aspect-[21/9]">
-              <Image src="/images/random1.jpg" alt="Инженеры Lukos готовят лазерный сканер к съёмке" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+              <Image src="/images/team/tolshchinometriya-balka.webp" alt="Инженер Lukos измеряет толщину стальной балки ультразвуковым толщиномером" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
             </div>
           </div>
           <ol className="mt-12 grid md:grid-cols-2 xl:grid-cols-4 gap-x-10 gap-y-10">

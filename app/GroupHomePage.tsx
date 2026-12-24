@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import Footer from "./components/Footer";
 import CallMenu from "./components/CallMenu";
@@ -65,22 +64,7 @@ export default function GroupHomePage() {
           </div>
         </section>
 
-        {/* Команда группы: фото в фирменной форме */}
-        <section className="px-6 bg-navy">
-          <div className="max-w-[1400px] mx-auto grid grid-cols-3 gap-4 md:gap-6 translate-y-10 md:translate-y-16">
-            {[
-              ["/images/spina.jpg", "Инженер LUKOS на промышленной площадке"],
-              ["/images/random1.jpg", "Инженеры LUKOS с лазерным сканером"],
-              ["/images/nuray2.jpg", "Специалист LUKOS в производственном цехе"],
-            ].map(([src, alt]) => (
-              <div key={src} className="relative aspect-[4/5] md:aspect-[4/3]">
-                <Image src={src} alt={alt} fill sizes="33vw" className="object-cover" />
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="px-6 pt-16 md:pt-24">
+        <section className="px-6">
           <ul className="max-w-[1400px] mx-auto">
             {divisions.map((d) => {
               const phone = getPhones(d.key)[0];

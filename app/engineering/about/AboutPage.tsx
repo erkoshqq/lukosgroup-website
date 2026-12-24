@@ -42,6 +42,9 @@ const SCOPE = [
 ];
 
 const WORK_PHOTOS = [
+  { src: "/images/team/georadar-zdanie.webp", caption: "Георадарное обследование грунта у здания" },
+  { src: "/images/team/ispytanie-betona.webp", caption: "Испытание бетона в шурфе" },
+  { src: "/images/team/ultrazvuk-kolonna.webp", caption: "Ультразвуковой контроль колонны" },
   { src: "/images/spinairuletka.jpg", caption: "Обмерные работы" },
   { src: "/images/nursipribor.jpg", caption: "Геодезическая съёмка тахеометром" },
   { src: "/images/spinaipribor.jpg", caption: "Замеры на металлоконструкции" },
@@ -93,9 +96,9 @@ export default function AboutPage() {
             </figure>
             <figure>
               <div className="relative aspect-[4/3]">
-                <Image src="/images/random1.jpg" alt="Работа с лазерным сканером" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+                <Image src="/images/team/obmery-ruletka.webp" alt="Обмеры железобетонной колонны" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
               </div>
-              <figcaption className="mt-2 text-sm text-graphite">Съёмка лазерным сканером</figcaption>
+              <figcaption className="mt-2 text-sm text-graphite">Обмеры колонны</figcaption>
             </figure>
           </div>
         </div>
