@@ -22,7 +22,15 @@ export default function Footer({ brand }: { brand?: BrandKey }) {
     : [];
   const columns = 2 + (serviceLinks.length ? 1 : 0) + (groupLinks.length ? 1 : 0) + 1;
   const lgCols = { 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5" }[columns] ?? "lg:grid-cols-4";
-  const phones = getPhones(brand);
+  // На общих страницах группы (главная, политика, 404) показываем номера всех трёх направлений с подписями,
+  // на страницах направления - только его номера.
+  const phoneGroups: { title?: string; phones: ReturnType<typeof getPhones> }[] = brand
+    ? [{ phones: getPhones(brand) }]
+    : [
+        { title: "Engineering", phones: getPhones("engineering") },
+        { title: "Technologies", phones: getPhones("technologies") },
+        { title: "Maintenance", phones: getPhones("maintenance") },
+      ];
   const currentYear = new Date().getFullYear();
 
   return (
@@ -106,7 +114,10 @@ export default function Footer({ brand }: { brand?: BrandKey }) {
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
                 <div>
-                  {phones.map((ph, i) => (
+                  {phoneGroups.map((g, gi) => (
+                    <div key={g.title ?? "all"} className={gi ? "mt-4" : ""}>
+                      {g.title && <p className="text-xs opacity-70 mb-1">{g.title}</p>}
+                  {g.phones.map((ph, i) => (
                     <div key={ph.href} className={`flex flex-wrap items-center gap-x-3 gap-y-1 ${i ? "mt-2" : ""}`}>
                       <a href={ph.href} className="hover:text-white transition-colors text-sm whitespace-nowrap">
                         {ph.label}
@@ -123,6 +134,8 @@ export default function Footer({ brand }: { brand?: BrandKey }) {
                           WhatsApp
                         </a>
                       )}
+                    </div>
+                  ))}
                     </div>
                   ))}
                 </div>
