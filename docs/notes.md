@@ -183,7 +183,8 @@ DONE 2026-12-14: block rebuilt as cards from app/components/permitDocuments.ts (
 - (2026-12-17) New accreditation scan KZ37VWC00275894 added: public/certificates/accreditation-2026.jpg, valid 07.04.2026-07.04.2028, issuer Комитет по делам строительства и ЖКХ МПС РК.
 - (2026-12-17) Projects page order = PROJECT_ORDER in projectsData.ts (first 6 set by user: незавершённое, искусственные сооружения, производственное здание 2024, эстакада 2024, АМС, здание общественного назначения; rest by photo quality). New projects must be added there.
 
-## Redesign (branch eng-home-redesign, NOT on prod until user decides) - 2026-12-23
+## Redesign - released to prod 2026-12-26 (was branch eng-home-redesign)
+- OLD DESIGN is preserved in branch `old-design` (= main at c0d5082). Vercel builds it as a preview. To roll back: merge/reset main to old-design.
 - Tokens in app/globals.css @theme: concrete #ECEEEC, ink #15191D, graphite #5A636B, rule #CDD2D4, navy #14284B; fonts Fira Sans + Fira Sans Condensed (h1/h2) via @fontsource in app/layout.tsx.
 - Removed: caps eyebrows, icon-card grids, gradients/grid overlays, scroll fade-ins (MotionSettings reducedMotion + stripped whileInView), 3D instruments carousel, marquees, line-art hero visuals, fake vibration chart, Configurator on Tech home, «Наши принципы».
 - Shared: DivisionPageHero (solid navy), DivisionCTA (concrete, used by Engineering CTAConsultation too), SectionHeading (left, no eyebrow), RuledList, ProcessTimeline (numbered steps), LogoGrid, InstrumentsCarousel (big photo + card + thumbnail strip; arrows, keys, swipe), instrumentsData.ts.
