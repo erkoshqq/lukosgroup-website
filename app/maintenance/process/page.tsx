@@ -4,6 +4,7 @@ import SectionHeading from '../../components/SectionHeading'
 import RuledList from '../../components/RuledList'
 import MaintCTA from '../MaintCTA'
 import { steps, principles, team } from '../data'
+import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd"
 
 export const metadata: Metadata = {
   title: 'Как работаем | Lukos Maintenance',
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Lukos Maintenance", path: "/maintenance" }, { name: "Как работаем", path: "/maintenance/process" }]} />
       <DivisionPageHero
         title="Подстраиваемся под процессы предприятия"
         description="Работаем по заявкам, в системах учёта заказчика и по его стандартам безопасности."

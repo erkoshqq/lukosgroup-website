@@ -3,6 +3,7 @@ import DivisionPageHero from '../../components/DivisionPageHero'
 import SectionHeading from '../../components/SectionHeading'
 import RuledList from '../../components/RuledList'
 import TechCTA from '../TechCTA'
+import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd"
 
 export const metadata: Metadata = {
   title: 'О направлении | Lukos Technologies',
@@ -38,6 +39,7 @@ const principles = [
 export default function Page() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Lukos Technologies", path: "/technologies" }, { name: "О направлении", path: "/technologies/about" }]} />
       <DivisionPageHero
         title="Поставляем ИТ-инфраструктуру под задачу заказчика"
         description="Lukos Technologies - направление группы компаний LUKOS по комплексным поставкам серверного оборудования, систем хранения данных и сетевых решений."

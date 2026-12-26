@@ -3,6 +3,7 @@ import Link from 'next/link'
 import DivisionPageHero from '../../components/DivisionPageHero'
 import MaintCTA from '../MaintCTA'
 import { services } from '../data'
+import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd"
 
 export const metadata: Metadata = {
   title: 'Услуги по обслуживанию оборудования | Lukos Maintenance',
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Lukos Maintenance", path: "/maintenance" }, { name: "Услуги", path: "/maintenance/services" }]} />
       <DivisionPageHero
         title="Обслуживание и ремонт оборудования"
         description="Механика, электрика, сварка, запчасти и диагностика для действующего производства. Работаем на объекте заказчика по заявкам предприятия."

@@ -8,6 +8,7 @@ import TechCTA from '../../TechCTA'
 import { categories, brandByName } from '../../data'
 import BrandLogo from '../../../components/BrandLogo'
 import { getBrandLogo } from '../../partnerLogos'
+import BreadcrumbJsonLd from "../../../components/BreadcrumbJsonLd"
 
 export function generateStaticParams() {
   return categories.map((c) => ({ slug: c.slug }))
@@ -44,6 +45,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Lukos Technologies", path: "/technologies" }, { name: "Оборудование", path: "/technologies/products" }, { name: category.title, path: `/technologies/products/${category.slug}` }]} />
       <DivisionPageHero title={category.title} description={category.text}>
         <Link
           href={`/technologies/contact?category=${category.slug}`}

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import AboutPage from './AboutPage'
+import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd"
 
 export const metadata: Metadata = {
-  title: 'О направлении | Lukos Engineering',
+  title: 'О компании: 3500+ объектов за 7 лет | Lukos Engineering',
   description: 'Lukos Engineering - техническое обследование зданий в Казахстане: 7 лет опыта, 3500+ объектов, 26 экспертов, лицензия и аккредитации.',
   keywords: 'о компании lukos, техническое обследование караганда, лаборатория неразрушающего контроля, аттестованные эксперты',
   alternates: { canonical: 'https://www.lukosgroup.kz/engineering/about' },
@@ -18,5 +19,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <AboutPage />
+  return (
+    <>
+      <BreadcrumbJsonLd items={[{ name: "Lukos Engineering", path: "/engineering" }, { name: "О направлении", path: "/engineering/about" }]} />
+      <AboutPage />
+    </>
+  );
 }

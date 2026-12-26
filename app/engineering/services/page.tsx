@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import ServicesPage from './ServicePage';
+import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd"
 
 export const metadata: Metadata = {
   title: 'Услуги по обследованию зданий | Lukos Engineering',
@@ -18,5 +19,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ServicesPage />
+  return (
+    <>
+      <BreadcrumbJsonLd items={[{ name: "Lukos Engineering", path: "/engineering" }, { name: "Услуги", path: "/engineering/services" }]} />
+      <ServicesPage />
+    </>
+  );
 }
