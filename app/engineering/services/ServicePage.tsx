@@ -3,6 +3,14 @@ import Link from "next/link";
 import DivisionPageHero from "../../components/DivisionPageHero";
 import { services } from "./data";
 import { SERVICE_PHOTO } from "./photos";
+import RuledList from "../../components/RuledList";
+
+const PREPARE = [
+  { title: "Что за объект", text: "Назначение, этажность или высота, площадь, год постройки. Достаточно примерно." },
+  { title: "Зачем нужно заключение", text: "Реконструкция или перепланировка, покупка или продажа, банк, суд, плановое обследование, авария." },
+  { title: "Какие есть документы", text: "Проект, исполнительная документация, прежние заключения. Если документов нет, выполним обмеры на объекте." },
+  { title: "Где находится", text: "Город или район. Выезжаем во все регионы Казахстана." },
+];
 
 // Список услуг Engineering: каждая услуга - строка с фото, описанием, поводами заказать и ссылкой.
 export default function ServicesPage() {
@@ -47,6 +55,41 @@ export default function ServicesPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* Обследование целиком или отдельная услуга */}
+      <section className="bg-concrete py-16 md:py-24 px-6">
+        <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-10">
+          <h2 className="lg:col-span-5 text-4xl md:text-5xl font-semibold leading-[1.05]">Обследование целиком или отдельная услуга</h2>
+          <div className="lg:col-span-7 space-y-5 text-lg leading-relaxed text-graphite max-w-[44rem]">
+            <p>
+              Чаще всего заказывают техническое обследование целиком. В него уже входят дефектоскопия, испытания бетона
+              и металла, геодезические замеры и поверочный расчёт: всё это нужно, чтобы определить категорию технического
+              состояния конструкций и выдать заключение.
+            </p>
+            <p>
+              Отдельно эти работы заказывают, когда задача узкая: проверить сварные швы перед приёмкой, измерить крен
+              или осадку, подтвердить прочность бетона, пересчитать конструкцию под новую нагрузку. Если не уверены,
+              что нужно в вашем случае, опишите задачу, и мы подскажем состав работ.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Что подготовить для расчёта стоимости */}
+      <section className="py-16 md:py-24 px-6">
+        <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-5">
+            <h2 className="text-4xl md:text-5xl font-semibold leading-[1.05]">Что сообщить для расчёта стоимости</h2>
+            <p className="mt-6 text-lg text-graphite leading-relaxed">
+              Стоимость зависит от объекта и задачи. Чем больше из этого списка вы сообщите, тем точнее будет расчёт.
+              Отвечаем в течение часа в рабочее время.
+            </p>
+          </div>
+          <div className="lg:col-span-7">
+            <RuledList items={PREPARE} />
+          </div>
+        </div>
       </section>
     </main>
   );

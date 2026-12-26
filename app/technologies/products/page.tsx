@@ -5,6 +5,7 @@ import TechCTA from '../TechCTA'
 import BrandLogo from '../../components/BrandLogo'
 import { categories, brandByName } from '../data'
 import { getBrandLogo } from '../partnerLogos'
+import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd"
 
 export const metadata: Metadata = {
   title: 'Оборудование: серверы, СХД, сети, ИБП | Lukos Technologies',
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Lukos Technologies", path: "/technologies" }, { name: "Оборудование", path: "/technologies/products" }]} />
       <DivisionPageHero
         title="Что мы поставляем"
         description="Серверы, хранение данных, сети, рабочие места, питание и печать. Подберём технику под ваше ТЗ."

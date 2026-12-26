@@ -5,6 +5,7 @@ import BrandLogo from '../../components/BrandLogo'
 import TechCTA from '../TechCTA'
 import { brandList } from '../data'
 import { getBrandLogo } from '../partnerLogos'
+import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd"
 
 export const metadata: Metadata = {
   title: 'Бренды и производители | Lukos Technologies',
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Lukos Technologies", path: "/technologies" }, { name: "Бренды", path: "/technologies/brands" }]} />
       <DivisionPageHero
         title="Официальный дилер ведущих производителей"
         description="Работаем через официальных дистрибьюторов и поставляем оригинальную технику более 150 международных производителей. Ниже основные бренды, полный список шире."

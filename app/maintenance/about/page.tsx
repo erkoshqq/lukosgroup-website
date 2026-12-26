@@ -3,6 +3,7 @@ import DivisionPageHero from '../../components/DivisionPageHero'
 import RuledList from '../../components/RuledList'
 import MaintCTA from '../MaintCTA'
 import { industries } from '../data'
+import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd"
 
 export const metadata: Metadata = {
   title: 'О направлении | Lukos Maintenance',
@@ -36,6 +37,7 @@ const groupLinks = [
 export default function Page() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Lukos Maintenance", path: "/maintenance" }, { name: "О направлении", path: "/maintenance/about" }]} />
       <DivisionPageHero
         title="Бригада на вашем производстве"
         description="Lukos Maintenance - направление группы компаний LUKOS по обслуживанию и ремонту динамического оборудования на действующих предприятиях."

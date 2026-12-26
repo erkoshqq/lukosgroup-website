@@ -7,6 +7,7 @@ import Reveal from '../../components/Reveal'
 import OfficeMap from '../../components/OfficeMap'
 import { contactInfo, getPhones } from '../../components/contactInfo'
 import { services } from '../data'
+import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd"
 
 export const metadata: Metadata = {
   title: 'Контакты | Lukos Maintenance',
@@ -37,6 +38,7 @@ const row = 'flex items-start gap-4 p-6 bg-concrete rounded-sm hover:bg-gray-100
 export default function Page() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Lukos Maintenance", path: "/maintenance" }, { name: "Контакты", path: "/maintenance/contact" }]} />
       <DivisionPageHero
         eyebrow="СВЯЖИТЕСЬ С НАМИ"
         title="Контакты"

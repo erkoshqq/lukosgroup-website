@@ -7,6 +7,7 @@ import Reveal from '../../components/Reveal'
 import OfficeMap from '../../components/OfficeMap'
 import { contactInfo, getPhones } from '../../components/contactInfo'
 import { services } from '../services/data'
+import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd"
 
 const extraFields = [
   { name: 'service', label: 'Услуга', options: [...services.map((s) => s.title), 'Другое'] },
@@ -36,6 +37,7 @@ const row = 'flex items-start gap-4 p-6 bg-concrete rounded-sm hover:bg-gray-100
 export default function Page() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: "Lukos Engineering", path: "/engineering" }, { name: "Контакты", path: "/engineering/contact" }]} />
       <DivisionPageHero
         eyebrow="СВЯЖИТЕСЬ С НАМИ"
         title="Контакты"
