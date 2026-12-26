@@ -34,10 +34,10 @@ export default function Configurator({ categories }: { categories: ConfiguratorC
               role="tab"
               aria-selected={selected}
               onClick={() => setActive(c.slug)}
-              className={`flex items-center gap-4 shrink-0 text-left rounded-xl px-5 py-4 border transition-colors ${
+              className={`flex items-center gap-4 shrink-0 text-left rounded-sm px-5 py-4 border transition-colors ${
                 selected
-                  ? "bg-white text-blue-900 border-white shadow-lg"
-                  : "bg-white/5 text-blue-100 border-white/15 hover:bg-white/10"
+                  ? "bg-white text-navy border-white shadow-lg"
+                  : "bg-white/5 text-white/75 border-white/15 hover:bg-white/10"
               }`}
             >
               <TechIcon type={c.slug as TechIconType} className="w-8 h-8 shrink-0" />
@@ -50,30 +50,30 @@ export default function Configurator({ categories }: { categories: ConfiguratorC
       {/* Содержимое */}
       <div
         role="tabpanel"
-        className="lg:col-span-8 bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-8 md:p-10"
+        className="lg:col-span-8 bg-white/10 backdrop-blur-sm border border-white/20 rounded-sm p-8 md:p-10"
       >
         <div className="flex items-start gap-6 mb-8">
-          <TechIcon type={current.slug as TechIconType} className="w-16 h-16 text-blue-200 shrink-0" />
+          <TechIcon type={current.slug as TechIconType} className="w-16 h-16 text-white/70 shrink-0" />
           <div>
             <h3 className="text-2xl md:text-3xl font-semibold text-white mb-2">{current.title}</h3>
-            <p className="text-blue-100 leading-relaxed max-w-2xl">{current.text}</p>
+            <p className="text-white/75 leading-relaxed max-w-2xl">{current.text}</p>
           </div>
         </div>
 
-        <p className="text-xs text-blue-300 tracking-[0.2em] uppercase mb-4">Доступные бренды</p>
+        <p className="text-xs text-white/60 mb-4">Доступные бренды</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-10">
           {current.brands.map((b) => (
             <Link
               key={b.slug}
               href={`/technologies/brands/${b.slug}`}
-              className="bg-white rounded-xl h-20 px-4 flex items-center justify-center hover:shadow-lg transition-shadow"
+              className="bg-white rounded-sm h-20 px-4 flex items-center justify-center transition-shadow"
             >
               <BrandLogo
                 name={b.name}
                 logo={b.logo}
                 align="center"
                 className="h-12 w-full"
-                fallbackClassName="text-base font-bold text-blue-900 text-center leading-tight"
+                fallbackClassName="text-base font-bold text-navy text-center leading-tight"
               />
             </Link>
           ))}
@@ -82,13 +82,13 @@ export default function Configurator({ categories }: { categories: ConfiguratorC
         <div className="flex flex-wrap gap-3">
           <Link
             href={`/technologies/contact?category=${current.slug}`}
-            className="inline-flex items-center justify-center px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-lg transition-colors"
+            className="inline-flex items-center justify-center px-6 py-3 bg-navy hover:bg-[#1d3866] text-white font-semibold rounded-sm transition-colors"
           >
             Запросить предложение
           </Link>
           <Link
             href={`/technologies/products/${current.slug}`}
-            className="inline-flex items-center justify-center px-6 py-3 border border-white/30 text-white font-medium rounded-lg hover:bg-white/10 transition-colors"
+            className="inline-flex items-center justify-center px-6 py-3 border border-white/30 text-white font-medium rounded-sm hover:bg-white/10 transition-colors"
           >
             Подробнее о категории
           </Link>

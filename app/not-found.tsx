@@ -26,7 +26,7 @@ export default function NotFound() {
       >
         <Link
           href="/"
-          className="inline-flex items-center justify-center mt-10 px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-lg transition-colors"
+          className="inline-flex items-center justify-center mt-10 px-6 py-3 bg-navy hover:bg-[#1d3866] text-white font-semibold rounded-sm transition-colors"
         >
           На главную
         </Link>
@@ -40,13 +40,13 @@ export default function NotFound() {
               <Link
                 key={d.href}
                 href={d.href}
-                className="block bg-gray-50 p-8 rounded-2xl border border-gray-200 hover:shadow-xl transition-all duration-300"
+                className="block bg-concrete p-8 rounded-sm border border-rule transition-all duration-300"
               >
-                <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
-                  <Icon className="w-7 h-7 text-blue-900" />
+                <div className="w-14 h-14 bg-concrete rounded-sm flex items-center justify-center mb-6">
+                  <Icon className="w-7 h-7 text-navy" />
                 </div>
-                <h2 className="text-xl font-semibold text-gray-900 mb-2">{d.name}</h2>
-                <p className="text-gray-600 leading-relaxed">{d.text}</p>
+                <h2 className="text-xl font-semibold text-ink mb-2">{d.name}</h2>
+                <p className="text-graphite leading-relaxed">{d.text}</p>
               </Link>
             )
           })}

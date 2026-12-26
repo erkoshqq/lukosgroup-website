@@ -2,8 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import DivisionPageHero from '../../../components/DivisionPageHero'
-import SectionHeading from '../../../components/SectionHeading'
-import Reveal from '../../../components/Reveal'
+import RuledList from '../../../components/RuledList'
 import TechCTA from '../../TechCTA'
 import { brandList, categoriesForBrand } from '../../data'
 import BrandLogo from '../../../components/BrandLogo'
@@ -44,83 +43,54 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const cats = categoriesForBrand(brand.name)
   const others = brandList.filter((b) => b.slug !== brand.slug)
 
+  const listItems = cats.length
+    ? cats.map((c) => ({ title: c.title, text: c.text, href: `/technologies/products/${c.slug}` }))
+    : (brand.products ?? []).map((p) => ({ title: p }))
+
   return (
     <>
-      <DivisionPageHero
-        eyebrow="ОФИЦИАЛЬНЫЙ ДИЛЕР"
-        title={brand.name}
-        description={brand.text}
-        visual={
-          <div className="ml-auto w-80 h-40 bg-white rounded-2xl shadow-2xl flex items-center justify-center p-8">
-            <BrandLogo name={brand.name} logo={logo} align="center" className="h-full w-full" fallbackClassName="text-4xl font-bold text-blue-900 text-center" />
+      <DivisionPageHero title={`${brand.name} в Казахстане`} description={brand.text}>
+        <Link
+          href="/technologies/contact"
+          className="inline-flex items-center mt-9 px-7 py-4 bg-white text-navy font-medium rounded-sm hover:bg-concrete transition-colors"
+        >
+          Запросить предложение
+        </Link>
+      </DivisionPageHero>
+
+      <section className="w-full bg-white text-ink py-20 md:py-28 px-6">
+        <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-5">
+            <div className="relative h-24 w-64 mb-8">
+              <BrandLogo name={brand.name} logo={logo} className="h-full w-full" fallbackClassName="font-cond text-4xl font-semibold text-ink" />
+            </div>
+            <h2 className="text-4xl font-semibold leading-[1.05]">Поставка оборудования {brand.name}</h2>
+            <p className="mt-5 text-lg text-graphite leading-relaxed">
+              Lukos Technologies - официальный дилер {brand.name}. Подбираем оборудование под ваше ТЗ,
+              поставляем, монтируем и настраиваем на месте.
+            </p>
           </div>
-        }
-      />
-
-      <section className="w-full bg-white py-24 md:py-32 px-6">
-        <div className="max-w-[1600px] mx-auto">
-          <div className="grid grid-cols-1 gap-8 items-start">
-            <Reveal delay={0.15}>
-              <h2 className="text-3xl md:text-4xl font-semibold text-gray-900 mb-6">
-                Поставка оборудования {brand.name}
-              </h2>
-              <p className="text-gray-600 text-lg leading-relaxed mb-8">
-                Lukos Technologies - официальный дилер {brand.name}. Подбираем оборудование под
-                ваше ТЗ, поставляем, монтируем и настраиваем на месте.
-              </p>
-
-              {cats.length === 0 && brand.products && (
-                <>
-                  <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">
-                    ПРОДУКЦИЯ
-                  </p>
-                  <ul className="flex flex-wrap gap-3">
-                    {brand.products.map((p) => (
-                      <li key={p} className="text-sm text-blue-900 bg-blue-100 rounded-lg px-4 py-2">
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-
-              {cats.length > 0 && (
-                <>
-                  <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">
-                    КАТЕГОРИИ ОБОРУДОВАНИЯ
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    {cats.map((c) => (
-                      <Link
-                        key={c.slug}
-                        href={`/technologies/products/${c.slug}`}
-                        className="text-sm text-blue-900 bg-blue-100 rounded-lg px-4 py-2 hover:bg-blue-200 transition-colors"
-                      >
-                        {c.title}
-                      </Link>
-                    ))}
-                  </div>
-                </>
-              )}
-            </Reveal>
-          </div>
+          {listItems.length > 0 && (
+            <div className="lg:col-span-6 lg:col-start-7">
+              <h3 className="text-sm text-graphite mb-3">{cats.length ? 'Категории оборудования' : 'Продукция'}</h3>
+              <RuledList items={listItems} />
+            </div>
+          )}
         </div>
       </section>
 
-      <section className="w-full bg-gray-50 py-24 md:py-32 px-6">
-        <div className="max-w-[1600px] mx-auto">
-          <SectionHeading eyebrow="ПАРТНЁРЫ" title="Другие бренды" />
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+      <section className="w-full bg-concrete text-ink py-16 md:py-20 px-6">
+        <div className="max-w-[1400px] mx-auto">
+          <h2 className="text-3xl font-semibold">Другие бренды</h2>
+          <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-lg">
             {others.map((b) => (
-              <Link
-                key={b.slug}
-                href={`/technologies/brands/${b.slug}`}
-                className="flex items-center justify-center text-center p-6 bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 text-lg font-bold text-gray-700"
-              >
-                {b.name}
-              </Link>
+              <li key={b.slug}>
+                <Link href={`/technologies/brands/${b.slug}`} className="underline underline-offset-4 decoration-rule hover:decoration-ink">
+                  {b.name}
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 

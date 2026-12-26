@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import DivisionPageHero from '../../components/DivisionPageHero'
 import SectionHeading from '../../components/SectionHeading'
-import Reveal from '../../components/Reveal'
+import RuledList from '../../components/RuledList'
 import MaintCTA from '../MaintCTA'
 import { steps, principles, team } from '../data'
 
@@ -25,89 +25,45 @@ export default function Page() {
   return (
     <>
       <DivisionPageHero
-        eyebrow="КАК МЫ РАБОТАЕМ"
         title="Подстраиваемся под процессы предприятия"
-        description="Работаем по заявкам, в системах учёта заказчика и по его стандартам безопасности"
+        description="Работаем по заявкам, в системах учёта заказчика и по его стандартам безопасности."
       />
 
-      {/* Шаги */}
-      <section className="w-full bg-white py-24 md:py-32 px-6">
-        <div className="max-w-[1100px] mx-auto">
-          <SectionHeading
-            eyebrow="ПОРЯДОК РАБОТЫ"
-            title="От заявки до акта"
-            description="Четыре понятных шага"
-          />
-          <div className="relative">
-            <div className="absolute left-7 top-0 bottom-0 w-px bg-blue-100 hidden md:block" />
-            <div className="space-y-6">
-              {steps.map((s, i) => {
-                const Icon = s.icon
-                return (
-                  <Reveal key={s.title} delay={i * 0.1}>
-                    <div className="relative flex gap-6 bg-gray-50 p-8 rounded-2xl border border-gray-200">
-                      <div className="relative z-10 w-14 h-14 bg-blue-900 rounded-xl flex items-center justify-center shrink-0">
-                        <Icon className="w-7 h-7 text-white" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-500 tracking-[0.2em] uppercase mb-2">Шаг {i + 1}</p>
-                        <h3 className="text-xl font-semibold text-gray-900 mb-2">{s.title}</h3>
-                        <p className="text-gray-900 leading-relaxed mb-2">{s.text}</p>
-                        <p className="text-gray-600 leading-relaxed">{s.details}</p>
-                      </div>
-                    </div>
-                  </Reveal>
-                )
-              })}
+      {/* Шаги: последовательность, поэтому нумерация */}
+      <section className="w-full bg-white text-ink py-20 md:py-28 px-6">
+        <div className="max-w-[1400px] mx-auto">
+          <SectionHeading title="От заявки до акта" />
+          <ol className="border-t-2 border-ink">
+            {steps.map((s, i) => (
+              <li key={s.title} className="grid md:grid-cols-12 gap-4 md:gap-10 py-8 border-b border-rule">
+                <span className="md:col-span-1 font-cond text-5xl font-medium text-rule leading-none">{i + 1}</span>
+                <h3 className="md:col-span-4 text-2xl font-semibold leading-tight">{s.title}</h3>
+                <div className="md:col-span-7">
+                  <p className="text-lg leading-relaxed">{s.text}</p>
+                  <p className="mt-2 text-graphite leading-relaxed">{s.details}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="w-full bg-concrete text-ink py-20 md:py-28 px-6">
+        <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-7">
+            <h2 className="text-4xl font-semibold leading-[1.05]">Как мы работаем на предприятии</h2>
+            <div className="mt-8">
+              <RuledList items={principles.map((p) => ({ title: p.title, text: p.text }))} />
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Принципы */}
-      <section className="w-full bg-gray-50 py-24 md:py-32 px-6">
-        <div className="max-w-[1600px] mx-auto">
-          <SectionHeading
-            eyebrow="НА ОБЪЕКТЕ"
-            title="Как мы работаем на предприятии"
-            description="Особенности, которые важны для действующего производства"
-          />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {principles.map((p, i) => {
-              const Icon = p.icon
-              return (
-                <Reveal key={p.title} delay={i * 0.1}>
-                  <div className="h-full bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300">
-                    <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
-                      <Icon className="w-7 h-7 text-blue-900" />
-                    </div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-3">{p.title}</h3>
-                    <p className="text-gray-600 leading-relaxed">{p.text}</p>
-                  </div>
-                </Reveal>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Команда */}
-      <section className="w-full bg-white py-24 px-6">
-        <div className="max-w-[1100px] mx-auto">
-          <SectionHeading
-            eyebrow="КОМАНДА"
-            title="Кто выезжает на объект"
-            description="Собственная команда, закрывающая весь цикл работ"
-          />
-          <Reveal>
-            <div className="flex flex-wrap justify-center gap-3">
+          <div className="lg:col-span-4 lg:col-start-9">
+            <h2 className="text-4xl font-semibold leading-[1.05]">Кто выезжает на объект</h2>
+            <ul className="mt-8 border-t border-rule">
               {team.map((t) => (
-                <span key={t} className="text-base text-blue-900 bg-blue-100 rounded-lg px-5 py-3">
-                  {t}
-                </span>
+                <li key={t} className="py-3 border-b border-rule">{t}</li>
               ))}
-            </div>
-          </Reveal>
+            </ul>
+          </div>
         </div>
       </section>
 

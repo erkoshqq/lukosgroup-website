@@ -34,18 +34,19 @@ export default function Footer({ brand }: { brand?: BrandKey }) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-900 text-gray-300">
+    <footer className="bg-ink text-white/75">
       {/* Main Footer */}
-      <div className="max-w-[1600px] mx-auto px-6 py-16">
+      <div className="max-w-[1400px] mx-auto px-6 py-16">
         <div className={`grid grid-cols-1 md:grid-cols-2 gap-12 ${lgCols}`}>
           
           {/* Company Info */}
           <div>
             <Link href="/" className="text-2xl font-bold text-white mb-6 block">
               <span className="font-light">lukos</span>
+              <span className="text-white/30 font-light">/</span>
               <span className="font-bold">group</span>
             </Link>
-            <p className="text-gray-400 text-sm leading-relaxed mb-6">
+            <p className="text-white/60 text-sm leading-relaxed mb-6">
               {description}
             </p>
             <div className="flex gap-4">
@@ -112,7 +113,7 @@ export default function Footer({ brand }: { brand?: BrandKey }) {
             <h3 className="text-white font-semibold text-lg mb-6">Контакты</h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
+                <Phone className="w-5 h-5 text-white/60 flex-shrink-0 mt-0.5" />
                 <div>
                   {phoneGroups.map((g, gi) => (
                     <div key={g.title ?? "all"} className={gi ? "mt-4" : ""}>
@@ -141,19 +142,19 @@ export default function Footer({ brand }: { brand?: BrandKey }) {
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
+                <Mail className="w-5 h-5 text-white/60 flex-shrink-0 mt-0.5" />
                 <a href="mailto:info@lukosgroup.kz" className="hover:text-white transition-colors text-sm">
                   info@lukosgroup.kz
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-white/60 flex-shrink-0 mt-0.5" />
                 <a href="https://go.2gis.com/dMrav" className="hover:text-white transition-colors text-sm">
                   г. Караганда, район им. Казыбек би ул. Орлова, стр. 113/2
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Clock className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
+                <Clock className="w-5 h-5 text-white/60 flex-shrink-0 mt-0.5" />
                 <span className="text-sm">
                   {contactInfo.hours.map((h) => (
                     <span key={h} className="block">{h}</span>
@@ -166,8 +167,8 @@ export default function Footer({ brand }: { brand?: BrandKey }) {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-gray-800">
-        <div className="max-w-[1600px] mx-auto px-6 py-6">
+      <div className="border-t border-white/10">
+        <div className="max-w-[1400px] mx-auto px-6 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-500 text-sm text-center md:text-left">
               © {currentYear} LUKOS GROUP. Все права защищены.

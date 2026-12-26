@@ -1,39 +1,34 @@
 import Link from "next/link";
-import { Clock, FileCheck, ShieldCheck, MapPin, ChevronDown, ArrowRight, Scale } from "lucide-react";
+import { ChevronDown, Scale } from "lucide-react";
 import type { ServiceSeoContent } from "../seoContent";
 import { services } from "../data";
 
-const factIcons = [Clock, FileCheck, ShieldCheck, MapPin];
 
 // Короткие факты под hero: срок, заключение, аккредитация, опыт
 export function ServiceFacts({ content }: { content: ServiceSeoContent }) {
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mt-10 max-w-[1100px]">
-      {content.facts.map((f, i) => {
-        const Icon = factIcons[i % factIcons.length];
-        return (
-          <div key={f.label} className="rounded-xl p-4 md:p-5 border border-white/20 bg-white/5 backdrop-blur-sm">
-            <Icon className="w-5 h-5 text-blue-300 mb-3" />
-            <p className="text-xs uppercase tracking-wider text-blue-200 mb-1">{f.label}</p>
-            <p className="text-lg sm:text-xl md:text-2xl font-bold text-white break-words">{f.value}</p>
-            {f.note && <p className="text-sm text-blue-200/80 mt-1">{f.note}</p>}
-          </div>
-        );
-      })}
-    </div>
+    <dl className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1100px] border-t border-white/20 pt-6">
+      {content.facts.map((f) => (
+        <div key={f.label}>
+          <dt className="text-sm text-white/60">{f.label}</dt>
+          <dd className="mt-1 font-cond text-2xl md:text-3xl font-semibold break-words">{f.value}</dd>
+          {f.note && <dd className="text-sm text-white/70 mt-1">{f.note}</dd>}
+        </div>
+      ))}
+    </dl>
   );
 }
 
 function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-2xl md:text-3xl font-semibold text-gray-900 mb-6">{children}</h2>;
+  return <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-6">{children}</h2>;
 }
 
 function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="space-y-3">
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-3 text-gray-700">
-          <span className="w-2 h-2 bg-blue-900 rounded-full mt-2.5 shrink-0" />
+        <li key={item} className="flex items-start gap-3 text-ink">
+          <span className="w-2 h-px bg-ink mt-3 shrink-0" />
           <span className="leading-relaxed">{item}</span>
         </li>
       ))}
@@ -45,7 +40,7 @@ export function ServiceIntro({ content }: { content: ServiceSeoContent }) {
   return (
     <div className="space-y-5">
       {content.intro.map((p) => (
-        <p key={p} className="text-gray-700 text-lg leading-relaxed">{p}</p>
+        <p key={p} className="text-ink text-lg leading-relaxed">{p}</p>
       ))}
     </div>
   );
@@ -57,21 +52,16 @@ export function ServiceMandatory({ content }: { content: ServiceSeoContent }) {
   return (
     <div>
       <H2>{m.title}</H2>
-      <ol className="grid md:grid-cols-2 gap-3">
-        {m.items.map((item, i) => (
-          <li key={item} className="flex items-start gap-4 p-4 bg-white rounded-lg border border-gray-200">
-            <span className="w-7 h-7 shrink-0 rounded-full bg-blue-900 text-white text-sm font-semibold flex items-center justify-center">
-              {i + 1}
-            </span>
-            <span className="text-gray-700 leading-relaxed">{item}</span>
-          </li>
+      <ul className="grid md:grid-cols-2 gap-x-10 border-t border-rule">
+        {m.items.map((item) => (
+          <li key={item} className="py-4 border-b border-rule leading-relaxed">{item}</li>
         ))}
-      </ol>
-      <p className="text-sm text-gray-500 mt-4 flex items-start gap-2">
+      </ul>
+      <p className="text-sm text-graphite mt-4 flex items-start gap-2">
         <Scale className="w-4 h-4 mt-0.5 shrink-0" />
         <span>
           Источник:{" "}
-          <a href={m.source.href} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">
+          <a href={m.source.href} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">
             {m.source.label}
           </a>
         </span>
@@ -89,14 +79,11 @@ export function ServiceDeliverables({ content }: { content: ServiceSeoContent })
         <Bullets items={content.deliverables.items} />
       </div>
       {content.accepters && (
-      <div className="p-6 md:p-8 bg-blue-900 text-white rounded-2xl self-start">
-        <h2 className="text-2xl font-semibold mb-6">Кто принимает наше заключение</h2>
-        <ul className="space-y-3">
+      <div>
+        <H2>Кто принимает наше заключение</H2>
+        <ul className="border-t border-rule">
           {content.accepters.map((a) => (
-            <li key={a} className="flex items-start gap-3">
-              <FileCheck className="w-5 h-5 text-blue-300 mt-0.5 shrink-0" />
-              <span className="text-blue-50">{a}</span>
-            </li>
+            <li key={a} className="py-3 border-b border-rule">{a}</li>
           ))}
         </ul>
       </div>
@@ -110,23 +97,22 @@ export function ServicePricing({ content }: { content: ServiceSeoContent }) {
     <div>
       <H2>Из чего складывается стоимость</H2>
       <div className="grid md:grid-cols-2 gap-6">
-        <div className="p-6 bg-white rounded-xl border border-gray-200">
-          <h3 className="font-semibold text-gray-900 mb-4 text-lg">Что влияет на цену</h3>
+        <div className="border-t-2 border-ink pt-5">
+          <h3 className="font-semibold text-ink mb-4 text-lg">Что влияет на цену</h3>
           <Bullets items={content.pricing.factors} />
         </div>
-        <div className="p-6 bg-white rounded-xl border border-gray-200">
-          <h3 className="font-semibold text-gray-900 mb-4 text-lg">Что подготовить для расчёта</h3>
+        <div className="border-t-2 border-ink pt-5">
+          <h3 className="font-semibold text-ink mb-4 text-lg">Что подготовить для расчёта</h3>
           <Bullets items={content.pricing.prepare} />
         </div>
       </div>
-      <div className="mt-6 p-6 bg-blue-50 rounded-xl border-l-4 border-blue-900 flex flex-col md:flex-row md:items-center gap-4 justify-between">
-        <p className="text-gray-700 leading-relaxed">{content.pricing.note}</p>
+      <div className="mt-8 p-6 md:p-8 bg-concrete flex flex-col md:flex-row md:items-center gap-4 justify-between">
+        <p className="text-ink leading-relaxed">{content.pricing.note}</p>
         <Link
           href="/engineering/contact"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-900 text-white rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-navy text-white rounded-sm hover:bg-[#1d3866] transition-colors whitespace-nowrap"
         >
           Рассчитать стоимость
-          <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
     </div>
@@ -140,16 +126,15 @@ export function ServicePerformer({ content }: { content: ServiceSeoContent }) {
         <H2>Кто выполняет и на каком основании</H2>
         <div className="space-y-4">
           {content.performer.map((p) => (
-            <p key={p} className="text-gray-700 leading-relaxed">{p}</p>
+            <p key={p} className="text-ink leading-relaxed">{p}</p>
           ))}
         </div>
       </div>
       <div>
         <H2>Где работаем</H2>
-        <p className="text-gray-700 leading-relaxed">{content.geography}</p>
-        <Link href="/engineering/projects" className="inline-flex items-center gap-2 mt-4 text-blue-900 font-medium hover:underline">
+        <p className="text-ink leading-relaxed">{content.geography}</p>
+        <Link href="/engineering/projects" className="inline-block mt-4 font-medium underline underline-offset-[6px] decoration-1 hover:decoration-2">
           Карта объектов и проекты
-          <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
     </div>
@@ -160,14 +145,14 @@ export function ServiceFaq({ content }: { content: ServiceSeoContent }) {
   return (
     <div>
       <H2>Частые вопросы</H2>
-      <div className="space-y-3">
+      <div>
         {content.faq.map((item) => (
-          <details key={item.q} className="group bg-white rounded-xl border border-gray-200 open:shadow-sm">
-            <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 font-medium text-gray-900">
+          <details key={item.q} className="group border-b border-rule first:border-t">
+            <summary className="flex items-center justify-between gap-4 cursor-pointer list-none py-5 font-medium text-ink">
               <h3 className="text-lg">{item.q}</h3>
-              <ChevronDown className="w-5 h-5 text-gray-500 shrink-0 transition-transform group-open:rotate-180" />
+              <ChevronDown className="w-5 h-5 text-graphite shrink-0 transition-transform group-open:rotate-180" />
             </summary>
-            <p className="px-5 pb-5 -mt-1 text-gray-700 leading-relaxed">{item.a}</p>
+            <p className="pb-5 -mt-1 text-graphite leading-relaxed max-w-[44rem]">{item.a}</p>
           </details>
         ))}
       </div>
@@ -183,22 +168,16 @@ export function ServiceRelated({ content }: { content: ServiceSeoContent }) {
   return (
     <div>
       <H2>Связанные услуги</H2>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {items.map((s) => {
-          const Icon = s.icon;
-          return (
-            <Link
-              key={s.id}
-              href={`/engineering/services/${s.id}`}
-              className="group p-5 bg-white rounded-xl border border-gray-200 hover:border-blue-900 transition-colors"
-            >
-              <Icon className="w-6 h-6 text-blue-900 mb-3" />
-              <p className="font-semibold text-gray-900 mb-1">{s.title}</p>
-              <p className="text-sm text-gray-600 line-clamp-2">{s.shortDesc}</p>
+      <ul className="border-t border-rule">
+        {items.map((s) => (
+          <li key={s.id} className="border-b border-rule">
+            <Link href={`/engineering/services/${s.id}`} className="group grid sm:grid-cols-[minmax(0,16rem)_1fr] gap-x-10 gap-y-1 py-4">
+              <span className="font-semibold group-hover:underline underline-offset-4">{s.title}</span>
+              <span className="text-graphite">{s.shortDesc}</span>
             </Link>
-          );
-        })}
-      </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

@@ -1,26 +1,12 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-// Плавное появление блока при прокрутке - как на страницах Engineering.
+// Раньше блок плавно выезжал при прокрутке. Теперь это обычная обёртка:
+// появление каждого блока с анимацией выглядит шаблонно.
 export default function Reveal({
   children,
-  delay = 0,
   className = "",
 }: {
   children: React.ReactNode;
   delay?: number;
   className?: string;
 }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }

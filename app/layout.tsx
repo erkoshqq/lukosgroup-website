@@ -1,4 +1,12 @@
 import "./globals.css";
+import "@fontsource/fira-sans/400.css";
+import "@fontsource/fira-sans/500.css";
+import "@fontsource/fira-sans/600.css";
+import "@fontsource/fira-sans/700.css";
+import "@fontsource/fira-sans-condensed/500.css";
+import "@fontsource/fira-sans-condensed/600.css";
+import "@fontsource/fira-sans-condensed/700.css";
+import MotionSettings from "./components/MotionSettings";
 import SmoothScroll from "./components/SmoothScroll";
 import { Analytics } from '@vercel/analytics/react';
 import type { Metadata } from 'next'
@@ -28,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ru">
       <body>
         <SmoothScroll />
-        {children}
+        <MotionSettings>{children}</MotionSettings>
         <Analytics />
       </body>
     </html>

@@ -15,42 +15,31 @@ export default function CertificatesSlider() {
 
   return (
     <>
-      <section className="w-full bg-white py-20 px-6 border-t border-gray-200">
-        <div className="max-w-[1600px] mx-auto">
+      <section className="w-full bg-white py-20 px-6 border-t border-rule">
+        <div className="max-w-[1400px] mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
             className="mb-10"
           >
-            <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">
-              Разрешительная документация
-            </p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-900 mb-3">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-ink mb-3">
               Лицензии и аккредитации
             </h2>
-            <p className="text-gray-600">Документы выданы {PERMIT_HOLDER}.</p>
+            <p className="text-graphite">Документы выданы {PERMIT_HOLDER}.</p>
           </motion.div>
 
           <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
-            {permitDocuments.map((doc, index) => {
+            {permitDocuments.map((doc) => {
               const hasScan = doc.images.length > 0;
               const Card = hasScan ? "button" : "div";
               return (
                 <motion.div
                   key={doc.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.05 }}
                 >
                   <Card
                     {...(hasScan ? { onClick: () => setOpen({ doc, page: 0 }), type: "button" as const } : {})}
-                    className={`group w-full h-full text-left flex gap-4 p-4 rounded-xl border border-gray-200 bg-gray-50 transition-all ${hasScan ? "hover:border-blue-900 hover:shadow-lg cursor-pointer" : ""}`}
+                    className={`group w-full h-full text-left flex gap-4 p-4 rounded-sm border border-rule bg-concrete transition-all ${hasScan ? "hover:border-navy cursor-pointer" : ""}`}
                   >
                     {/* Превью скана */}
-                    <div className="relative w-24 sm:w-28 shrink-0 aspect-[1/1.414] rounded-md overflow-hidden bg-white border border-gray-200">
+                    <div className="relative w-24 sm:w-28 shrink-0 aspect-[1/1.414] rounded-md overflow-hidden bg-white border border-rule">
                       {hasScan ? (
                         <>
                           <Image
@@ -60,7 +49,7 @@ export default function CertificatesSlider() {
                             sizes="112px"
                             className="object-cover object-top"
                           />
-                          <span className="absolute inset-0 bg-blue-900/0 group-hover:bg-blue-900/40 transition-colors flex items-center justify-center">
+                          <span className="absolute inset-0 bg-navy/0 group-hover:bg-navy/40 transition-colors flex items-center justify-center">
                             <ZoomIn className="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
                           </span>
                         </>
@@ -74,16 +63,16 @@ export default function CertificatesSlider() {
 
                     {/* Реквизиты */}
                     <div className="min-w-0 flex flex-col">
-                      <span className="self-start text-[11px] uppercase tracking-wider font-semibold text-blue-900 bg-blue-100 rounded px-2 py-0.5 mb-2">
+                      <span className="self-start text-sm text-graphite mb-1">
                         {doc.kind}
                       </span>
-                      <h3 className="font-semibold text-gray-900 leading-snug mb-1">{doc.title}</h3>
-                      <p className="text-sm text-gray-600 leading-snug mb-3 line-clamp-3">{doc.scope}</p>
-                      <dl className="mt-auto text-xs text-gray-500 space-y-0.5">
-                        <div><dt className="inline">№ </dt><dd className="inline font-medium text-gray-700 break-all">{doc.number}</dd></div>
+                      <h3 className="font-semibold text-ink leading-snug mb-1">{doc.title}</h3>
+                      <p className="text-sm text-graphite leading-snug mb-3 line-clamp-3">{doc.scope}</p>
+                      <dl className="mt-auto text-xs text-graphite space-y-0.5">
+                        <div><dt className="inline">№ </dt><dd className="inline font-medium text-ink break-all">{doc.number}</dd></div>
                         <div>
                           <dt className="inline">от </dt><dd className="inline">{doc.issued}</dd>
-                          {doc.validUntil && (<><dt className="inline">, действует до </dt><dd className="inline font-medium text-gray-700">{doc.validUntil}</dd></>)}
+                          {doc.validUntil && (<><dt className="inline">, действует до </dt><dd className="inline font-medium text-ink">{doc.validUntil}</dd></>)}
                         </div>
                         {doc.issuer && <div><dt className="sr-only">Выдан</dt><dd>{doc.issuer}</dd></div>}
                       </dl>

@@ -9,7 +9,7 @@ export default function BrandLogo({
   logo,
   className = "h-16 w-[200px]",
   align = "left",
-  fallbackClassName = "text-2xl font-bold text-blue-900 leading-tight",
+  fallbackClassName = "text-2xl font-bold text-navy leading-tight",
 }: {
   name: string;
   logo?: string;

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import AboutPageHero from './AboutPage';
+import AboutPage from './AboutPage'
 
 export const metadata: Metadata = {
   title: 'О направлении | Lukos Engineering',
@@ -18,5 +18,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <AboutPageHero />
+  return <AboutPage />
 }

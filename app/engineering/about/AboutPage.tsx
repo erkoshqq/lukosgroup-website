@@ -1,650 +1,158 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Building2, Users, MapPin, TrendingUp, Shield, Search, Microscope, FileCheck, ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
-import { useCallback, useState, useRef } from "react";
-import useScrollLock from "../../components/useScrollLock";
 import Image from "next/image";
+import Link from "next/link";
+import DivisionPageHero from "../../components/DivisionPageHero";
+import RuledList from "../../components/RuledList";
+import CertificatesSlider from "../../components/CertificatesSlider";
+import ClientsMarquee from "../../components/ClientsMarquee";
+import { equipment } from "../../components/instrumentsData";
 
-export default function AboutPageHero() {
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const closeImage = useCallback(() => setSelectedImage(null), []);
-  useScrollLock(Boolean(selectedImage), closeImage);
-  const sliderRef = useRef<HTMLDivElement>(null);
+// «О направлении» Lukos Engineering: факты, команда, объекты, документы, заказчики.
 
-  const scroll = (direction: "left" | "right") => {
-    if (sliderRef.current) {
-      const scrollAmount = 400;
-      sliderRef.current.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth"
-      });
-    }
-  };
+const FACTS = [
+  { value: "7 лет", label: "работаем по всему Казахстану" },
+  { value: "3500+", label: "обследованных объектов" },
+  { value: "26", label: "инженеров и специалистов" },
+  { value: "12,3 млн м²", label: "обследованной площади" },
+];
 
-  // Фотографии с объектов
-  const projectPhotos = [
-    { id: 1, image: "/projects/amc.png", title: "Антенно-мачтовые сооружения" },
-    { id: 2, image: "/projects/electrostancia.png", title: "Электростанция" },
-    { id: 3, image: "/projects/elevator.png", title: "Элеватор" },
-    { id: 4, image: "/projects/gres1.png", title: "ГРЭСы" },
-    { id: 5, image: "/projects/lep.png", title: "Линия электропередачи" },
-    { id: 6, image: "/projects/object.png", title: "Промышленный объект" },
-    { id: 7, image: "/projects/prom.png", title: "Промышленный объект" },
-    { id: 9, image: "/projects/dom.png", title: "Гражданское здание" },
-  ];
+const HOW = [
+  {
+    title: "Аттестованные эксперты",
+    text: "Заключения подписывают аттестованные специалисты. Работаем по аккредитации I и II уровня ответственности и государственной лицензии на изыскания.",
+  },
+  {
+    title: "Собственные приборы",
+    text: `${equipment.length} приборов неразрушающего контроля, геодезии и лабораторных испытаний. Замеры не зависят от арендного оборудования.`,
+  },
+  {
+    title: "Мобильная лаборатория",
+    text: "Часть испытаний проводим прямо на объекте, поэтому результаты готовы быстрее. С ней выезжаем и в труднодоступные районы.",
+  },
+  {
+    title: "Вся страна",
+    text: "Офис в Караганде, объекты во всех регионах Казахстана: от жилых домов до промышленных и инфраструктурных сооружений.",
+  },
+];
 
+const SCOPE = [
+  { title: "Оценка несущей способности", text: "Определяем несущую способность конструкций и степень их износа." },
+  { title: "Выявление дефектов", text: "Находим скрытые дефекты неразрушающими методами контроля." },
+  { title: "Испытания материалов", text: "Проверяем прочность бетона, металла и кладки, следим за деформациями." },
+  { title: "Рекомендации по усилению", text: "Пишем, что и в каком порядке ремонтировать и усиливать." },
+];
+
+const WORK_PHOTOS = [
+  { src: "/images/team/georadar-zdanie.webp", caption: "Георадарное обследование грунта у здания" },
+  { src: "/images/team/ispytanie-betona.webp", caption: "Испытание бетона в шурфе" },
+  { src: "/images/team/ultrazvuk-kolonna.webp", caption: "Ультразвуковой контроль колонны" },
+  { src: "/images/spinairuletka.jpg", caption: "Обмерные работы" },
+  { src: "/images/nursipribor.jpg", caption: "Геодезическая съёмка тахеометром" },
+  { src: "/images/spinaipribor.jpg", caption: "Замеры на металлоконструкции" },
+];
+
+const OBJECT_PHOTOS = [
+  { src: "/projects/amc.png", title: "Антенно-мачтовые сооружения" },
+  { src: "/projects/electrostancia.png", title: "Электростанция" },
+  { src: "/projects/elevator.png", title: "Элеватор" },
+  { src: "/projects/gres1.png", title: "ГРЭС" },
+  { src: "/projects/lep.png", title: "Линия электропередачи" },
+  { src: "/projects/object.png", title: "Промышленный объект" },
+  { src: "/projects/prom.png", title: "Промышленный объект" },
+  { src: "/projects/dom.png", title: "Гражданское здание" },
+];
+
+export default function AboutPage() {
   return (
-    <>
-      {/* Hero Section */}
-      <section className="relative min-h-screen w-full bg-linear-to-b from-gray-800 to-gray-900 flex items-center">
-        {/* Background Image with Overlay */}
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-linear-to-b from-gray-900/90 to-gray-900/70 z-10"></div>
-          {/* Placeholder for background image */}
-          <div className="w-full h-full bg-gray-800"></div>
-        </div>
+    <main className="text-ink bg-white">
+      <DivisionPageHero
+        title="Инженерное направление LUKOS GROUP"
+        description="Обследуем здания и сооружения, проводим неразрушающий контроль, испытания и расчёты. Работаем по всему Казахстану."
+      >
+        <dl className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-[64rem] border-t border-white/20 pt-6">
+          {FACTS.map((f) => (
+            <div key={f.label} className="flex flex-col-reverse justify-end">
+              <dt className="mt-1 text-white/70 leading-snug">{f.label}</dt>
+              <dd className="font-cond text-4xl md:text-5xl font-semibold">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </DivisionPageHero>
 
-        {/* Content */}
-        <div className="relative z-20 max-w-[1600px] mx-auto px-6 py-32">
-          <div className="max-w-[1100px]">
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-blue-400 text-sm tracking-[0.2em] uppercase mb-6"
-            >
-              О КОМПАНИИ
-            </motion.p>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight"
-            >
-              Обеспечиваем безопасность и надёжность объектов
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-xl text-gray-300 mb-12 leading-relaxed"
-            >
-              Lukos Engineering занимается комплексным техническим обследованием зданий и сооружений, 
-              обеспечивая безопасность и надёжность объектов различного назначения по всему Казахстану
-            </motion.p>
-
-            {/* Key Stats */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-              className="grid grid-cols-2 md:grid-cols-4 gap-6"
-            >
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
-                    <TrendingUp className="w-5 h-5 text-blue-400" />
-                  </div>
-                </div>
-                <p className="text-3xl font-bold text-white mb-1">7 лет</p>
-                <p className="text-sm text-gray-400">опыта работы</p>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
-                    <Building2 className="w-5 h-5 text-blue-400" />
-                  </div>
-                </div>
-                <p className="text-3xl font-bold text-white mb-1">3500+</p>
-                <p className="text-sm text-gray-400">обследованных объектов</p>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
-                    <Users className="w-5 h-5 text-blue-400" />
-                  </div>
-                </div>
-                <p className="text-3xl font-bold text-white mb-1">26</p>
-                <p className="text-sm text-gray-400">экспертов в команде</p>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
-                    <MapPin className="w-5 h-5 text-blue-400" />
-                  </div>
-                </div>
-                <p className="text-3xl font-bold text-white mb-1">12,3 млн</p>
-                <p className="text-sm text-gray-400">м² обследовано</p>
-              </div>
-            </motion.div>
+      {/* Как работаем: текст и фото команды */}
+      <section className="py-20 md:py-28 px-6">
+        <div className="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-6">
+            <h2 className="text-4xl md:text-5xl font-semibold leading-[1.05]">Почему нашим заключениям доверяют</h2>
+            <div className="mt-10">
+              <RuledList items={HOW} />
+            </div>
           </div>
-        </div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-400" aria-hidden="true"
-        >
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </motion.div>
-        </motion.div>
-      </section>
-
-      {/* Story & Mission Section */}
-      <section className="w-full bg-white py-24 md:py-32 px-6">
-        <div className="max-w-[1600px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-            {/* Left Column - Main Text */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
-              <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-6">
-                НАША ИСТОРИЯ
-              </p>
-              <h2 className="text-3xl md:text-5xl font-semibold text-gray-900 mb-8 leading-tight">
-                За годы работы мы заработали безупречную репутацию
-              </h2>
-              <div className="space-y-6 text-gray-600 leading-relaxed">
-                <p className="text-lg">
-                  Lukos Engineering реализовала множество проектов по оценке технического состояния зданий, 
-                  инженерных сетей и строительных конструкций. В штате компании работают высококвалифицированные 
-                  аттестованные эксперты с глубокими знаниями и многолетним опытом.
-                </p>
-                <p className="text-lg">
-                  Для выполнения работ используются современные методы диагностики, включая инструментальные обследования, 
-                  лабораторные испытания материалов и мониторинг деформационных процессов. Собственный комплект оборудования 
-                  позволяет оперативно и точно проводить обследование объектов любой сложности.
-                </p>
-                <p className="text-lg">
-                  От жилых домов до промышленных и инфраструктурных сооружений - мы готовы работать с объектами 
-                  любого масштаба и уровня сложности.
-                </p>
+          <div className="lg:col-span-5 lg:col-start-8 grid gap-6">
+            <figure>
+              <div className="relative aspect-[4/3]">
+                <Image src="/images/spina.jpg" alt="Инженер Lukos Engineering на объекте" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
               </div>
-
-              {/* Image Placeholder - Team Photo */}
-              <div className="mt-8 relative h-80 rounded-2xl overflow-hidden shadow-xl">
-                <Image 
-                  src="/images/spina.jpg" 
-                  alt="Команда Lukos Engineering на объекте"
-                  fill
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent"></div>
-                <div className="absolute bottom-6 left-6 text-white">
-                  <p className="text-sm font-medium">Наша команда на объекте</p>
-                </div>
+              <figcaption className="mt-2 text-sm text-graphite">Наш инженер на объекте</figcaption>
+            </figure>
+            <figure>
+              <div className="relative aspect-[4/3]">
+                <Image src="/images/team/obmery-ruletka.webp" alt="Обмеры железобетонной колонны" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
               </div>
-            </motion.div>
-
-            {/* Right Column - Highlights */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="space-y-8"
-            >
-              {/* Mission Card */}
-              <div className="bg-blue-900 text-white p-8 rounded-2xl">
-                <h3 className="text-2xl font-semibold mb-4">Наша миссия</h3>
-                <p className="text-blue-100 leading-relaxed">
-                  Обеспечение безопасности и надёжности зданий и сооружений через комплексную техническую 
-                  диагностику и профессиональные рекомендации по их эксплуатации и усилению.
-                </p>
-              </div>
-
-              {/* Geography */}
-              <div className="bg-gray-50 p-8 rounded-2xl border border-gray-200">
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center shrink-0">
-                    <MapPin className="w-6 h-6 text-blue-900" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">География работы</h3>
-                    <p className="text-gray-600 leading-relaxed">
-                      Работаем во всех регионах Казахстана. На объекты в труднодоступных районах
-                      выезжаем с мобильной лабораторией.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Mobile Labs */}
-              <div className="bg-gray-50 p-8 rounded-2xl border border-gray-200">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center shrink-0">
-                    <Building2 className="w-6 h-6 text-blue-900" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">Мобильная лаборатория</h3>
-                    <p className="text-gray-600 leading-relaxed">
-                      Мобильная лаборатория позволяет проводить испытания прямо на объекте,
-                      поэтому результаты готовы быстрее.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Image Placeholder - Equipment */}
-              <div className="relative h-64 rounded-2xl overflow-hidden shadow-xl">
-                <Image 
-                  src="/images/team/tolshchinometriya-balka.webp"
-                  alt="Инженер Lukos измеряет толщину стальной балки ультразвуковым толщиномером"
-                  fill
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent"></div>
-                <div className="absolute bottom-6 left-6 text-white">
-                  <p className="text-sm font-medium">Современное оборудование</p>
-                </div>
-              </div>
-            </motion.div>
+              <figcaption className="mt-2 text-sm text-graphite">Обмеры колонны</figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-      {/* Key Directions Section */}
-      <section className="w-full bg-gray-50 py-24 md:py-32 px-6">
-        <div className="max-w-[1600px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">
-              КЛЮЧЕВЫЕ НАПРАВЛЕНИЯ
-            </p>
-            <h2 className="text-3xl md:text-5xl font-semibold text-gray-900 mb-6">
-              Комплексный подход к безопасности объектов
-            </h2>
-            <p className="text-gray-600 text-lg max-w-3xl mx-auto">
-              Применяем передовые технологии и постоянно совершенствуем подходы для обеспечения 
-              наиболее точных и достоверных результатов
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300"
-            >
-              <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
-                <Shield className="w-7 h-7 text-blue-900" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">
-                Оценка несущей способности
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                Комплексная оценка несущей способности конструкций и определение степени износа
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300"
-            >
-              <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
-                <Search className="w-7 h-7 text-blue-900" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">
-                Выявление дефектов
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                Обнаружение скрытых дефектов с использованием современных методов диагностики
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300"
-            >
-              <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
-                <Microscope className="w-7 h-7 text-blue-900" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">
-                Лабораторные испытания
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                Испытания материалов и мониторинг деформационных процессов
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300"
-            >
-              <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
-                <FileCheck className="w-7 h-7 text-blue-900" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">
-                Рекомендации по усилению
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                Разработка рекомендаций по усилению и восстановлению элементов
-              </p>
-            </motion.div>
+      {/* Что входит в обследование */}
+      <section className="bg-concrete py-20 md:py-28 px-6">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="grid lg:grid-cols-12 gap-10">
+            <h2 className="lg:col-span-5 text-4xl md:text-5xl font-semibold leading-[1.05]">Что входит в обследование</h2>
+            <div className="lg:col-span-7">
+              <RuledList items={SCOPE} />
+              <Link href="/engineering/services" className="inline-block mt-6 font-medium underline underline-offset-[6px] decoration-1 hover:decoration-2">
+                Все услуги
+              </Link>
+            </div>
           </div>
-
-          {/* Image Gallery - Work Process */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6"
-          >
-            <div className="relative h-72 rounded-2xl overflow-hidden shadow-lg">
-              <Image 
-                src="/images/spinairuletka.jpg" 
-                alt="Процесс обследования"
-                fill
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent"></div>
-              <div className="absolute bottom-6 left-6 text-white">
-                <p className="text-sm font-medium">Инструментальное обследование</p>
-              </div>
-            </div>
-
-            <div className="relative h-72 rounded-2xl overflow-hidden shadow-lg">
-              <Image 
-                src="/images/nursipribor.jpg" 
-                alt="Лабораторные испытания"
-                fill
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent"></div>
-              <div className="absolute bottom-6 left-6 text-white">
-                <p className="text-sm font-medium">Лабораторные испытания</p>
-              </div>
-            </div>
-
-            <div className="relative h-72 rounded-2xl overflow-hidden shadow-lg">
-              <Image 
-                src="/images/spinaipribor.jpg" 
-                alt="Работа на объекте"
-                fill
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent"></div>
-              <div className="absolute bottom-6 left-6 text-white">
-                <p className="text-sm font-medium">Работа на объекте</p>
-              </div>
-            </div>
-          </motion.div>
+          <div className="mt-16 grid md:grid-cols-3 gap-6">
+            {WORK_PHOTOS.map((p) => (
+              <figure key={p.src}>
+                <div className="relative aspect-[4/3]">
+                  <Image src={p.src} alt={p.caption} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+                </div>
+                <figcaption className="mt-2 text-sm text-graphite">{p.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Major Clients Section */}
-      <section className="w-full bg-white py-24 md:py-32 px-6">
-        <div className="max-w-[1600px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">
-              НАШИ КЛИЕНТЫ
-            </p>
-            <h2 className="text-3xl md:text-5xl font-semibold text-gray-900 mb-6">
-              Сотрудничаем с крупнейшими компаниями
-            </h2>
-            <p className="text-gray-600 text-lg max-w-3xl mx-auto">
-              Солидность компании подтверждается сотрудничеством с крупнейшими строительными 
-              организациями и государственными заказчиками
-            </p>
-          </motion.div>
-
-          {/* Clients Grid */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-1 items-center"
-          >
-            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
-              <Image 
-                src="/clients/kazmunaygaz.webp" 
-                alt="АО НК КазМунайГаз"
-                fill
-                sizes="(min-width: 1024px) 16vw, 50vw"
-                className="object-contain p-6"
-              />
-            </div>
-            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
-              <Image 
-                src="/clients/kaztransoil.png" 
-                alt="АО КазТрансОйл"
-                fill
-                sizes="(min-width: 1024px) 16vw, 50vw"
-                className="object-contain p-6"
-              />
-            </div>
-            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
-              <Image 
-                src="/clients/kazakhmys.png" 
-                alt="Kazakhmys"
-                fill
-                sizes="(min-width: 1024px) 16vw, 50vw"
-                className="object-contain p-6"
-              />
-            </div>
-            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
-              <Image 
-                src="/clients/kazchrome.jpg" 
-                alt="Kazchrome"
-                fill
-                sizes="(min-width: 1024px) 16vw, 50vw"
-                className="object-contain p-6"
-              />
-            </div>
-            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
-              <Image 
-                src="/clients/temirzholy.avif" 
-                alt="Қазақстан темір жолы"
-                fill
-                sizes="(min-width: 1024px) 16vw, 50vw"
-                className="object-contain p-6"
-              />
-            </div>
-            <div className="relative h-28 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors grayscale hover:grayscale-0">
-              <Image 
-                src="/clients/bogatyr.webp" 
-                alt="Богатырь комир"
-                fill
-                sizes="(min-width: 1024px) 16vw, 50vw"
-                className="object-contain p-6"
-              />
-            </div>
-          </motion.div>
-
-          {/* Trust Statement */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-16 text-center max-w-3xl mx-auto"
-          >
-            <p className="text-xl text-gray-700 font-medium">
-              Доверие таких крупных игроков рынка - результат нашего профессионализма, 
-              надёжности и безупречного качества работ
-            </p>
-          </motion.div>
+      {/* Типы объектов */}
+      <section className="py-20 md:py-28 px-6">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 className="text-4xl md:text-5xl font-semibold leading-[1.05]">С какими объектами работаем</h2>
+            <Link href="/engineering/projects" className="font-medium underline underline-offset-[6px] decoration-1 hover:decoration-2">
+              Проекты с описанием работ
+            </Link>
+          </div>
+          <ul className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
+            {OBJECT_PHOTOS.map((p) => (
+              <li key={p.src}>
+                <div className="relative aspect-[4/3]">
+                  <Image src={p.src} alt={p.title} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+                </div>
+                <p className="mt-2 font-medium">{p.title}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Project Photos Gallery */}
-      <section className="w-full bg-gray-50 py-24 md:py-32 px-6 overflow-hidden">
-        <div className="max-w-[1600px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="mb-12"
-          >
-            <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">
-              НАШИ ОБЪЕКТЫ
-            </p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-900 mb-4">
-              Фотографии с реальных объектов
-            </h2>
-            <p className="text-gray-600 text-base md:text-lg max-w-2xl">
-              От жилых комплексов до крупных промышленных и инфраструктурных сооружений
-            </p>
-          </motion.div>
-
-          {/* Slider Container */}
-          <div className="relative group">
-            {/* Left Button */}
-            <button
-              onClick={() => scroll("left")}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-blue-900 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg hover:bg-blue-800"
-              aria-label="Previous"
-            >
-              <ChevronLeft className="w-6 h-6 text-white" />
-            </button>
-
-            {/* Right Button */}
-            <button
-              onClick={() => scroll("right")}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-blue-900 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg hover:bg-blue-800"
-              aria-label="Next"
-            >
-              <ChevronRight className="w-6 h-6 text-white" />
-            </button>
-
-            {/* Gradient overlays */}
-            <div className="absolute left-0 top-0 bottom-0 w-20 bg-linear-to-r from-gray-50 to-transparent z-10 pointer-events-none"></div>
-            <div className="absolute right-0 top-0 bottom-0 w-20 bg-linear-to-l from-gray-50 to-transparent z-10 pointer-events-none"></div>
-
-            {/* Scrollable Container */}
-            <div
-              ref={sliderRef}
-              className="flex gap-6 overflow-x-auto scrollbar-hide scroll-smooth pb-4"
-              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            >
-              {projectPhotos.map((photo, index) => (
-                <motion.div
-                  key={photo.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.05 }}
-                  className="shrink-0 w-80 md:w-96 group/card cursor-pointer"
-                  onClick={() => setSelectedImage(photo.image)}
-                >
-                  <div className="relative h-80 bg-white rounded-xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group-hover/card:scale-[1.02]">
-                    <Image
-                      src={photo.image}
-                      alt={photo.title}
-                      fill
-                      className="object-cover"
-                    />
-                    
-                    {/* Hover Overlay */}
-                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-100 group-hover/card:opacity-100 transition-all duration-300">
-                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
-                        <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center">
-                          <ZoomIn className="w-6 h-6 text-blue-900" />
-                        </div>
-                      </div>
-                      
-                      {/* Title */}
-                      <div className="absolute bottom-6 left-6 right-6">
-                        <p className="text-white font-medium text-lg">{photo.title}</p>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          {/* Scroll Hint for Mobile */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-8 flex items-center justify-center gap-2 text-gray-500 text-sm md:hidden"
-          >
-            <svg className="w-5 h-5 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
-            </svg>
-            <span>Пролистайте для просмотра</span>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Fullscreen Modal */}
-      {selectedImage && (
-        <div
-          className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4"
-          onClick={() => setSelectedImage(null)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <button
-            aria-label="Закрыть"
-            className="absolute top-4 right-4 w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors"
-            onClick={() => setSelectedImage(null)}
-          >
-            <X className="w-6 h-6 text-white" />
-          </button>
-          
-          <div className="relative max-w-[1440px] max-h-[90vh] w-full h-full">
-            <Image
-              src={selectedImage}
-              alt="Project"
-              fill
-              className="object-contain"
-              onClick={(e) => e.stopPropagation()}
-            />
-          </div>
-        </div>
-      )}
-
-      <style jsx global>{`
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
-      `}</style>
-    </>
+      <CertificatesSlider />
+      <ClientsMarquee />
+    </main>
   );
 }

@@ -42,8 +42,8 @@ export default function Header({ brand }: { brand: BrandKey }) {
 
   return (
     <>
-      <header className="fixed top-0 w-full z-50 text-white bg-black/40 backdrop-blur-lg transition-all duration-500">
-        <nav className="max-w-[1600px] mx-auto px-6 py-6 flex items-center justify-between gap-4 transition-all duration-500">
+      <header className="fixed top-0 w-full z-50 text-white bg-[#0f1f3d]/90 backdrop-blur-lg transition-all duration-500">
+        <nav className="max-w-[1400px] mx-auto px-6 py-6 flex items-center justify-between gap-4 transition-all duration-500">
 
           {/* Разделённый логотип: LUKOS ведёт на главную группы, название направления - на его главную */}
           <div className="flex items-baseline text-2xl sm:text-3xl shrink-0">
@@ -76,7 +76,7 @@ export default function Header({ brand }: { brand: BrandKey }) {
                     </button>
 
                     {openDropdown === item.href && (
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-72 bg-blue-950/95 backdrop-blur-md rounded-xl shadow-2xl border border-white/10 overflow-hidden">
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-72 bg-navy backdrop-blur-md rounded-sm shadow-2xl border border-white/10 overflow-hidden">
                         <div className="p-2">
                           {item.dropdown.map((sub) => (
                             <Link
@@ -130,7 +130,7 @@ export default function Header({ brand }: { brand: BrandKey }) {
           className={`absolute inset-0 bg-black/60 transition-opacity ${menuOpen ? "opacity-100" : "opacity-0"}`}
           onClick={() => setMenuOpen(false)}
         />
-        <aside data-lenis-prevent className={`absolute right-0 top-0 h-full w-72 bg-blue-950 p-6 text-white transition-transform duration-300 overflow-y-auto ${menuOpen ? "translate-x-0" : "translate-x-full"}`}>
+        <aside data-lenis-prevent className={`absolute right-0 top-0 h-full w-72 bg-navy p-6 text-white transition-transform duration-300 overflow-y-auto ${menuOpen ? "translate-x-0" : "translate-x-full"}`}>
           <div className="flex justify-between items-center mb-10">
             <div className="flex items-baseline gap-1 text-lg">
               <Link href="/" onClick={() => setMenuOpen(false)} className="font-light">lukos</Link>
@@ -148,7 +148,7 @@ export default function Header({ brand }: { brand: BrandKey }) {
                 <div key={item.href}>
                   <button
                     onClick={() => setOpenMobileDropdown((v) => (v === item.href ? null : item.href))}
-                    className="flex items-center justify-between w-full text-blue-300 text-sm uppercase tracking-widest mb-2"
+                    className="flex items-center justify-between w-full text-blue-300 text-sm mb-2"
                   >
                     {item.title}
                     <ChevronDown
@@ -179,7 +179,7 @@ export default function Header({ brand }: { brand: BrandKey }) {
             )}
 
             <div className="mt-6 pt-6 border-t border-white/10">
-              <p className="text-blue-300 text-sm uppercase tracking-widest mb-2">Позвонить</p>
+              <p className="text-blue-300 text-sm mb-2">Позвонить</p>
               <div className="-mx-3">
                 <PhoneList brand={brand} onPick={() => setMenuOpen(false)} />
               </div>

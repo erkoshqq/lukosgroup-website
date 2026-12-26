@@ -1,21 +1,19 @@
-// Заголовок секции в стиле Engineering: подпись капсом + крупный заголовок + пояснение.
+// Заголовок секции: крупный узкий заголовок слева и пояснение.
+// eyebrow и center оставлены для совместимости, но больше не выводятся.
 export default function SectionHeading({
-  eyebrow,
   title,
   description,
-  center = true,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description?: string;
   center?: boolean;
 }) {
   return (
-    <div className={`mb-16 ${center ? "text-center" : ""}`}>
-      <p className="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase mb-4">{eyebrow}</p>
-      <h2 className="text-3xl md:text-5xl font-semibold text-gray-900 mb-6">{title}</h2>
+    <div className="mb-12 md:mb-14 grid lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+      <h2 className="lg:col-span-6 text-4xl md:text-5xl font-semibold text-ink leading-[1.05]">{title}</h2>
       {description && (
-        <p className={`text-gray-600 text-lg max-w-3xl ${center ? "mx-auto" : ""}`}>{description}</p>
+        <p className="lg:col-span-5 lg:col-start-8 text-graphite text-lg leading-relaxed">{description}</p>
       )}
     </div>
   );
